@@ -1,0 +1,13 @@
+/* Texto corrido justificado, con corte de palabras según lang: es */
+main.content p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Tablas, leyendas y portada conservan la alineación del tema */
+main.content table p,
+main.content figcaption p,
+main.content .quarto-title p {
+  text-align: inherit;
+  hyphens: manual;
+}

@@ -1,0 +1,75 @@
+# Discusión {#sec-discusion}
+
+::: {.callout-note}
+Notas de trabajo, no es texto final. Reúnen los temas que se desprenden de los resultados del capítulo 4, con ideas para desarrollar y preguntas para decidir el énfasis. Las claves de cita son las que aparecen en `02-antecedentes.qmd`; falta confirmar qué dice cada una en cada punto. Todo dato de contexto (fechas de reformas, cobertura de Fonasa, costos) debe buscarse y citarse antes de usarlo.
+:::
+
+## Hallazgos para abrir la discusión {#sec-disc-hallazgos}
+
+- La preferencia por justicia de mercado en salud es minoritaria en las tres olas, y su evolución no es lineal: baja entre 1999 y 2009, y en 2019 no vuelve al nivel de 1999 (injusto: 52,8%, 61,6% y 57,3%; justo: 36,5%, 22,4% y 23,2%). La categoría intermedia crece en cada ola (10,7%, 16,0% y 19,5%).
+- Lo que se asocia con la preferencia cambia de una ola a otra: la meritocracia en 1999, el ingreso en 2009 y la brecha salarial percibida en 2019.
+- H5 se rechaza en la dirección planteada, y esta es la tensión central con el argumento de policy feedback del capítulo 2.
+
+## Nivel individual: el interés propio (H1) {#sec-disc-h1}
+
+- Qué dicen los resultados: el decil 10 prefiere más la justicia de mercado, pero la asociación es significativa sin controles, queda en el límite con controles y es clara solo en 2009 (+10,5 puntos porcentuales).
+- Idea para desarrollar: el interés propio opera, pero no es un patrón estable ni se explica solo por el ingreso, que comparte parte de su asociación con la educación y el estatus subjetivo (correlaciones de 0,61 y 0,45 con el decil 10). Conviene discutir qué hace que en 2009 quienes tienen más ingresos se separen del resto y en 1999 y 2019 no.
+- Idea para desarrollar: el interés propio supone que quien puede pagar tiene una alternativa privada. Qué tan real era esa alternativa en cada año (afiliación a isapres, costo del plan) puede ayudar a interpretar la diferencia entre olas, pero es una pregunta que requiere datos externos.
+- Pregunta: ¿el argumento es que H1 se cumple parcialmente, o que el interés propio es un factor contextual y no un patrón general? La respuesta cambia el tono de toda la sección.
+- Robustez para citar: ingreso como decil numérico (anexo).
+
+## Creencias y percepciones: meritocracia (H2 y H3) {#sec-disc-merit}
+
+- Qué dicen los resultados: en 1999 la meritocracia se asocia fuertemente con aceptar la justicia de mercado (la probabilidad de "algo o muy justo" pasa de 16,7% a 52,7% entre los extremos de la escala); en 2009 y 2019 no hay asociación. La interacción con el decil 10 (H3) es significativa (OR de 1,22), con una pendiente de la meritocracia cercana a cero en los deciles 1 a 9 y positiva en el decil 10.
+- Idea para desarrollar: el resultado de 1999 respalda la lectura de la meritocracia como ideología legitimadora [@mccoy_2007; @mijs_2021; @lane_1986], y H3 sugiere que ese efecto legitimador opera sobre todo en las posiciones altas [@paneda-fernandez_2026; @rueda_2018].
+- Cómo defender el ítem: la comparación dentro de cada ola es válida aunque el ítem cambie; 2009 y 2019 comparten ítem. Reconocer la limitación (no se puede separar cambio de percepción y cambio de ítem) sin restarle valor al hallazgo de 1999, que usa la medida más cercana al concepto disponible en esa ola.
+- Pregunta: ¿por qué la asociación desaparece con el ítem de trabajo duro? Hipótesis para evaluar: los dos ítems miden cosas distintas (remuneración efectiva del esfuerzo frente a importancia del esfuerzo para surgir), y el segundo puede tener poca variación porque casi todos le asignan importancia. Esto último se puede revisar en los datos.
+- Pregunta: ¿H3 es una conclusión de la tesis o un resultado que depende de 1999? Está pendiente revisar la interacción dentro de cada ola.
+
+## Percepción de desigualdad: la brecha salarial (H4) {#sec-disc-brecha}
+
+- Qué dicen los resultados: es la hipótesis con respaldo más claro en el agregado (OR de 0,85 por unidad), pero la asociación es nula en 1999, incipiente en 2009 y fuerte en 2019.
+- Idea para desarrollar: la percepción de desigualdad no ordena la preferencia hasta 2019. Qué cambió para que percibir una brecha grande se vuelva relevante para opinar sobre el acceso a la salud (visibilidad de la desigualdad, debate público, politización).
+- Idea para desarrollar: contexto de 2019. Revisar las fechas de terreno del estudio CEP N.° 83; si fue posterior a octubre de 2019, el estallido social es un contexto que hay que discutir con cuidado, como posible contexto de la mayor relevancia de la brecha percibida y no como causa demostrada.
+- Cautela: la brecha de 1999 viene de la ISSP y tiene la menor cobertura (59,3%), por lo que la diferencia entre 1999 y las otras olas puede reflejar en parte el instrumento.
+- Pregunta: ¿se discute la brecha como percepción de injusticia distributiva en general o como un indicador de la legitimidad del sistema? La literatura de la sección 2 define cuál.
+
+## El tiempo: el policy feedback en tensión (H5) {#sec-disc-tiempo}
+
+- Qué dicen los resultados: la preferencia es menor en 2009 y 2019 que en 1999, con y sin controles; los cambios de composición de la muestra no lo explican, y si algo lo atenúan. La recuperación entre 2009 y 2019 va sobre todo hacia la categoría intermedia.
+- Idea para desarrollar: H5 planteó que las instituciones que separan el acceso según la capacidad de pago aumentan su aceptación [@pierson_1993; @fourcade_2007; @beland_2019]. Los datos muestran lo contrario, por lo que la discusión debe preguntarse qué institución y qué señal se transmitió entre 1999 y 2009.
+- Idea para desarrollar: la lectura alternativa de que el GES envió una señal de salud como derecho [@immergut_2020] y la estabilidad de las normas frente a las instituciones [@koos_2019]. Son los debates que H5 dejó fuera y que pertenecen a esta sección.
+- Idea para desarrollar: la categoría intermedia crece en cada ola. ¿Es indecisión, ambivalencia o pérdida de una norma clara? Es un resultado que el planteamiento original de H5 no anticipaba.
+- Cautela: con tres cortes transversales no se separan efectos de período, edad y cohorte, y la ola no mide la exposición individual a ningún cambio institucional. La discusión debe hablar de interpretaciones plausibles y no de efectos causales de una política.
+- Pregunta: ¿qué cambios de política y de contexto entre 1999, 2009 y 2019 se pueden documentar con fuentes (reformas, cobertura, costos)? Hay que buscarlos antes de argumentar.
+
+## Tres olas, tres lógicas {#sec-disc-olas}
+
+- Idea central para el cierre de la discusión: lo que se asocia con la preferencia no es lo mismo en cada ola (meritocracia en 1999, ingreso en 2009, brecha percibida en 2019). Puede leerse como un cambio en qué considera la gente relevante para juzgar el acceso diferenciado a la salud.
+- Cautelas: son modelos por ola con menos casos (de 837 a 1.237), por lo que la falta de significancia puede ser falta de poder; los ítems de meritocracia y brecha cambian entre olas; y los coeficientes no se comparan en magnitud entre olas. Conviene presentarlo como patrón descriptivo y no como una teoría.
+- Dato para destacar: en 2019 la preferencia promedio no cambia mucho, pero se polariza según la brecha percibida (47,0% de "algo o muy justo" con la brecha mínima y 7,4% con la máxima). Un promedio estable puede ocultar divergencia.
+- Pregunta: ¿esta sección va como cierre de la discusión o como hilo conductor de todo el capítulo?
+
+## Posición política {#sec-disc-politica}
+
+- El centro, respecto de la izquierda, se asocia con mayor preferencia por justicia de mercado en el agregado (OR de 1,35), sobre todo en 2009. Es un control, así que solo cabe mencionarlo y decidir si se profundiza (por ejemplo, su interacción con la ola).
+- Pregunta: ¿qué representa el centro en cada año? Antes de interpretar conviene mirar si es un grupo pequeño o heterogéneo.
+
+## Implicancias para la política pública {#sec-disc-politicas}
+
+Esta sección es la que más interesa desarrollar. Lo que los resultados permiten decir, y lo que falta:
+
+- Lo que permiten decir: el rechazo al acceso diferenciado es mayoritario y estable en el tiempo (entre 52,8% y 61,6%), por lo que no hay evidencia de que la aceptación de la justicia de mercado haya crecido pese a la expansión del sector privado; y la percepción de desigualdad es hoy el factor más asociado con ese rechazo.
+- Preguntas para el argumento: ¿qué dificultades enfrenta el Estado chileno si la mayoría rechaza el acceso diferenciado y a la vez el sistema lo institucionaliza? ¿Qué tensión hay entre esa preferencia y la capacidad real de ofrecer una alternativa pública?
+- Datos que hay que buscar y citar antes de escribir: cobertura de Fonasa y de las isapres en cada año, fechas y alcance del GES, tiempos de espera, costos de los planes privados y gasto de bolsillo, y los cambios regulatorios relevantes.
+- Cautela: pasar de la preferencia declarada a la política pública es un salto interpretativo. Conviene presentarlo como implicancia o hipótesis y no como conclusión empírica.
+
+## Limitaciones {#sec-limitaciones}
+
+- Ítem de meritocracia distinto en 1999 y en 2009 y 2019: no se puede separar cambio de percepción de cambio de ítem; se compara la asociación dentro de cada ola.
+- Brecha salarial de 1999 proveniente de la ISSP y con menor cobertura (59,3%); la no respuesta se concentra en el sueldo del presidente de empresa.
+- Casos completos: los modelos usan 3.033 casos de 4.388, y la pérdida se explica sobre todo por la brecha salarial.
+- Tres cortes transversales: no se separan efectos de período, edad y cohorte, y no hay seguimiento de las mismas personas.
+- Comparaciones entre olas: los coeficientes no son comparables en magnitud entre modelos por ola, y las olas tienen pocos casos.
+- Supuesto de odds proporcionales: pendiente de verificar.
+- Medida del ingreso: deciles dentro de cada ola, con una categoría para quienes no reportan; los resultados dependen en parte de esa medida.

@@ -1,0 +1,25 @@
+# Materiales complementarios {#sec-apendice-a}
+
+## Casos perdidos por variable y ola {#sec-complementario-perdidos}
+
+```{r}
+#| label: setup-complementario
+#| include: false
+
+library(gt)
+tablas_met <- readRDS(here::here("output", "tablas", "02_tablas.rds"))$metodologia
+
+# El título va en tbl-cap del chunk: se quita el encabezado de gt para no duplicarlo.
+sin_titulo <- function(tabla) {
+  tabla <- gt::rm_header(tabla)
+  if (!knitr::is_html_output()) tabla <- gt::tab_options(tabla, table.font.size = gt::px(10))
+  tabla
+}
+```
+
+```{r}
+#| label: tbl-perdidos
+#| tbl-cap: "Casos perdidos por variable y año de la encuesta (base completa, sin ponderar)"
+
+sin_titulo(tablas_met$perdidos)
+```

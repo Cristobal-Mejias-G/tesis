@@ -1,0 +1,60 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "Justicia de Mercado en Salud: Un estudio de 30 años en Chile"
+  subtitle: "Seminario de Título"
+  author:
+    - name: Cristóbal Mejías
+      affiliation: Departamento de Sociología, Universidad de Chile
+  date: today
+  date-format: D [de] MMMM [de] YYYY
+  chapters:
+    - index.qmd
+    - 01-introduccion.qmd
+    - 02-antecedentes.qmd
+    - 03-metodologia.qmd
+    - 04-resultados.qmd
+    - 05-discusion.qmd
+    - 06-conclusiones.qmd
+    - referencias.qmd
+  appendices:
+    - apendices/a-materiales.qmd
+
+lang: es
+
+# Citas y bibliografía
+bibliography: input/bib/Tesis.bib
+csl: input/bib/apa.csl
+link-citations: true
+
+# Tablas y figuras (APA: leyendas arriba)
+fig-cap-location: top
+tbl-cap-location: top
+crossref:
+  appendix-title: Anexo
+  appendix-delim: " - "
+
+execute:
+  warning: false
+  message: false
+  freeze: auto
+
+format:
+  html:
+    theme: []
+    css: assets/justificado.css
+    toc: true
+    toc-depth: 3
+    toc-title: "Contenidos"
+    number-sections: true
+    smooth-scroll: true
+    echo: true
+    code-fold: true
+    code-summary: "Ver código"
+    code-copy: true
+  typst:
+    toc: true
+    number-sections: true
+    echo: false

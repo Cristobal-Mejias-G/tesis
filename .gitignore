@@ -1,0 +1,34 @@
+# Datos: nunca al repositorio (se documentan en README.md y decisiones.md)
+input/data/original/*
+input/data/proc/*
+*.sav
+*.dta
+*.rds
+*.RData
+*.rda
+
+# PDF (derechos de autor) y manuales
+*.pdf
+
+# Salidas regenerables
+output/figuras/*
+output/tablas/*
+/_freeze/
+/.quarto/
+**/*.quarto_ipynb
+
+# Se conservan las carpetas vacías
+!input/data/original/.gitkeep
+!input/data/proc/.gitkeep
+!output/figuras/.gitkeep
+!output/tablas/.gitkeep
+
+# R, entorno y editor
+.Rproj.user/
+.Rhistory
+.RData
+Rplots.pdf
+.venv/
+.luarc.json
+.DS_Store
+Thumbs.db
