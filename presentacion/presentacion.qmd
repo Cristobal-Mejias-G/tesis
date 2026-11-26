@@ -1,0 +1,759 @@
+---
+title: "Justicia de mercado en salud"
+subtitle: "Un estudio de 20 años en Chile"
+author: "Cristóbal Mejías González"
+institute: "Tesis para optar al grado de sociólogo · Departamento de Sociología, Universidad de Chile · Profesor guía: Juan Carlos Castillo"
+date: 2026-11-26
+date-format: "DD/MM/YYYY"
+lang: es
+bibliography: ../input/bib/Tesis.bib
+csl: ../input/bib/apa.csl
+format:
+  revealjs:
+    theme: simple
+    css: estilos.css
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    auto-stretch: true
+    slide-number: c/t
+    transition: none
+    footer: "Justicia de mercado en salud · Cristóbal Mejías"
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+
+
+```{r}
+#| include: false
+here::i_am("presentacion/presentacion.qmd")  
+library(gt)
+library(texreg)
+
+tablas <- readRDS(here::here("output", "tablas", "02_tablas.rds"))$resultados
+fig <- function(nombre) here::here("output", "figuras", paste0(nombre, ".png"))
+
+coef_lamina <- list(
+  "decil_catDecil 10"                         = "Decil 10 (H1)",
+  "percepcion_meritocracia"                   = "Meritocracia (H2)",
+  "decil_catDecil 10:percepcion_meritocracia" = "Decil 10 × meritocracia (H3)",
+  "brecha_salarial"                           = "Brecha salarial (H4)",
+  "encuesta_f2009"                            = "2009 (H5; ref. 1999)",
+  "encuesta_f2019"                            = "2019 (H5; ref. 1999)"
+)
+
+tabla_lamina <- function(modelos, nombres_modelos = paste0("M", seq_along(modelos)), tam = 30) {
+  controles <- sapply(modelos, \(m) if ("edad" %in% m@coef.names) "Sí" else "No")
+  m <- matrixreg(modelos, custom.model.names = nombres_modelos,
+                 custom.coef.map = coef_lamina,
+                 custom.gof.rows = list("Controles" = unname(controles)), digits = 2)
+  datos <- as.data.frame(m[-1, ], stringsAsFactors = FALSE)
+  names(datos) <- c("Variable", m[1, -1])
+  datos <- datos[datos$Variable %in% c(unlist(coef_lamina), "Controles"), ]
+  datos[] <- lapply(datos, trimws)
+  datos[-1] <- lapply(datos[-1], \(x) gsub(".", ",", x, fixed = TRUE))  
+  tabla <- gt(datos) |>
+    cols_label(Variable = "") |>
+    cols_align("center", columns = -Variable) |>
+    tab_options(table.font.size = px(tam), data_row.padding = px(9),
+                column_labels.font.size = px(tam), table.width = pct(100),
+                source_notes.font.size = px(17)) |>
+    tab_source_note("Log-odds. *** p < 0,001; ** p < 0,01; * p < 0,05. N = 3.033. En M3 y M6 el decil 10 corresponde a meritocracia = 0 y no se interpreta solo.")
+  for (col in names(datos)[-1]) {
+    tabla <- tab_style(tabla, style = cell_text(color = "#4E2C60", weight = "bold"),
+                       locations = cells_body(columns = all_of(col),
+                                              rows = grepl("\\*", datos[[col]])))
+  }
+  tabla
+}
+```
+
+
+```{r}
+#| include: false
+# Respaldo: las mismas tablas y figuras de 04-resultados y del anexo, con letra para lámina.
+# Requiere procesamiento/02_analisis.R y 03_anexos.R.
+todo   <- readRDS(here::here("output", "tablas", "02_tablas.rds"))
+anexos <- readRDS(here::here("output", "tablas", "03_anexos.rds"))
+fmt_p  <- \(p) ifelse(p < 0.001, "< 0,001", formatC(p, format = "f", digits = 3, decimal.mark = ","))
+
+es_control <- grepl("^(sexo_f|edad|educacion|estatus_subjetivo|posicion_politica_f)",
+                    names(tablas$nombres_coef))
+nombres_sin_control <- tablas$nombres_coef[!es_control]
+
+# Igual a tabla_modelos() de 04-resultados (log-odds, EE, sin controles a la vista),
+# con coma decimal y letra para lámina
+tabla_respaldo <- function(modelos, nombres_modelos, tam = 16) {
+  controles <- sapply(modelos, \(m) if ("edad" %in% m@coef.names) "Sí" else "No")
+  m <- matrixreg(modelos, custom.model.names = nombres_modelos,
+                 custom.coef.map = nombres_sin_control,
+                 custom.gof.rows = list("Controles" = unname(controles)), digits = 2)
+  datos <- as.data.frame(m[-1, ], stringsAsFactors = FALSE)
+  names(datos) <- c("Variable", m[1, -1])
+  datos$Variable[datos$Variable == ""] <- " "
+  datos[-1] <- lapply(datos[-1], \(x) gsub(".", ",", x, fixed = TRUE))
+  gt(datos) |>
+    cols_label(Variable = "") |>
+    cols_align("center", columns = -Variable) |>
+    tab_options(table.font.size = px(tam), column_labels.font.size = px(tam),
+                data_row.padding = px(2), table.width = pct(100),
+                source_notes.font.size = px(13)) |>
+    tab_source_note(paste("Log-odds; errores estándar entre paréntesis. *** p < 0,001; ** p < 0,01; * p < 0,05.",
+                          "Controles: sexo, edad, edad², educación superior, estatus subjetivo y posición política."))
+}
+
+# Tablas gt ya armadas en los .rds: sin título y con letra para lámina
+a_lamina <- \(tabla, tam = 16) gt::rm_header(tabla) |>
+  gt::tab_options(table.font.size = gt::px(tam), table.width = gt::pct(100))
+```
+
+# Índice {.seccion}
+
+- Problema
+- Pregunta y objetivo
+- Hipótesis
+- Datos
+- Resultados
+- Discusión
+
+## Problema: Mercado o necesidad
+
+- Los servicios sociales se distribuyen según **necesidad** (Estado) o según **capacidad de pago** (mercado) [@gingrich_2011; @busemeyer_2020]
+- En salud la tensión es más visible: pagar más se traduce directamente en *mejor atención*
+- La mayoría lo rechaza: es injusto en [22 de 28 países]{.naranjo} [@immergut_2020]
+
+::: notes
+**[hasta 01:00]**
+
+El problema comienza desde la premisa que hay dos grandes formas de repartir un servicio social. Según la necesidad, que es lo que hace el Estado, o según lo que cada uno puede pagar, que es lo que hace el mercado. **Las reformas de las últimas décadas ampliaron el espacio del mercado**
+
+La salud es el caso más claro, porque ahí el ingreso se convierte directamente en acceso, cobertura y tratamiento de enfermades
+
+Y, sin embargo, la ciudadanía tiende a rechazarlo: en 22 de 28 países la mayoría lo considera injusto. Entonces la pregunta relevante no es si se rechaza, sino dónde y por qué llega a aceptarse.
+:::
+
+## Chile: un sistema dual que persiste
+
+- **1979-1981**: FONASA e ISAPRES crean un modelo dual; el privado tarifica según riesgo [@bastias_2023; @boccardo_2020]
+- **2005**: el GES amplía garantías, pero *no cambia la estructura* [@oliveira_2020; @matus-lopez_2026]
+- **2017**: FONASA 78 % e ISAPRES 14 %; [58 %]{.naranjo} de los afiliados a ISAPRE está en los dos deciles más ricos [@boccardo_2020]
+- **2000-2015**: camas públicas de [3,07 a 1,89]{.naranjo} por 1.000 beneficiarios; el privado crece 33 % [@boccardo_2020]
+
+::: notes
+**[hasta 01:45]**
+
+Chile es un caso nítido. En dictadura se crean FONASA e ISAPRES, un sistema público y otro privado que cobra según el riesgo de cada persona.
+
+Entre 1999 y 2019 hubo cambios importantes, sobre todo el GES desde 2005, que garantizó atención para un conjunto creciente de patologías. Pero la estructura dual no se tocó. Las olas que uso quedan a ambos lados de esa reforma. La de 1999 se levantó en marzo y abril de 2000, antes del GES, y la de 2009, cuatro años después de su inicio.
+
+El resultado es una segmentación por ingreso: en 2017, casi seis de cada diez afiliados a ISAPRE estaban en los dos deciles más ricos.
+:::
+
+## El problema sociológico
+
+- ¿Cómo persiste por cuatro décadas un sistema que **la mayoría no considera justo**? [@liebig_2016; @sachweh_2016]
+- Las instituciones enseñan qué es justo: ¿*habituación* al pago o el políticas públicas como señal de *derecho*? [@fourcade_2007; @beland_2019]
+- En ELSOC la aceptación sube de [7,4 %]{.ciruela} a [13,1 %]{.naranjo} entre 2019 y 2023 [@castillo_2025]. ¿Y antes?
+
+::: notes
+**[hasta 02:30]**
+
+Que hay desigualdad en salud está documentado. La pregunta sociológica es cómo se justifica, y ahí aparece una paradoja. ¿Cómo persiste durante cuatro décadas un sistema que la mayoría no considera justo?
+
+Una respuesta es que las instituciones no solo reparten, también enseñan qué es justo. Eso abre dos direcciones posibles. Veinte años de sistema dual pudieron habituar a la gente al pago como criterio, o la ampliación de atención en patologías médicas, como lo hace el GES, pudo enviar la señal contraria: proyectar la salud como derecho.
+
+El antecedente más cercano es el panel ELSOC: la aceptación casi se duplicó entre 2019 y 2023. Pero ese panel parte en 2016. No sabemos si es el tramo reciente de una tendencia más larga. Ese es el vacío que aborda la tesis.
+:::
+
+## Pregunta y objetivo
+
+::: caja
+**Pregunta.** ¿Cómo se asocian la posición socioeconómica, la percepción de meritocracia y la brecha salarial percibida con la aceptación de la justicia de mercado en salud en Chile, y [cambiaron esas asociaciones entre 1999 y 2019]{.naranjo}?
+:::
+
+<br>
+
+**Objetivo.** Analizar los factores asociados a esa aceptación y su cambio entre 1999, 2009 y 2019, con tres olas de la encuesta CEP.
+
+::: notes
+**[hasta 03:10]**
+
+:::
+
+# Antecedentes e hipótesis {.seccion}
+
+
+## Justicia de mercado
+
+- @lane_1986: el mercado reparte según **merecimiento ganado**; la política, según igualdad y necesidad
+- @lindh_2015: Amplía el concepto hacia los servicios sociales
+- Se mide con un ítem del ISSP: ¿es justo que quienes ganan más *paguen por mejor atención*? [@vondemknesebeck_2016; @immergut_2020]
+- Es un **juicio normativo**, no un diagnóstico; se conservan sus [5 categorías]{.naranjo}
+
+::: notes
+**[hasta 03:50]**
+
+El concepto viene de Lane. La justicia de mercado acepta un resultado desigual si se percibe como fruto de un intercambio abierto, del merecimiento. La justicia política mira el resultado y pide igualdad o atender necesidades.
+
+Lindh amplía el concepto hacia servicios sociales
+
+En salud se mide con una pregunta comparada: si es justo o injusto que las personas con más ingresos puedan pagar una mejor atención.
+
+Dos precisiones. No mide si hoy existe desigualdad, sino si se considera legítimo comprar mejor atención. Y conservo las cinco categorías, de muy injusto a muy justo, en vez de dicotomizar, para no perder la intensidad del juicio ni mezclar la categoría intermedia con un extremo.
+:::
+
+## H1 · Posición socioeconómica
+
+- **Interés propio**: el ingreso ordena las preferencias distributivas [@rueda_2018]
+- Quien puede pagar atención privada *tiene menos que perder* [@vondemknesebeck_2016; @immergut_2020]
+
+::: hipotesis
+**H1.** El [decil 10]{.naranjo} prefiere más la justicia de mercado que los deciles 1 a 9.
+:::
+
+::: notes
+**[hasta 04:20]**
+
+La primera explicación es el interés propio. En la literatura de redistribución, quien está más arriba en la distribución apoya menos la redistribución.
+
+En salud el interés no es fiscal sino de acceso: quien puede pagar atención privada pierde poco si el acceso depende del pago. Los estudios con este mismo ítem encuentran que los grupos de menores ingresos lo consideran más injusto.
+
+Por eso H1: el decil de mayores ingresos debería aceptar más la justicia de mercado.
+:::
+
+## H2 y H3 · Percepción de meritocracia
+
+- Si el esfuerzo se premia, la desigualdad parece **merecida** [@mccoy_2007; @castillo_2025]
+- En las posiciones bajas pesa más la necesidad que la creencia [@rueda_2018; @paneda-fernandez_2026]
+
+::: hipotesis
+**H2.** A [más meritocracia percibida]{.naranjo}, más preferencia.<br>
+**H3.** Ese efecto es [mayor en el decil 10]{.naranjo}.
+:::
+
+::: notes
+**[hasta 05:00]**
+
+Decir: la segunda explicación es La meritocracia. Esta funciona como ideología legitimadora: si creo que el esfuerzo se recompensa, que alguien pague mejor atención con su ingreso parece un resultado merecido. En Chile, ELSOC muestra justamente que creer que el esfuerzo se premia se asocia con más justicia de mercado.
+
+H3 agrega una condición. Pañeda-Fernández y otros muestran que esta creencia reduce la demanda de redistribución entre los ricos, pero no entre los pobres. En las posiciones bajas la necesidad pesa más que los principios, y aceptar que el sistema es justo implica aceptar que uno merece estar abajo. En las posiciones altas, creencia e interés apuntan en la misma dirección.
+:::
+
+## H4 · Brecha salarial percibida
+
+- Los juicios de justicia comparan lo **observado** con lo que se considera **justo** [@jasso_2016; @kuhn_2011]
+- Más distancia entre extremos = más atención que se puede comprar, *menos merecida*
+
+::: hipotesis
+**H4.** A [mayor brecha percibida]{.naranjo}, menor preferencia por la justicia de mercado.
+:::
+
+::: notes
+**[hasta 05:30]**
+
+La tercera explicación es la percepción de desigualdad. No la desigualdad real, sino la que cada persona estima.
+
+Jasso y Kuhn entienden la injusticia como la distancia entre lo que se observa y lo que se considera justo. Si percibo una brecha muy grande entre lo que gana un gerente y un obrero, esa distancia se vuelve difícil de justificar como merecida, y con ella también la diferencia de atención que esa plata puede comprar.
+
+Por eso H4 va en la dirección contraria: más brecha percibida, menos aceptación.
+:::
+
+## H5 · Cambio en el tiempo
+
+- **Policy feedback**: las políticas envían señales sobre lo que es justo [@pierson_1993; @svallfors_2010]
+- Donde hay barreras de costo, la desigualdad de acceso se *normaliza* [@lindh_2015; @immergut_2020]
+
+::: hipotesis
+**H5.** La preferencia [aumenta]{.naranjo}: es mayor en 2009 y 2019 que en 1999.
+:::
+
+::: notes
+**[hasta 06:00]**
+
+La última hipótesis es sobre el tiempo. La idea de policy feedback es que las políticas, una vez creadas, moldean lo que la gente cree posible y justo.
+
+La evidencia comparada muestra que quienes viven en sistemas de mercado aceptan más el mercado, y que donde hay barreras de costo la desigualdad de acceso se acepta como algo normal.
+
+Si eso opera en Chile, después de décadas de sistema dual, la aceptación debería crecer entre 1999 y 2019. Aclarar: la ola mide el período, no la exposición de cada persona a una política.
+:::
+
+## Cinco hipótesis
+
+![](../output/figuras/hipotesis.drawio.svg){fig-align="center"}
+
+::: notes
+**[hasta 06:30]**
+
+Control del tiempo: aquí debería ir en el minuto 7:30. Si voy atrasado, acortar las láminas de H4 y H5.
+:::
+
+# Datos y método {.seccion}
+
+Tres encuestas CEP, un modelo ordinal
+
+## Datos: tres olas de la encuesta CEP
+
+:::: columns
+::: {.column width="33%"}
+[1999]{.cifra .ciruela}
+[CEP 39<br>n = 837]{.etiqueta}
+:::
+::: {.column width="33%"}
+[2009]{.cifra .ciruela}
+[CEP 59<br>n = 1.237]{.etiqueta}
+:::
+::: {.column width="33%"}
+[2019]{.cifra .ciruela}
+[CEP 83<br>n = 956]{.etiqueta}
+:::
+::::
+
+- Muestras probabilísticas nacionales, cara a cara: [3.030 casos completos]{.naranjo} [@centrodeestudiospublicos_2026a]
+- Diseño complejo: ponderador, estrato y conglomerado [@lumley_2004]
+
+::: notes
+**[hasta 07:15]**
+
+Decir: uso tres olas de la encuesta CEP, de 1999, 2009 y 2019, con muestras probabilísticas nacionales de entre 1.380 y 1.505 personas. La muestra analítica, con información en todas las variables, es de 3.030 casos.
+
+Dos decisiones técnicas. Primero, los errores estándar respetan el diseño complejo de la encuesta. Segundo, la brecha salarial de 1999 y el estatus subjetivo de 2009 y 2019 se recuperaron del módulo ISSP, que son las mismas personas: verifiqué el enlace caso a caso.
+
+Si preguntan por la pérdida de casos: viene sobre todo de la brecha salarial, porque mucha gente no sabe cuánto gana un presidente de empresa.
+:::
+
+## Variables
+
+::: {.tabla-grande .tabla-chica}
+| Variable | Medición |
+|:---------|:-------------------|
+| **Justicia de mercado** | 1 muy injusto ... 5 muy justo |
+| **Posición (H1)** | Decil 10 vs. deciles 1 a 9, *dentro de cada ola* |
+| **Meritocracia (H2)** | *Medida A* (1999): "En Chile las personas son remuneradas, es decir se les paga, por sus esfuerzos"<br>*Medida B* (2009 y 2019): "Para surgir en la vida, ¿cuán importante cree Ud. que es el trabajo duro?" |
+| **Brecha (H4)** | log(sueldo presidente / sueldo obrero) |
+| **Tiempo (H5)** | Año: 1999 (ref.), 2009, 2019; en M7, décadas desde 1999 |
+| Controles (M6 y M7) | Sexo, edad, educación superior, estatus subjetivo, posición política |
+:::
+
+::: notes
+**[hasta 08:00]**
+
+Decir, variable por variable y rápido:
+
+- La dependiente se mantiene en cinco categorías, invertida para que más alto sea más justo.
+- El ingreso se transforma en deciles dentro de cada ola, porque los tramos de 1999 no son comparables con los de 2009 y 2019. Por eso H1 habla de posición relativa.
+- La meritocracia tiene dos medidas. La medida B, el trabajo duro, solo existe en 2009 y 2019; para no perder 1999 uso la medida A, si en Chile se paga por el esfuerzo. Dentro de cada ola la comparación es válida; entre 1999 y el resto no puedo separar cambio real de cambio de pregunta, y por eso en los resultados digo con qué medida aparece cada hallazgo.
+- La brecha es el logaritmo de la razón entre lo que la persona cree que gana un presidente de empresa y un obrero.
+:::
+
+## Estrategia: regresión logística ordinal
+
+- **Logit ordinal** con diseño complejo: un coeficiente por variable para todos los cortes [@lumley_2004]
+- **M1 a M5**: una hipótesis cada uno, *sin controles*; [M6]{.naranjo} las reúne con controles; [M7]{.naranjo} deja que cada asociación cambie por década
+- Lectura: OR > 1 = más cerca de "muy justo"; se traduce a *probabilidades predichas*
+
+::: notes
+**[hasta 08:45]**
+
+Decir: como la variable tiene cinco categorías ordenadas, uso regresión logística ordinal. Cada variable tiene un solo coeficiente, que vale para todos los cortes entre categorías.
+
+Los modelos van en secuencia. Del 1 al 5, una hipótesis por modelo, sin controles. El 6 las pone juntas y agrega los controles. El 7 permite que la asociación del ingreso, la meritocracia y la brecha cambie con el tiempo, en décadas desde 1999, suponiendo un cambio lineal.
+
+Cómo leer: una razón de odds mayor que 1 significa respuestas más cerca de muy justo; menor que 1, más cerca de muy injusto. Como los log-odds no son intuitivos, muestro los efectos en probabilidades.
+
+Aquí estoy en la mitad: desde ahora, resultados.
+:::
+
+# Resultados {.seccion}
+
+Primero el panorama, luego cada hipótesis
+
+## El rechazo es mayoritario en las tres olas
+
+![](../output/figuras/02_justicia_likert.png){fig-align="center"}
+
+::: notes
+**[hasta 09:40]**
+
+Más de la mitad lo considera injusto en las tres olas. Pero el patrón no es el aumento que esperaba H5. Quienes lo consideran justo caen de 36,5 % en 1999 a 22,4 % en 2009, y en 2019 se quedan ahí, en 23,3 %. El rechazo es 52,8 %, 61,6 % y 57,3 %.
+
+Lo que sí crece en cada ola es la categoría intermedia: 10,7 %, 16,0 % y 19,4 %. Entre 2009 y 2019 el rechazo baja, pero se va a la indecisión, no a la aceptación.
+:::
+
+## Modelos 1 a 6 {visibility="uncounted" .scrollable}
+
+```{r}
+tabla_respaldo(tablas$modelos[c(paste0("m", 1:5, "_b"), "m6")], paste0("M", 1:6))
+```
+
+
+## Cada factor, solo y con todo el modelo
+
+::: tabla-grande
+| | Solo (M1 a M5) | Con todo y controles (M6) |
+|:---|:---:|:---:|
+| **H1** Decil 10 | [1,43\*\*]{.naranjo} | 1,29 (p = 0,055) |
+| **H2** Meritocracia | 1,01 | 1,07 |
+| **H3** Decil 10 × meritocracia | [1,25\*]{.naranjo} | [1,22\*]{.naranjo} |
+| **H4** Brecha salarial | [0,89\*\*\*]{.ciruela} | [0,85\*\*\*]{.ciruela} |
+| **H5** 2009 / 2019 (ref. 1999) | [0,63\*\*\* / 0,76\*]{.ciruela} | [0,55\*\*\* / 0,62\*\*\*]{.ciruela} |
+:::
+
+[Razones de odds. OR > 1 = más cerca de "muy justo". \*\*\* p < 0,001; \*\* p < 0,01; \* p < 0,05. N = 3.030.]{.cita}
+
+::: notes
+**[hasta 10:50]**
+
+No leer los números. Explicar la tabla una vez. Cada fila es una hipótesis; la primera columna, el factor solo; la segunda, con todas las variables y los controles. Naranjo significa más aceptación y ciruela, menos, ambos significativos.
+
+Decir: la brecha y el año se sostienen en ambos modelos. El decil 10 se debilita con controles. La meritocracia sola no se asocia, pero sí su interacción con el decil 10. Ahora cada hipótesis.
+:::
+
+
+
+## H1 · El decil 10 acepta algo más, con poca fuerza
+
+:::: columns
+::: {.column width="33%"}
+[1,43]{.cifra}
+[OR del decil 10, solo (M1)<br>p < 0,01]{.etiqueta}
+:::
+::: {.column width="33%"}
+[1,29]{.cifra .ciruela}
+[OR con controles (M6)<br>p = 0,055]{.etiqueta}
+:::
+::: {.column width="33%"}
+[2009]{.cifra}
+[única ola en que se distingue de cero (anexo)]{.etiqueta}
+:::
+::::
+
+::: caja
+Apoyo **parcial**: dirección esperada, pero se debilita con controles y no cambia en el tiempo.
+:::
+
+::: notes
+**[hasta 11:35]**
+
+Decir: la dirección es la esperada. Solo, el decil 10 tiene odds 43 % mayores de responder más cerca de "muy justo". Con todo el modelo baja a 1,29 y queda en el límite (p = 0,055).
+
+La baja es coherente con que el decil 10 se asocia con educación superior (0,61), estatus subjetivo (0,45) y brecha percibida (0,18), aunque no puedo atribuirla a una de ellas.
+
+En el tiempo, el modelo 7 no muestra cambio. Por ola, solo en 2009 se distingue de cero (anexo). Apoyo parcial.
+:::
+
+## H2 y H3 · La meritocracia pesa en el decil 10
+
+![](../output/figuras/02_interaccion_ingreso_merit.png){fig-align="center"}
+
+::: notes
+**[hasta 12:45]**
+
+Decir: en el agregado, la meritocracia sola no se asocia con la preferencia (OR 1,01 en M2 y 1,07 en M6, no significativos).
+
+H3 sí aparece. La interacción decil 10 por meritocracia es positiva y significativa (OR 1,25 en M3 y 1,22 en M6), y la prueba de Wald coincide.
+
+Señalar el gráfico. En el decil 10, pasar de 1 a 5 en meritocracia sube la probabilidad de "algo o muy justo" de 16 % a 37 %. En los deciles 1 a 9 casi no cambia (de 20 % a 25 %, pendiente no significativa). Es el patrón que esperaba H3. La creencia legitima arriba y no abajo.
+
+Resguardo: esta variable une las medidas A y B. Por ola, la interacción solo aparece en 1999, con la medida A. Lo retomo con el modelo 7.
+:::
+
+
+
+## H4 · A más brecha percibida, menos aceptación
+
+:::: columns
+::: {.column width="33%"}
+[0,89]{.cifra .ciruela}
+[OR de la brecha, sola (M4)<br>p < 0,001]{.etiqueta}
+:::
+::: {.column width="33%"}
+[0,85]{.cifra .ciruela}
+[OR con controles (M6)<br>p < 0,001]{.etiqueta}
+:::
+::: {.column width="33%"}
+[-15 %]{.cifra}
+[odds por cada unidad de brecha<br>(razón × 2,7)]{.etiqueta}
+:::
+::::
+
+::: caja
+El factor con el respaldo **más claro** en el agregado.
+:::
+
+::: notes
+**[hasta 13:20]**
+
+Decir: es el factor con el respaldo más claro. Es negativo y significativo solo y con todo el modelo. Cada unidad de brecha equivale, por ejemplo, a pasar de creer que el presidente de una empresa gana 10 veces lo de un obrero a creer que gana 27 veces, y reduce en 15 % los odds de una respuesta más favorable.
+
+Puente: ese promedio esconde un cambio en el tiempo, que muestro con el modelo 7.
+:::
+
+## H5 · La preferencia cae, no sube
+
+:::: columns
+::: {.column width="33%"}
+[36,5 %]{.cifra .ciruela}
+["justo" en 1999]{.etiqueta}
+:::
+::: {.column width="33%"}
+[0,55]{.cifra}
+[OR 2009 frente a 1999<br>p < 0,001]{.etiqueta}
+:::
+::: {.column width="33%"}
+[0,62]{.cifra}
+[OR 2019 frente a 1999<br>p < 0,001]{.etiqueta}
+:::
+::::
+
+::: caja
+La dirección es **contraria** a H5. La caída se mantiene con controles y 2019 **no se distingue** de 2009.
+:::
+
+::: notes
+**[hasta 14:10]**
+
+Decir: H5 esperaba un aumento y ocurre lo contrario. Sola, la ola tiene OR de 0,63 en 2009 y 0,76 en 2019. Con todo el modelo, 0,55 y 0,62, es decir, odds 45 % y 38 % menores que en 1999.
+
+La caída se concentra en la aceptación más intensa, en "muy justo" (modelos por corte, anexo).
+
+2019 es algo menos negativo que 2009, pero la diferencia no es significativa. Entre 2009 y 2019 el rechazo baja 4,3 puntos, pero se va a la indecisión (+3,4) y casi nada a la aceptación (+0,9). La preferencia cae y no se recupera.
+:::
+
+## {.center}
+
+[¿Cambian las asociaciones entre 1999 y 2019?]{.pregunta}
+
+## Modelo 7: interacciones por década {visibility="uncounted" .scrollable}
+
+```{r}
+tabla_respaldo(tablas$modelos["m7"], "M7", tam = 18)
+```
+
+::: notes
+tbl-modelo-7. El coeficiente de cada variable corresponde a 1999 y cada interacción es el cambio por década.
+:::
+
+## Cada factor en el M7
+
+::: tabla-grande
+| | Qué muestra el modelo 7 |
+|:---|:-------------------|
+| **Ingreso (H1)** | [No cambia]{.naranjo} por década (p = 0,93) |
+| **Meritocracia (H2)** | OR 1,41 en 1999; [baja 25 % por década]{.ciruela}, junto con el *cambio de medida* |
+| **Brecha (H4)** | Nula en 1999; [más negativa cada década]{.ciruela} (OR 0,87 en 2009 y 0,75 en 2019) |
+:::
+
+::: caja
+El coeficiente único de M1 a M6 **promedia** asociaciones que cambian en el tiempo.
+:::
+
+::: notes
+**[hasta 15:05]**
+
+Decir: los modelos anteriores suponen que cada asociación es igual en las tres olas. El modelo 7 pone a prueba ese supuesto con una interacción por década, que supone un cambio lineal (el supuesto no se rechaza).
+
+El cambio es significativo para la meritocracia (p < 0,001) y la brecha (p = 0,005), y no para el ingreso.
+
+Meritocracia: en 1999 cada punto se asocia con odds 41 % mayores, y ese efecto se reduce 25 % por década. Pero 2009 y 2019 usan la medida B, así que esa caída coincide con el cambio de pregunta y no la leo solo como cambio en el tiempo. Lo mismo para H3, que por ola solo aparece en 1999 (OR 1,44).
+
+La brecha la muestro en el gráfico siguiente.
+:::
+
+## H4 en el tiempo · La brecha pesa cada vez más
+
+![](../output/figuras/02_pred_brecha_olas_m7.png){fig-align="center"}
+
+::: notes
+**[hasta 16:00]**
+
+Señalar las curvas de 1999 a 2019. Comparo a quien cree que el presidente gana 8 veces lo de un obrero (percentil 10) con quien cree que gana 113 veces (percentil 90).
+
+Decir: en 1999 las curvas son planas; la probabilidad de "muy injusto" es 24 % en ambos extremos. En 2009 sube de 38 % a 47 %, y en 2019, de 30 % a 47 %. En 2019, "algo o muy justo" baja de 28 % a 16 %.
+
+La percepción de desigualdad no ordenaba el juicio en 1999, y en 2019 es la que más lo ordena entre los tres factores.
+:::
+
+## Síntesis por hipótesis
+
+::: tabla-grande
+| | Resultado | Dónde aparece |
+|:-------------|:------|:-----------|
+| **H1** Ingreso | [Parcial]{.naranjo} | Positivo; débil con controles; estable |
+| **H2** Meritocracia | [Solo medida A]{.naranjo} | Nula en el agregado; positiva en 1999 |
+| **H3** Ingreso × meritocracia | [Apoyo, medida A]{.naranjo} | M3 y M6; por ola, solo en 1999 |
+| **H4** Brecha | [Apoyo]{.ciruela} | Negativa; se fortalece con el tiempo |
+| **H5** Tiempo | **Contraria** | Cae en 2009 y no se recupera en 2019 |
+:::
+
+::: notes
+**[hasta 16:40]**
+
+Decir: los resultados describen dos hechos. Primero, la aceptación cae entre 1999 y 2009 y no recupera su nivel en 2019, lo contrario de H5. Segundo, lo que se asocia con ella cambia según el año. La meritocracia pesa en 1999, con la medida A; la brecha, cada vez más; y el ingreso mantiene una asociación moderada y estable.
+
+Es un patrón descriptivo. Muestra cuándo pesa cada factor, no por qué bajó la aceptación. Eso es lo que abro en la discusión.
+:::
+
+# Discusión {.seccion}
+
+Persistencia sin justicia
+
+
+
+## Qué ordena el juicio
+
+- La meritocracia legitima cuando **evalúa el sistema** (medida A), no cuando valora el trabajo duro (medida B) [@castillo_2025; @mccoy_2007]
+- La brecha llega al juicio *con el tiempo*: en 1999 es compatible con el ajuste [@trump_2018]; en 2019 lo contradice, [antes del estallido]{.naranjo}
+- El ingreso es estable, pero comparte su peso con la educación y el estatus [@langsaether_2020]
+
+::: notes
+**[hasta 17:40]**
+
+Decir: sobre la meritocracia, la diferencia entre medidas es un hallazgo y no solo una limitación. La medida A pregunta si Chile recompensa el esfuerzo; la B, cuánto importa el trabajo duro para surgir. Se puede valorar el trabajo duro y reconocer, a la vez, el peso del origen o de los contactos. Si lo que legitima es creer que el sistema ya premia el mérito, solo la A captura esa función. Las medidas no son intercambiables, y lo mismo vale para la interacción de Pañeda-Fernández, cuyo alcance depende del ítem y del dominio.
+
+Sobre la brecha, percibir desigualdad no lleva automáticamente a juzgarla. En 1999 no se asocia, lo que es compatible con la hipótesis de ajuste de Trump, según la cual quien percibe más desigualdad corrige al alza lo que considera legítimo. En 2019 ocurre lo contrario. Y el terreno de 2019 fue entre abril y junio, antes del estallido, así que la desigualdad ya ordenaba el juicio sobre la salud antes de ocupar el centro del debate.
+
+El ingreso es el factor más estable, pero moderado. Comparte su peso con otras dimensiones de la posición social.
+:::
+
+## Persistencia sin justicia
+
+- El policy feedback no se descarta: predominó la señal del **GES**, la salud como derecho [@immergut_2020; @pierson_1993]
+- Cae la *convicción* con que se acepta el mercado, no crece el rechazo intenso
+- El sistema se **tolera sin legitimarse**; la opinión restringe, pero no impulsa reformas [@lindh_2015]
+
+::: notes
+**[hasta 18:50]**
+
+Decir: el resultado más inesperado es la caída. Rechazar H5 no obliga a abandonar el policy feedback, sino a preguntar qué señal predominó. En el período conviven dos, la segmentación entre FONASA e ISAPRES y la expansión del gasto público y de las garantías desde el GES. La caída ocurre entre una ola anterior al GES y otra cuatro años después de su inicio, lo que es coherente con Immergut, para quien el financiamiento público consagra la salud como derecho. Es una interpretación y no una prueba, porque la ola mide un período.
+
+Matiz: ELSOC muestra un alza entre 2019 y 2023, así que la caída no es irreversible.
+
+Esto precisa mi tesis. Durante veinte años el sistema dual persistió mientras la mayoría lo consideraba injusto, de modo que su persistencia no se explica por aceptación. La desigualdad de acceso puede vivirse como normal sin volverse justa. El sistema se tolera sin legitimarse. Lindh da una pista de por qué no cambió, porque la mercantilización se decide desde arriba y la opinión opera más como restricción que como motor.
+:::
+
+## Implicancias y límites
+
+- El debate sanitario no se separa del de la **desigualdad**, y el rechazo al mercado *no garantiza* apoyo a lo público [@busemeyer_2020]
+- Dos medidas de meritocracia y tres cortes transversales: sin efectos causales ni separación de período, edad y cohorte
+- El año no cumple odds proporcionales: la caída se concentra en "muy justo" (anexo)
+
+::: notes
+**[hasta 19:35]**
+
+Decir: una implicancia y tres límites. Como la percepción de desigualdad se volvió el factor más asociado con el juicio, el debate sobre salud difícilmente se separa del debate sobre desigualdad de ingresos. Y si la oferta pública no es una alternativa equivalente, rechazar el mercado no implica apoyar lo público.
+
+Límites. La meritocracia tiene dos medidas, así que la interpreto dentro de cada ola. Tres cortes transversales no permiten efectos causales ni separar período, edad y cohorte. Y el supuesto de odds proporcionales no se cumple para el año. La dirección de la caída es la misma en todos los cortes, pero es mayor en "muy justo"; un modelo de odds proporcionales parciales queda como extensión.
+
+Si preguntan por casos perdidos: se deben sobre todo a la brecha (en 1999 cubre el 59 %), y el nivel de la preferencia por ola es prácticamente el mismo en la base completa.
+:::
+
+## {.center}
+
+[Gracias]{.cifra .ciruela}
+
+::: notes
+**[hasta 20:00]**
+
+Leer la frase de cierre, dejar la pregunta abierta en el aire y agradecer. Quedar en esta lámina durante las preguntas; el respaldo está después.
+:::
+
+# Respaldo {.seccion visibility="uncounted"}
+
+
+## Medidas de meritocracia {visibility="uncounted"}
+
+::: {.tabla-grande .tabla-chica}
+| | Medida A | Medida B |
+|:---|:-----------|:-----------|
+| **Olas** | 1999 | 2009 y 2019 |
+| **Enunciado** | "En Chile las personas son remuneradas, es decir se les paga, por sus esfuerzos" | "Para surgir en la vida, ¿cuán importante cree Ud. que es el trabajo duro?" |
+| **Escala** | Acuerdo (cinco puntos) | Importancia (cinco puntos) |
+| **Qué capta** | Si Chile *recompensa* el esfuerzo | El *peso* del trabajo duro para surgir |
+:::
+
+::: notes
+Si preguntan por qué unir dos ítems o qué significa que la meritocracia no se asocie después de 1999. Viene de tbl-meritocracia (03-metodologia).
+:::
+
+## Modelos 1 a 6 {visibility="uncounted" .scrollable}
+
+```{r}
+tabla_respaldo(tablas$modelos[c(paste0("m", 1:5, "_b"), "m6")], paste0("M", 1:6))
+```
+
+::: notes
+Tabla completa de tbl-modelos (04-resultados). Para preguntas sobre errores estándar, la categoría no reporta o el ajuste de los modelos.
+:::
+
+## Modelo 7: interacciones por década {visibility="uncounted" .scrollable}
+
+```{r}
+tabla_respaldo(tablas$modelos["m7"], "M7", tam = 18)
+```
+
+::: notes
+tbl-modelo-7. El coeficiente de cada variable corresponde a 1999 y cada interacción es el cambio por década.
+:::
+
+## Modelos por ola (anexo) {visibility="uncounted" .scrollable}
+
+```{r}
+tabla_respaldo(todo$modelos_ola_h3, paste("Ola", names(todo$modelos_ola_h3)), tam = 18)
+```
+
+::: notes
+tbl-h3-tiempo. De aquí salen "el decil 10 solo en 2009" y "la interacción solo en 1999". Se comparan por signo y significancia, no por tamaño.
+:::
+
+## Supuesto de odds proporcionales {visibility="uncounted"}
+
+![](../output/figuras/03_odds_proporcionales.png){fig-align="center"}
+
+::: notes
+fig-odds-proporcionales (anexo). Las variables de las hipótesis mantienen el signo en todos los cortes; el año es la excepción, con una caída mucho mayor en "muy justo".
+:::
+
+## Pruebas de Wald conjuntas {visibility="uncounted"}
+
+```{r}
+anexos$wald |>
+  gt() |>
+  fmt(columns = p, fns = fmt_p) |>
+  tab_options(table.font.size = px(20), table.width = pct(100))
+```
+
+::: notes
+tbl-wald (anexo). Respaldo de las pruebas que citas en el modelo 7.
+:::
+
+## Casos excluidos {visibility="uncounted"}
+
+```{r}
+a_lamina(anexos$nivel, tam = 18)
+```
+
+::: notes
+tbl-nivel-base (anexo). Si preguntan por la pérdida de casos: el nivel por ola es prácticamente el mismo en la base completa; en 2019 los excluidos marcan más la categoría intermedia.
+:::
+
+## Correlaciones {visibility="uncounted" .scrollable}
+
+```{r}
+a_lamina(tablas$correlaciones, tam = 14)
+```
+
+::: notes
+tbl-correlaciones. Si preguntan por qué el decil 10 se debilita con controles: correlación con educación superior (0,61), estatus subjetivo (0,45) y brecha (0,18).
+:::
+
+
+
+## Referencias {visibility="uncounted" .scrollable}
+
+::: {#refs}
+:::
