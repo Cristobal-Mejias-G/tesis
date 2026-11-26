@@ -4,6 +4,9 @@ Tesis de pregrado en Sociología, Universidad de Chile. Profesor guía: Juan Car
 
 Evolución de las preferencias por justicia de mercado en salud en Chile (1999, 2009 y 2019).
 
+- **Tesis:** <https://cristobal-mejias-g.github.io/tesis/>
+- **Presentación:** <https://cristobal-mejias-g.github.io/tesis/presentacion.html>
+
 ## Estructura
 
 | Ruta | Contenido |
