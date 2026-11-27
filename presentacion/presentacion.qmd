@@ -213,7 +213,7 @@ Dos precisiones. No mide si hoy existe desigualdad, sino si se considera legíti
 - Quien puede pagar atención privada *tiene menos que perder* [@vondemknesebeck_2016; @immergut_2020]
 
 ::: hipotesis
-**H1.** El [decil 10]{.naranjo} prefiere más la justicia de mercado que los deciles 1 a 9.
+**H1.** Se espera que las personas de [mayores ingresos]{.naranjo} prefieran más la justicia de mercado en salud que quienes tienen menores ingresos.
 :::
 
 ::: notes
@@ -232,8 +232,8 @@ Por eso H1: el decil de mayores ingresos debería aceptar más la justicia de me
 - En las posiciones bajas pesa más la necesidad que la creencia [@rueda_2018; @paneda-fernandez_2026]
 
 ::: hipotesis
-**H2.** A [más meritocracia percibida]{.naranjo}, más preferencia.<br>
-**H3.** Ese efecto es [mayor en el decil 10]{.naranjo}.
+**H2.** Se espera que a [mayor percepción de meritocracia]{.naranjo}, mayor sea la preferencia por la justicia de mercado en salud.<br>
+**H3.** Se espera que la posición socioeconómica module la asociación entre la percepción de meritocracia y la preferencia por la justicia de mercado en salud, de modo que esta asociación positiva sea [mayor en el decil de mayor ingreso]{.naranjo} que en los demás deciles.
 :::
 
 ::: notes
@@ -250,7 +250,7 @@ H3 agrega una condición. Pañeda-Fernández y otros muestran que esta creencia 
 - Más distancia entre extremos = más atención que se puede comprar, *menos merecida*
 
 ::: hipotesis
-**H4.** A [mayor brecha percibida]{.naranjo}, menor preferencia por la justicia de mercado.
+**H4.** Se espera que a [mayor percepción de brecha salarial]{.naranjo} entre las posiciones extremas de la estructura ocupacional, menor sea la preferencia por la justicia de mercado en salud.
 :::
 
 ::: notes
@@ -269,7 +269,7 @@ Por eso H4 va en la dirección contraria: más brecha percibida, menos aceptaci�
 - Donde hay barreras de costo, la desigualdad de acceso se *normaliza* [@lindh_2015; @immergut_2020]
 
 ::: hipotesis
-**H5.** La preferencia [aumenta]{.naranjo}: es mayor en 2009 y 2019 que en 1999.
+**H5.** Se espera que la preferencia por la justicia de mercado en salud [aumente a lo largo del período]{.naranjo}, de modo que sea mayor en 2009 y en 2019 que en 1999.
 :::
 
 ::: notes
