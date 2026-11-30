@@ -1,4 +1,4 @@
-# Justicia de Mercado en Salud: Un estudio de 30 años en Chile
+# Justicia de Mercado en Salud: Un estudio de 20 años en Chile
 
 Tesis de pregrado en Sociología, Universidad de Chile. Profesor guía: Juan Carlos Castillo.
 
