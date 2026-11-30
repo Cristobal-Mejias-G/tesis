@@ -25,6 +25,10 @@ output/resultados_para_claude.md
 !output/figuras/.gitkeep
 !output/tablas/.gitkeep
 
+# Notas de trabajo e instrucciones (solo local)
+CLAUDE.md
+decisiones.md
+
 # R, entorno y editor
 .Rproj.user/
 .Rhistory
