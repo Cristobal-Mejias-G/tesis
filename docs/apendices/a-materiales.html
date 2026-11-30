@@ -242,7 +242,7 @@ div.csl-indent {
    
   <ul>
   <li><a href="#sec-complementario-olas" id="toc-sec-complementario-olas" class="nav-link active" data-scroll-target="#sec-complementario-olas"><span class="header-section-number">A.1</span> Olas de la encuesta CEP</a></li>
-  <li><a href="#sec-recuperacion" id="toc-sec-recuperacion" class="nav-link" data-scroll-target="#sec-recuperacion"><span class="header-section-number">A.2</span> Recuperación de variables desde la ISSP</a></li>
+  <li><a href="#sec-recuperacion" id="toc-sec-recuperacion" class="nav-link" data-scroll-target="#sec-recuperacion"><span class="header-section-number">A.2</span> Recuperación de variables desde la base ISSP</a></li>
   <li><a href="#sec-diseno" id="toc-sec-diseno" class="nav-link" data-scroll-target="#sec-diseno"><span class="header-section-number">A.3</span> Diseño muestral y ponderación</a></li>
   <li><a href="#sec-complementario-brecha" id="toc-sec-complementario-brecha" class="nav-link" data-scroll-target="#sec-complementario-brecha"><span class="header-section-number">A.4</span> Depuración de la brecha salarial</a></li>
   <li><a href="#sec-complementario-perdidos" id="toc-sec-complementario-perdidos" class="nav-link" data-scroll-target="#sec-complementario-perdidos"><span class="header-section-number">A.5</span> Casos perdidos por variable y ola</a></li>
@@ -361,8 +361,8 @@ Tabla&nbsp;A.1: Características de las tres olas de la encuesta CEP
 <p>En 2019, el instrumento consistió en entrevistas individuales cara a cara con cuestionario estructurado.</p>
 </section>
 <section id="sec-recuperacion" class="level2" data-number="A.2">
-<h2 data-number="A.2" class="anchored" data-anchor-id="sec-recuperacion"><span class="header-section-number">A.2</span> Recuperación de variables desde la ISSP</h2>
-<p>Para incorporar las variables recuperadas desde la ISSP (montos percibidos del presidente y del obrero en 1999, y estatus social subjetivo en 2009 y 2019), se asignó a cada caso de la ISSP el identificador de su caso en la CEP (<code>id_bu</code>). En 1999, donde la ISSP no trae identificador, se construyó una llave con trece respuestas presentes en ambas bases (sexo, edad, estado civil, situación laboral y nueve preguntas sobre desigualdad y movilidad), de modo que dos casos con las mismas trece respuestas se consideran la misma persona. En 2009 se utilizó el identificador de la encuesta y en 2019 los últimos cuatro dígitos del identificador de caso. En cada ola se comprobó que el enlace fuera correcto. En 2009 y 2019 coinciden el sexo y la edad en todos los casos unidos, y en 1999 el monto de la ISSP cae en el tramo registrado por la CEP para la misma persona en los 1.503 casos. La unión recuperó todos los casos de 1999 y 2009 y 1.374 de los 1.380 casos de 2019. Los seis casos restantes quedan sin estatus subjetivo.</p>
+<h2 data-number="A.2" class="anchored" data-anchor-id="sec-recuperacion"><span class="header-section-number">A.2</span> Recuperación de variables desde la base ISSP</h2>
+<p>Para incorporar las variables que la base consolidada no incluye en el formato requerido y que se tomaron de la base ISSP (montos percibidos del presidente y del obrero en 1999, y estatus social subjetivo en 2009 y 2019), se asignó a cada caso de la ISSP el identificador de su caso en la CEP (<code>id_bu</code>). En 1999, donde la ISSP no trae identificador, se construyó una llave con trece respuestas presentes en ambas bases (sexo, edad, estado civil, situación laboral y nueve preguntas sobre desigualdad y movilidad), de modo que dos casos con las mismas trece respuestas se consideran la misma persona. En 2009 se utilizó el identificador de la encuesta y en 2019 los últimos cuatro dígitos del identificador de caso. En cada ola se comprobó que el enlace fuera correcto. En 2009 y 2019 coinciden el sexo y la edad en todos los casos unidos, y en 1999 el monto de la ISSP cae en el tramo registrado por la CEP para la misma persona en los 1.503 casos. La unión recuperó todos los casos de 1999 y 2009 y 1.374 de los 1.380 casos de 2019. Los seis casos restantes quedan sin estatus subjetivo.</p>
 </section>
 <section id="sec-diseno" class="level2" data-number="A.3">
 <h2 data-number="A.3" class="anchored" data-anchor-id="sec-diseno"><span class="header-section-number">A.3</span> Diseño muestral y ponderación</h2>
@@ -393,23 +393,23 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
 </figcaption>
 <div aria-describedby="tbl-perdidos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="pdnuubwwlc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#pdnuubwwlc table {
+<div id="okyjsqgdza" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#okyjsqgdza table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#pdnuubwwlc thead, #pdnuubwwlc tbody, #pdnuubwwlc tfoot, #pdnuubwwlc tr, #pdnuubwwlc td, #pdnuubwwlc th {
+#okyjsqgdza thead, #okyjsqgdza tbody, #okyjsqgdza tfoot, #okyjsqgdza tr, #okyjsqgdza td, #okyjsqgdza th {
   border-style: none;
 }
 
-#pdnuubwwlc p {
+#okyjsqgdza p {
   margin: 0;
   padding: 0;
 }
 
-#pdnuubwwlc .gt_table {
+#okyjsqgdza .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -435,12 +435,12 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   border-left-color: #D3D3D3;
 }
 
-#pdnuubwwlc .gt_caption {
+#okyjsqgdza .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#pdnuubwwlc .gt_title {
+#okyjsqgdza .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -452,7 +452,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   border-bottom-width: 0;
 }
 
-#pdnuubwwlc .gt_subtitle {
+#okyjsqgdza .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -464,7 +464,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   border-top-width: 0;
 }
 
-#pdnuubwwlc .gt_heading {
+#okyjsqgdza .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -476,13 +476,13 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   border-right-color: #D3D3D3;
 }
 
-#pdnuubwwlc .gt_bottom_border {
+#okyjsqgdza .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#pdnuubwwlc .gt_col_headings {
+#okyjsqgdza .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -497,7 +497,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   border-right-color: #D3D3D3;
 }
 
-#pdnuubwwlc .gt_col_heading {
+#okyjsqgdza .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -517,7 +517,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   overflow-x: hidden;
 }
 
-#pdnuubwwlc .gt_column_spanner_outer {
+#okyjsqgdza .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -529,15 +529,15 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   padding-right: 4px;
 }
 
-#pdnuubwwlc .gt_column_spanner_outer:first-child {
+#okyjsqgdza .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#pdnuubwwlc .gt_column_spanner_outer:last-child {
+#okyjsqgdza .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#pdnuubwwlc .gt_column_spanner {
+#okyjsqgdza .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -549,11 +549,11 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   width: 100%;
 }
 
-#pdnuubwwlc .gt_spanner_row {
+#okyjsqgdza .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#pdnuubwwlc .gt_group_heading {
+#okyjsqgdza .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -579,7 +579,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   text-align: left;
 }
 
-#pdnuubwwlc .gt_empty_group_heading {
+#okyjsqgdza .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -594,15 +594,15 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   vertical-align: middle;
 }
 
-#pdnuubwwlc .gt_from_md > :first-child {
+#okyjsqgdza .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#pdnuubwwlc .gt_from_md > :last-child {
+#okyjsqgdza .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#pdnuubwwlc .gt_row {
+#okyjsqgdza .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -621,7 +621,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   overflow-x: hidden;
 }
 
-#pdnuubwwlc .gt_stub {
+#okyjsqgdza .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -634,7 +634,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   padding-right: 5px;
 }
 
-#pdnuubwwlc .gt_stub_row_group {
+#okyjsqgdza .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -648,15 +648,15 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   vertical-align: top;
 }
 
-#pdnuubwwlc .gt_row_group_first td {
+#okyjsqgdza .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#pdnuubwwlc .gt_row_group_first th {
+#okyjsqgdza .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#pdnuubwwlc .gt_summary_row {
+#okyjsqgdza .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -666,16 +666,16 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   padding-right: 5px;
 }
 
-#pdnuubwwlc .gt_first_summary_row {
+#okyjsqgdza .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#pdnuubwwlc .gt_first_summary_row.thick {
+#okyjsqgdza .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#pdnuubwwlc .gt_last_summary_row {
+#okyjsqgdza .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -685,7 +685,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   border-bottom-color: #D3D3D3;
 }
 
-#pdnuubwwlc .gt_grand_summary_row {
+#okyjsqgdza .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -695,7 +695,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   padding-right: 5px;
 }
 
-#pdnuubwwlc .gt_first_grand_summary_row {
+#okyjsqgdza .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -705,7 +705,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   border-top-color: #D3D3D3;
 }
 
-#pdnuubwwlc .gt_last_grand_summary_row_top {
+#okyjsqgdza .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -715,11 +715,11 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   border-bottom-color: #D3D3D3;
 }
 
-#pdnuubwwlc .gt_striped {
+#okyjsqgdza .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#pdnuubwwlc .gt_table_body {
+#okyjsqgdza .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -728,7 +728,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   border-bottom-color: #D3D3D3;
 }
 
-#pdnuubwwlc .gt_footnotes {
+#okyjsqgdza .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -742,7 +742,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   border-right-color: #D3D3D3;
 }
 
-#pdnuubwwlc .gt_footnote {
+#okyjsqgdza .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -751,7 +751,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   padding-right: 5px;
 }
 
-#pdnuubwwlc .gt_sourcenotes {
+#okyjsqgdza .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -765,7 +765,7 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   border-right-color: #D3D3D3;
 }
 
-#pdnuubwwlc .gt_sourcenote {
+#okyjsqgdza .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -773,72 +773,72 @@ Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa
   padding-right: 5px;
 }
 
-#pdnuubwwlc .gt_left {
+#okyjsqgdza .gt_left {
   text-align: left;
 }
 
-#pdnuubwwlc .gt_center {
+#okyjsqgdza .gt_center {
   text-align: center;
 }
 
-#pdnuubwwlc .gt_right {
+#okyjsqgdza .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#pdnuubwwlc .gt_font_normal {
+#okyjsqgdza .gt_font_normal {
   font-weight: normal;
 }
 
-#pdnuubwwlc .gt_font_bold {
+#okyjsqgdza .gt_font_bold {
   font-weight: bold;
 }
 
-#pdnuubwwlc .gt_font_italic {
+#okyjsqgdza .gt_font_italic {
   font-style: italic;
 }
 
-#pdnuubwwlc .gt_super {
+#okyjsqgdza .gt_super {
   font-size: 65%;
 }
 
-#pdnuubwwlc .gt_footnote_marks {
+#okyjsqgdza .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#pdnuubwwlc .gt_asterisk {
+#okyjsqgdza .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#pdnuubwwlc .gt_indent_1 {
+#okyjsqgdza .gt_indent_1 {
   text-indent: 5px;
 }
 
-#pdnuubwwlc .gt_indent_2 {
+#okyjsqgdza .gt_indent_2 {
   text-indent: 10px;
 }
 
-#pdnuubwwlc .gt_indent_3 {
+#okyjsqgdza .gt_indent_3 {
   text-indent: 15px;
 }
 
-#pdnuubwwlc .gt_indent_4 {
+#okyjsqgdza .gt_indent_4 {
   text-indent: 20px;
 }
 
-#pdnuubwwlc .gt_indent_5 {
+#okyjsqgdza .gt_indent_5 {
   text-indent: 25px;
 }
 
-#pdnuubwwlc .katex-display {
+#okyjsqgdza .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#pdnuubwwlc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#okyjsqgdza div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -993,23 +993,23 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
 </figcaption>
 <div aria-describedby="tbl-nivel-base-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="yqvpyigpsb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#yqvpyigpsb table {
+<div id="tvwjqzzfnv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tvwjqzzfnv table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#yqvpyigpsb thead, #yqvpyigpsb tbody, #yqvpyigpsb tfoot, #yqvpyigpsb tr, #yqvpyigpsb td, #yqvpyigpsb th {
+#tvwjqzzfnv thead, #tvwjqzzfnv tbody, #tvwjqzzfnv tfoot, #tvwjqzzfnv tr, #tvwjqzzfnv td, #tvwjqzzfnv th {
   border-style: none;
 }
 
-#yqvpyigpsb p {
+#tvwjqzzfnv p {
   margin: 0;
   padding: 0;
 }
 
-#yqvpyigpsb .gt_table {
+#tvwjqzzfnv .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1035,12 +1035,12 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   border-left-color: #D3D3D3;
 }
 
-#yqvpyigpsb .gt_caption {
+#tvwjqzzfnv .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#yqvpyigpsb .gt_title {
+#tvwjqzzfnv .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1052,7 +1052,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   border-bottom-width: 0;
 }
 
-#yqvpyigpsb .gt_subtitle {
+#tvwjqzzfnv .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1064,7 +1064,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   border-top-width: 0;
 }
 
-#yqvpyigpsb .gt_heading {
+#tvwjqzzfnv .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1076,13 +1076,13 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   border-right-color: #D3D3D3;
 }
 
-#yqvpyigpsb .gt_bottom_border {
+#tvwjqzzfnv .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#yqvpyigpsb .gt_col_headings {
+#tvwjqzzfnv .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1097,7 +1097,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   border-right-color: #D3D3D3;
 }
 
-#yqvpyigpsb .gt_col_heading {
+#tvwjqzzfnv .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1117,7 +1117,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   overflow-x: hidden;
 }
 
-#yqvpyigpsb .gt_column_spanner_outer {
+#tvwjqzzfnv .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1129,15 +1129,15 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   padding-right: 4px;
 }
 
-#yqvpyigpsb .gt_column_spanner_outer:first-child {
+#tvwjqzzfnv .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#yqvpyigpsb .gt_column_spanner_outer:last-child {
+#tvwjqzzfnv .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#yqvpyigpsb .gt_column_spanner {
+#tvwjqzzfnv .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1149,11 +1149,11 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   width: 100%;
 }
 
-#yqvpyigpsb .gt_spanner_row {
+#tvwjqzzfnv .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#yqvpyigpsb .gt_group_heading {
+#tvwjqzzfnv .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1179,7 +1179,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   text-align: left;
 }
 
-#yqvpyigpsb .gt_empty_group_heading {
+#tvwjqzzfnv .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1194,15 +1194,15 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   vertical-align: middle;
 }
 
-#yqvpyigpsb .gt_from_md > :first-child {
+#tvwjqzzfnv .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#yqvpyigpsb .gt_from_md > :last-child {
+#tvwjqzzfnv .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#yqvpyigpsb .gt_row {
+#tvwjqzzfnv .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1221,7 +1221,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   overflow-x: hidden;
 }
 
-#yqvpyigpsb .gt_stub {
+#tvwjqzzfnv .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1234,7 +1234,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   padding-right: 5px;
 }
 
-#yqvpyigpsb .gt_stub_row_group {
+#tvwjqzzfnv .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1248,15 +1248,15 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   vertical-align: top;
 }
 
-#yqvpyigpsb .gt_row_group_first td {
+#tvwjqzzfnv .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#yqvpyigpsb .gt_row_group_first th {
+#tvwjqzzfnv .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#yqvpyigpsb .gt_summary_row {
+#tvwjqzzfnv .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1266,16 +1266,16 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   padding-right: 5px;
 }
 
-#yqvpyigpsb .gt_first_summary_row {
+#tvwjqzzfnv .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#yqvpyigpsb .gt_first_summary_row.thick {
+#tvwjqzzfnv .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#yqvpyigpsb .gt_last_summary_row {
+#tvwjqzzfnv .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1285,7 +1285,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   border-bottom-color: #D3D3D3;
 }
 
-#yqvpyigpsb .gt_grand_summary_row {
+#tvwjqzzfnv .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1295,7 +1295,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   padding-right: 5px;
 }
 
-#yqvpyigpsb .gt_first_grand_summary_row {
+#tvwjqzzfnv .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1305,7 +1305,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   border-top-color: #D3D3D3;
 }
 
-#yqvpyigpsb .gt_last_grand_summary_row_top {
+#tvwjqzzfnv .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1315,11 +1315,11 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   border-bottom-color: #D3D3D3;
 }
 
-#yqvpyigpsb .gt_striped {
+#tvwjqzzfnv .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#yqvpyigpsb .gt_table_body {
+#tvwjqzzfnv .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1328,7 +1328,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   border-bottom-color: #D3D3D3;
 }
 
-#yqvpyigpsb .gt_footnotes {
+#tvwjqzzfnv .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1342,7 +1342,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   border-right-color: #D3D3D3;
 }
 
-#yqvpyigpsb .gt_footnote {
+#tvwjqzzfnv .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1351,7 +1351,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   padding-right: 5px;
 }
 
-#yqvpyigpsb .gt_sourcenotes {
+#tvwjqzzfnv .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1365,7 +1365,7 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   border-right-color: #D3D3D3;
 }
 
-#yqvpyigpsb .gt_sourcenote {
+#tvwjqzzfnv .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1373,72 +1373,72 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
   padding-right: 5px;
 }
 
-#yqvpyigpsb .gt_left {
+#tvwjqzzfnv .gt_left {
   text-align: left;
 }
 
-#yqvpyigpsb .gt_center {
+#tvwjqzzfnv .gt_center {
   text-align: center;
 }
 
-#yqvpyigpsb .gt_right {
+#tvwjqzzfnv .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#yqvpyigpsb .gt_font_normal {
+#tvwjqzzfnv .gt_font_normal {
   font-weight: normal;
 }
 
-#yqvpyigpsb .gt_font_bold {
+#tvwjqzzfnv .gt_font_bold {
   font-weight: bold;
 }
 
-#yqvpyigpsb .gt_font_italic {
+#tvwjqzzfnv .gt_font_italic {
   font-style: italic;
 }
 
-#yqvpyigpsb .gt_super {
+#tvwjqzzfnv .gt_super {
   font-size: 65%;
 }
 
-#yqvpyigpsb .gt_footnote_marks {
+#tvwjqzzfnv .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#yqvpyigpsb .gt_asterisk {
+#tvwjqzzfnv .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#yqvpyigpsb .gt_indent_1 {
+#tvwjqzzfnv .gt_indent_1 {
   text-indent: 5px;
 }
 
-#yqvpyigpsb .gt_indent_2 {
+#tvwjqzzfnv .gt_indent_2 {
   text-indent: 10px;
 }
 
-#yqvpyigpsb .gt_indent_3 {
+#tvwjqzzfnv .gt_indent_3 {
   text-indent: 15px;
 }
 
-#yqvpyigpsb .gt_indent_4 {
+#tvwjqzzfnv .gt_indent_4 {
   text-indent: 20px;
 }
 
-#yqvpyigpsb .gt_indent_5 {
+#tvwjqzzfnv .gt_indent_5 {
   text-indent: 25px;
 }
 
-#yqvpyigpsb .katex-display {
+#tvwjqzzfnv .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#yqvpyigpsb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tvwjqzzfnv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1543,19 +1543,6 @@ Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra ana
 </section>
 <section id="sec-complementario-descriptivos" class="level2" data-number="A.7">
 <h2 data-number="A.7" class="anchored" data-anchor-id="sec-complementario-descriptivos"><span class="header-section-number">A.7</span> Descriptivos por ola</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Nota
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Pendiente: texto que comente los descriptivos por ola (por ejemplo, la evolución de la razón salarial percibida).</p>
-</div>
-</div>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código</summary>
@@ -1568,23 +1555,23 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
 </figcaption>
 <div aria-describedby="tbl-desc-cont-ola-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="vduuvhfggh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#vduuvhfggh table {
+<div id="ugdcmuqktp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ugdcmuqktp table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#vduuvhfggh thead, #vduuvhfggh tbody, #vduuvhfggh tfoot, #vduuvhfggh tr, #vduuvhfggh td, #vduuvhfggh th {
+#ugdcmuqktp thead, #ugdcmuqktp tbody, #ugdcmuqktp tfoot, #ugdcmuqktp tr, #ugdcmuqktp td, #ugdcmuqktp th {
   border-style: none;
 }
 
-#vduuvhfggh p {
+#ugdcmuqktp p {
   margin: 0;
   padding: 0;
 }
 
-#vduuvhfggh .gt_table {
+#ugdcmuqktp .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1610,12 +1597,12 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   border-left-color: #D3D3D3;
 }
 
-#vduuvhfggh .gt_caption {
+#ugdcmuqktp .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#vduuvhfggh .gt_title {
+#ugdcmuqktp .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1627,7 +1614,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   border-bottom-width: 0;
 }
 
-#vduuvhfggh .gt_subtitle {
+#ugdcmuqktp .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1639,7 +1626,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   border-top-width: 0;
 }
 
-#vduuvhfggh .gt_heading {
+#ugdcmuqktp .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1651,13 +1638,13 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   border-right-color: #D3D3D3;
 }
 
-#vduuvhfggh .gt_bottom_border {
+#ugdcmuqktp .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#vduuvhfggh .gt_col_headings {
+#ugdcmuqktp .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1672,7 +1659,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   border-right-color: #D3D3D3;
 }
 
-#vduuvhfggh .gt_col_heading {
+#ugdcmuqktp .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1692,7 +1679,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   overflow-x: hidden;
 }
 
-#vduuvhfggh .gt_column_spanner_outer {
+#ugdcmuqktp .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1704,15 +1691,15 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   padding-right: 4px;
 }
 
-#vduuvhfggh .gt_column_spanner_outer:first-child {
+#ugdcmuqktp .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#vduuvhfggh .gt_column_spanner_outer:last-child {
+#ugdcmuqktp .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#vduuvhfggh .gt_column_spanner {
+#ugdcmuqktp .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1724,11 +1711,11 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   width: 100%;
 }
 
-#vduuvhfggh .gt_spanner_row {
+#ugdcmuqktp .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#vduuvhfggh .gt_group_heading {
+#ugdcmuqktp .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1754,7 +1741,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   text-align: left;
 }
 
-#vduuvhfggh .gt_empty_group_heading {
+#ugdcmuqktp .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1769,15 +1756,15 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   vertical-align: middle;
 }
 
-#vduuvhfggh .gt_from_md > :first-child {
+#ugdcmuqktp .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#vduuvhfggh .gt_from_md > :last-child {
+#ugdcmuqktp .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#vduuvhfggh .gt_row {
+#ugdcmuqktp .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1796,7 +1783,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   overflow-x: hidden;
 }
 
-#vduuvhfggh .gt_stub {
+#ugdcmuqktp .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1809,7 +1796,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   padding-right: 5px;
 }
 
-#vduuvhfggh .gt_stub_row_group {
+#ugdcmuqktp .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1823,15 +1810,15 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   vertical-align: top;
 }
 
-#vduuvhfggh .gt_row_group_first td {
+#ugdcmuqktp .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#vduuvhfggh .gt_row_group_first th {
+#ugdcmuqktp .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#vduuvhfggh .gt_summary_row {
+#ugdcmuqktp .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1841,16 +1828,16 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   padding-right: 5px;
 }
 
-#vduuvhfggh .gt_first_summary_row {
+#ugdcmuqktp .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#vduuvhfggh .gt_first_summary_row.thick {
+#ugdcmuqktp .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#vduuvhfggh .gt_last_summary_row {
+#ugdcmuqktp .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1860,7 +1847,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   border-bottom-color: #D3D3D3;
 }
 
-#vduuvhfggh .gt_grand_summary_row {
+#ugdcmuqktp .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1870,7 +1857,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   padding-right: 5px;
 }
 
-#vduuvhfggh .gt_first_grand_summary_row {
+#ugdcmuqktp .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1880,7 +1867,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   border-top-color: #D3D3D3;
 }
 
-#vduuvhfggh .gt_last_grand_summary_row_top {
+#ugdcmuqktp .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1890,11 +1877,11 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   border-bottom-color: #D3D3D3;
 }
 
-#vduuvhfggh .gt_striped {
+#ugdcmuqktp .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#vduuvhfggh .gt_table_body {
+#ugdcmuqktp .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1903,7 +1890,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   border-bottom-color: #D3D3D3;
 }
 
-#vduuvhfggh .gt_footnotes {
+#ugdcmuqktp .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1917,7 +1904,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   border-right-color: #D3D3D3;
 }
 
-#vduuvhfggh .gt_footnote {
+#ugdcmuqktp .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1926,7 +1913,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   padding-right: 5px;
 }
 
-#vduuvhfggh .gt_sourcenotes {
+#ugdcmuqktp .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1940,7 +1927,7 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   border-right-color: #D3D3D3;
 }
 
-#vduuvhfggh .gt_sourcenote {
+#ugdcmuqktp .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1948,72 +1935,72 @@ Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica,
   padding-right: 5px;
 }
 
-#vduuvhfggh .gt_left {
+#ugdcmuqktp .gt_left {
   text-align: left;
 }
 
-#vduuvhfggh .gt_center {
+#ugdcmuqktp .gt_center {
   text-align: center;
 }
 
-#vduuvhfggh .gt_right {
+#ugdcmuqktp .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#vduuvhfggh .gt_font_normal {
+#ugdcmuqktp .gt_font_normal {
   font-weight: normal;
 }
 
-#vduuvhfggh .gt_font_bold {
+#ugdcmuqktp .gt_font_bold {
   font-weight: bold;
 }
 
-#vduuvhfggh .gt_font_italic {
+#ugdcmuqktp .gt_font_italic {
   font-style: italic;
 }
 
-#vduuvhfggh .gt_super {
+#ugdcmuqktp .gt_super {
   font-size: 65%;
 }
 
-#vduuvhfggh .gt_footnote_marks {
+#ugdcmuqktp .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#vduuvhfggh .gt_asterisk {
+#ugdcmuqktp .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#vduuvhfggh .gt_indent_1 {
+#ugdcmuqktp .gt_indent_1 {
   text-indent: 5px;
 }
 
-#vduuvhfggh .gt_indent_2 {
+#ugdcmuqktp .gt_indent_2 {
   text-indent: 10px;
 }
 
-#vduuvhfggh .gt_indent_3 {
+#ugdcmuqktp .gt_indent_3 {
   text-indent: 15px;
 }
 
-#vduuvhfggh .gt_indent_4 {
+#ugdcmuqktp .gt_indent_4 {
   text-indent: 20px;
 }
 
-#vduuvhfggh .gt_indent_5 {
+#ugdcmuqktp .gt_indent_5 {
   text-indent: 25px;
 }
 
-#vduuvhfggh .katex-display {
+#ugdcmuqktp .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#vduuvhfggh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ugdcmuqktp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2245,23 +2232,23 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
 </figcaption>
 <div aria-describedby="tbl-desc-cat-ola-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="lwlkivvemq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#lwlkivvemq table {
+<div id="uzmyjjhyrh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#uzmyjjhyrh table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#lwlkivvemq thead, #lwlkivvemq tbody, #lwlkivvemq tfoot, #lwlkivvemq tr, #lwlkivvemq td, #lwlkivvemq th {
+#uzmyjjhyrh thead, #uzmyjjhyrh tbody, #uzmyjjhyrh tfoot, #uzmyjjhyrh tr, #uzmyjjhyrh td, #uzmyjjhyrh th {
   border-style: none;
 }
 
-#lwlkivvemq p {
+#uzmyjjhyrh p {
   margin: 0;
   padding: 0;
 }
 
-#lwlkivvemq .gt_table {
+#uzmyjjhyrh .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2287,12 +2274,12 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   border-left-color: #D3D3D3;
 }
 
-#lwlkivvemq .gt_caption {
+#uzmyjjhyrh .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#lwlkivvemq .gt_title {
+#uzmyjjhyrh .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2304,7 +2291,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   border-bottom-width: 0;
 }
 
-#lwlkivvemq .gt_subtitle {
+#uzmyjjhyrh .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2316,7 +2303,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   border-top-width: 0;
 }
 
-#lwlkivvemq .gt_heading {
+#uzmyjjhyrh .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2328,13 +2315,13 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   border-right-color: #D3D3D3;
 }
 
-#lwlkivvemq .gt_bottom_border {
+#uzmyjjhyrh .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#lwlkivvemq .gt_col_headings {
+#uzmyjjhyrh .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2349,7 +2336,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   border-right-color: #D3D3D3;
 }
 
-#lwlkivvemq .gt_col_heading {
+#uzmyjjhyrh .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2369,7 +2356,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   overflow-x: hidden;
 }
 
-#lwlkivvemq .gt_column_spanner_outer {
+#uzmyjjhyrh .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2381,15 +2368,15 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   padding-right: 4px;
 }
 
-#lwlkivvemq .gt_column_spanner_outer:first-child {
+#uzmyjjhyrh .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#lwlkivvemq .gt_column_spanner_outer:last-child {
+#uzmyjjhyrh .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#lwlkivvemq .gt_column_spanner {
+#uzmyjjhyrh .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2401,11 +2388,11 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   width: 100%;
 }
 
-#lwlkivvemq .gt_spanner_row {
+#uzmyjjhyrh .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#lwlkivvemq .gt_group_heading {
+#uzmyjjhyrh .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2431,7 +2418,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   text-align: left;
 }
 
-#lwlkivvemq .gt_empty_group_heading {
+#uzmyjjhyrh .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2446,15 +2433,15 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   vertical-align: middle;
 }
 
-#lwlkivvemq .gt_from_md > :first-child {
+#uzmyjjhyrh .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#lwlkivvemq .gt_from_md > :last-child {
+#uzmyjjhyrh .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#lwlkivvemq .gt_row {
+#uzmyjjhyrh .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2473,7 +2460,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   overflow-x: hidden;
 }
 
-#lwlkivvemq .gt_stub {
+#uzmyjjhyrh .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2486,7 +2473,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   padding-right: 5px;
 }
 
-#lwlkivvemq .gt_stub_row_group {
+#uzmyjjhyrh .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2500,15 +2487,15 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   vertical-align: top;
 }
 
-#lwlkivvemq .gt_row_group_first td {
+#uzmyjjhyrh .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#lwlkivvemq .gt_row_group_first th {
+#uzmyjjhyrh .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#lwlkivvemq .gt_summary_row {
+#uzmyjjhyrh .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2518,16 +2505,16 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   padding-right: 5px;
 }
 
-#lwlkivvemq .gt_first_summary_row {
+#uzmyjjhyrh .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#lwlkivvemq .gt_first_summary_row.thick {
+#uzmyjjhyrh .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#lwlkivvemq .gt_last_summary_row {
+#uzmyjjhyrh .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2537,7 +2524,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   border-bottom-color: #D3D3D3;
 }
 
-#lwlkivvemq .gt_grand_summary_row {
+#uzmyjjhyrh .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2547,7 +2534,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   padding-right: 5px;
 }
 
-#lwlkivvemq .gt_first_grand_summary_row {
+#uzmyjjhyrh .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2557,7 +2544,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   border-top-color: #D3D3D3;
 }
 
-#lwlkivvemq .gt_last_grand_summary_row_top {
+#uzmyjjhyrh .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2567,11 +2554,11 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   border-bottom-color: #D3D3D3;
 }
 
-#lwlkivvemq .gt_striped {
+#uzmyjjhyrh .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#lwlkivvemq .gt_table_body {
+#uzmyjjhyrh .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2580,7 +2567,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   border-bottom-color: #D3D3D3;
 }
 
-#lwlkivvemq .gt_footnotes {
+#uzmyjjhyrh .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2594,7 +2581,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   border-right-color: #D3D3D3;
 }
 
-#lwlkivvemq .gt_footnote {
+#uzmyjjhyrh .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2603,7 +2590,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   padding-right: 5px;
 }
 
-#lwlkivvemq .gt_sourcenotes {
+#uzmyjjhyrh .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2617,7 +2604,7 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   border-right-color: #D3D3D3;
 }
 
-#lwlkivvemq .gt_sourcenote {
+#uzmyjjhyrh .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2625,72 +2612,72 @@ Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analíti
   padding-right: 5px;
 }
 
-#lwlkivvemq .gt_left {
+#uzmyjjhyrh .gt_left {
   text-align: left;
 }
 
-#lwlkivvemq .gt_center {
+#uzmyjjhyrh .gt_center {
   text-align: center;
 }
 
-#lwlkivvemq .gt_right {
+#uzmyjjhyrh .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#lwlkivvemq .gt_font_normal {
+#uzmyjjhyrh .gt_font_normal {
   font-weight: normal;
 }
 
-#lwlkivvemq .gt_font_bold {
+#uzmyjjhyrh .gt_font_bold {
   font-weight: bold;
 }
 
-#lwlkivvemq .gt_font_italic {
+#uzmyjjhyrh .gt_font_italic {
   font-style: italic;
 }
 
-#lwlkivvemq .gt_super {
+#uzmyjjhyrh .gt_super {
   font-size: 65%;
 }
 
-#lwlkivvemq .gt_footnote_marks {
+#uzmyjjhyrh .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#lwlkivvemq .gt_asterisk {
+#uzmyjjhyrh .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#lwlkivvemq .gt_indent_1 {
+#uzmyjjhyrh .gt_indent_1 {
   text-indent: 5px;
 }
 
-#lwlkivvemq .gt_indent_2 {
+#uzmyjjhyrh .gt_indent_2 {
   text-indent: 10px;
 }
 
-#lwlkivvemq .gt_indent_3 {
+#uzmyjjhyrh .gt_indent_3 {
   text-indent: 15px;
 }
 
-#lwlkivvemq .gt_indent_4 {
+#uzmyjjhyrh .gt_indent_4 {
   text-indent: 20px;
 }
 
-#lwlkivvemq .gt_indent_5 {
+#uzmyjjhyrh .gt_indent_5 {
   text-indent: 25px;
 }
 
-#lwlkivvemq .katex-display {
+#uzmyjjhyrh .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#lwlkivvemq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#uzmyjjhyrh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2858,23 +2845,23 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
 </figcaption>
 <div aria-describedby="tbl-h3-tiempo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="dmcejrrvqt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#dmcejrrvqt table {
+<div id="kfkelqnrod" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#kfkelqnrod table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#dmcejrrvqt thead, #dmcejrrvqt tbody, #dmcejrrvqt tfoot, #dmcejrrvqt tr, #dmcejrrvqt td, #dmcejrrvqt th {
+#kfkelqnrod thead, #kfkelqnrod tbody, #kfkelqnrod tfoot, #kfkelqnrod tr, #kfkelqnrod td, #kfkelqnrod th {
   border-style: none;
 }
 
-#dmcejrrvqt p {
+#kfkelqnrod p {
   margin: 0;
   padding: 0;
 }
 
-#dmcejrrvqt .gt_table {
+#kfkelqnrod .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2900,12 +2887,12 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   border-left-color: #D3D3D3;
 }
 
-#dmcejrrvqt .gt_caption {
+#kfkelqnrod .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#dmcejrrvqt .gt_title {
+#kfkelqnrod .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2917,7 +2904,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   border-bottom-width: 0;
 }
 
-#dmcejrrvqt .gt_subtitle {
+#kfkelqnrod .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2929,7 +2916,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   border-top-width: 0;
 }
 
-#dmcejrrvqt .gt_heading {
+#kfkelqnrod .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2941,13 +2928,13 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   border-right-color: #D3D3D3;
 }
 
-#dmcejrrvqt .gt_bottom_border {
+#kfkelqnrod .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#dmcejrrvqt .gt_col_headings {
+#kfkelqnrod .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2962,7 +2949,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   border-right-color: #D3D3D3;
 }
 
-#dmcejrrvqt .gt_col_heading {
+#kfkelqnrod .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2982,7 +2969,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   overflow-x: hidden;
 }
 
-#dmcejrrvqt .gt_column_spanner_outer {
+#kfkelqnrod .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2994,15 +2981,15 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   padding-right: 4px;
 }
 
-#dmcejrrvqt .gt_column_spanner_outer:first-child {
+#kfkelqnrod .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#dmcejrrvqt .gt_column_spanner_outer:last-child {
+#kfkelqnrod .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#dmcejrrvqt .gt_column_spanner {
+#kfkelqnrod .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3014,11 +3001,11 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   width: 100%;
 }
 
-#dmcejrrvqt .gt_spanner_row {
+#kfkelqnrod .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#dmcejrrvqt .gt_group_heading {
+#kfkelqnrod .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3044,7 +3031,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   text-align: left;
 }
 
-#dmcejrrvqt .gt_empty_group_heading {
+#kfkelqnrod .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3059,15 +3046,15 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   vertical-align: middle;
 }
 
-#dmcejrrvqt .gt_from_md > :first-child {
+#kfkelqnrod .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#dmcejrrvqt .gt_from_md > :last-child {
+#kfkelqnrod .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#dmcejrrvqt .gt_row {
+#kfkelqnrod .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3086,7 +3073,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   overflow-x: hidden;
 }
 
-#dmcejrrvqt .gt_stub {
+#kfkelqnrod .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3099,7 +3086,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   padding-right: 5px;
 }
 
-#dmcejrrvqt .gt_stub_row_group {
+#kfkelqnrod .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3113,15 +3100,15 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   vertical-align: top;
 }
 
-#dmcejrrvqt .gt_row_group_first td {
+#kfkelqnrod .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#dmcejrrvqt .gt_row_group_first th {
+#kfkelqnrod .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#dmcejrrvqt .gt_summary_row {
+#kfkelqnrod .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3131,16 +3118,16 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   padding-right: 5px;
 }
 
-#dmcejrrvqt .gt_first_summary_row {
+#kfkelqnrod .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#dmcejrrvqt .gt_first_summary_row.thick {
+#kfkelqnrod .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#dmcejrrvqt .gt_last_summary_row {
+#kfkelqnrod .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3150,7 +3137,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   border-bottom-color: #D3D3D3;
 }
 
-#dmcejrrvqt .gt_grand_summary_row {
+#kfkelqnrod .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3160,7 +3147,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   padding-right: 5px;
 }
 
-#dmcejrrvqt .gt_first_grand_summary_row {
+#kfkelqnrod .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3170,7 +3157,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   border-top-color: #D3D3D3;
 }
 
-#dmcejrrvqt .gt_last_grand_summary_row_top {
+#kfkelqnrod .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3180,11 +3167,11 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   border-bottom-color: #D3D3D3;
 }
 
-#dmcejrrvqt .gt_striped {
+#kfkelqnrod .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#dmcejrrvqt .gt_table_body {
+#kfkelqnrod .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3193,7 +3180,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   border-bottom-color: #D3D3D3;
 }
 
-#dmcejrrvqt .gt_footnotes {
+#kfkelqnrod .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3207,7 +3194,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   border-right-color: #D3D3D3;
 }
 
-#dmcejrrvqt .gt_footnote {
+#kfkelqnrod .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3216,7 +3203,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   padding-right: 5px;
 }
 
-#dmcejrrvqt .gt_sourcenotes {
+#kfkelqnrod .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3230,7 +3217,7 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   border-right-color: #D3D3D3;
 }
 
-#dmcejrrvqt .gt_sourcenote {
+#kfkelqnrod .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3238,72 +3225,72 @@ Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción 
   padding-right: 5px;
 }
 
-#dmcejrrvqt .gt_left {
+#kfkelqnrod .gt_left {
   text-align: left;
 }
 
-#dmcejrrvqt .gt_center {
+#kfkelqnrod .gt_center {
   text-align: center;
 }
 
-#dmcejrrvqt .gt_right {
+#kfkelqnrod .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#dmcejrrvqt .gt_font_normal {
+#kfkelqnrod .gt_font_normal {
   font-weight: normal;
 }
 
-#dmcejrrvqt .gt_font_bold {
+#kfkelqnrod .gt_font_bold {
   font-weight: bold;
 }
 
-#dmcejrrvqt .gt_font_italic {
+#kfkelqnrod .gt_font_italic {
   font-style: italic;
 }
 
-#dmcejrrvqt .gt_super {
+#kfkelqnrod .gt_super {
   font-size: 65%;
 }
 
-#dmcejrrvqt .gt_footnote_marks {
+#kfkelqnrod .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#dmcejrrvqt .gt_asterisk {
+#kfkelqnrod .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#dmcejrrvqt .gt_indent_1 {
+#kfkelqnrod .gt_indent_1 {
   text-indent: 5px;
 }
 
-#dmcejrrvqt .gt_indent_2 {
+#kfkelqnrod .gt_indent_2 {
   text-indent: 10px;
 }
 
-#dmcejrrvqt .gt_indent_3 {
+#kfkelqnrod .gt_indent_3 {
   text-indent: 15px;
 }
 
-#dmcejrrvqt .gt_indent_4 {
+#kfkelqnrod .gt_indent_4 {
   text-indent: 20px;
 }
 
-#dmcejrrvqt .gt_indent_5 {
+#kfkelqnrod .gt_indent_5 {
   text-indent: 25px;
 }
 
-#dmcejrrvqt .katex-display {
+#kfkelqnrod .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#dmcejrrvqt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#kfkelqnrod div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3553,23 +3540,23 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
 </figcaption>
 <div aria-describedby="tbl-brant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="lpxejldsfq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#lpxejldsfq table {
+<div id="xipmupjzou" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xipmupjzou table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#lpxejldsfq thead, #lpxejldsfq tbody, #lpxejldsfq tfoot, #lpxejldsfq tr, #lpxejldsfq td, #lpxejldsfq th {
+#xipmupjzou thead, #xipmupjzou tbody, #xipmupjzou tfoot, #xipmupjzou tr, #xipmupjzou td, #xipmupjzou th {
   border-style: none;
 }
 
-#lpxejldsfq p {
+#xipmupjzou p {
   margin: 0;
   padding: 0;
 }
 
-#lpxejldsfq .gt_table {
+#xipmupjzou .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3595,12 +3582,12 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   border-left-color: #D3D3D3;
 }
 
-#lpxejldsfq .gt_caption {
+#xipmupjzou .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#lpxejldsfq .gt_title {
+#xipmupjzou .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3612,7 +3599,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   border-bottom-width: 0;
 }
 
-#lpxejldsfq .gt_subtitle {
+#xipmupjzou .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3624,7 +3611,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   border-top-width: 0;
 }
 
-#lpxejldsfq .gt_heading {
+#xipmupjzou .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3636,13 +3623,13 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   border-right-color: #D3D3D3;
 }
 
-#lpxejldsfq .gt_bottom_border {
+#xipmupjzou .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#lpxejldsfq .gt_col_headings {
+#xipmupjzou .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3657,7 +3644,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   border-right-color: #D3D3D3;
 }
 
-#lpxejldsfq .gt_col_heading {
+#xipmupjzou .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3677,7 +3664,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   overflow-x: hidden;
 }
 
-#lpxejldsfq .gt_column_spanner_outer {
+#xipmupjzou .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3689,15 +3676,15 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   padding-right: 4px;
 }
 
-#lpxejldsfq .gt_column_spanner_outer:first-child {
+#xipmupjzou .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#lpxejldsfq .gt_column_spanner_outer:last-child {
+#xipmupjzou .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#lpxejldsfq .gt_column_spanner {
+#xipmupjzou .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3709,11 +3696,11 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   width: 100%;
 }
 
-#lpxejldsfq .gt_spanner_row {
+#xipmupjzou .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#lpxejldsfq .gt_group_heading {
+#xipmupjzou .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3739,7 +3726,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   text-align: left;
 }
 
-#lpxejldsfq .gt_empty_group_heading {
+#xipmupjzou .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3754,15 +3741,15 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   vertical-align: middle;
 }
 
-#lpxejldsfq .gt_from_md > :first-child {
+#xipmupjzou .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#lpxejldsfq .gt_from_md > :last-child {
+#xipmupjzou .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#lpxejldsfq .gt_row {
+#xipmupjzou .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3781,7 +3768,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   overflow-x: hidden;
 }
 
-#lpxejldsfq .gt_stub {
+#xipmupjzou .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3794,7 +3781,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   padding-right: 5px;
 }
 
-#lpxejldsfq .gt_stub_row_group {
+#xipmupjzou .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3808,15 +3795,15 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   vertical-align: top;
 }
 
-#lpxejldsfq .gt_row_group_first td {
+#xipmupjzou .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#lpxejldsfq .gt_row_group_first th {
+#xipmupjzou .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#lpxejldsfq .gt_summary_row {
+#xipmupjzou .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3826,16 +3813,16 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   padding-right: 5px;
 }
 
-#lpxejldsfq .gt_first_summary_row {
+#xipmupjzou .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#lpxejldsfq .gt_first_summary_row.thick {
+#xipmupjzou .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#lpxejldsfq .gt_last_summary_row {
+#xipmupjzou .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3845,7 +3832,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   border-bottom-color: #D3D3D3;
 }
 
-#lpxejldsfq .gt_grand_summary_row {
+#xipmupjzou .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3855,7 +3842,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   padding-right: 5px;
 }
 
-#lpxejldsfq .gt_first_grand_summary_row {
+#xipmupjzou .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3865,7 +3852,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   border-top-color: #D3D3D3;
 }
 
-#lpxejldsfq .gt_last_grand_summary_row_top {
+#xipmupjzou .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3875,11 +3862,11 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   border-bottom-color: #D3D3D3;
 }
 
-#lpxejldsfq .gt_striped {
+#xipmupjzou .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#lpxejldsfq .gt_table_body {
+#xipmupjzou .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3888,7 +3875,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   border-bottom-color: #D3D3D3;
 }
 
-#lpxejldsfq .gt_footnotes {
+#xipmupjzou .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3902,7 +3889,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   border-right-color: #D3D3D3;
 }
 
-#lpxejldsfq .gt_footnote {
+#xipmupjzou .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3911,7 +3898,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   padding-right: 5px;
 }
 
-#lpxejldsfq .gt_sourcenotes {
+#xipmupjzou .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3925,7 +3912,7 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   border-right-color: #D3D3D3;
 }
 
-#lpxejldsfq .gt_sourcenote {
+#xipmupjzou .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3933,72 +3920,72 @@ Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, s
   padding-right: 5px;
 }
 
-#lpxejldsfq .gt_left {
+#xipmupjzou .gt_left {
   text-align: left;
 }
 
-#lpxejldsfq .gt_center {
+#xipmupjzou .gt_center {
   text-align: center;
 }
 
-#lpxejldsfq .gt_right {
+#xipmupjzou .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#lpxejldsfq .gt_font_normal {
+#xipmupjzou .gt_font_normal {
   font-weight: normal;
 }
 
-#lpxejldsfq .gt_font_bold {
+#xipmupjzou .gt_font_bold {
   font-weight: bold;
 }
 
-#lpxejldsfq .gt_font_italic {
+#xipmupjzou .gt_font_italic {
   font-style: italic;
 }
 
-#lpxejldsfq .gt_super {
+#xipmupjzou .gt_super {
   font-size: 65%;
 }
 
-#lpxejldsfq .gt_footnote_marks {
+#xipmupjzou .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#lpxejldsfq .gt_asterisk {
+#xipmupjzou .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#lpxejldsfq .gt_indent_1 {
+#xipmupjzou .gt_indent_1 {
   text-indent: 5px;
 }
 
-#lpxejldsfq .gt_indent_2 {
+#xipmupjzou .gt_indent_2 {
   text-indent: 10px;
 }
 
-#lpxejldsfq .gt_indent_3 {
+#xipmupjzou .gt_indent_3 {
   text-indent: 15px;
 }
 
-#lpxejldsfq .gt_indent_4 {
+#xipmupjzou .gt_indent_4 {
   text-indent: 20px;
 }
 
-#lpxejldsfq .gt_indent_5 {
+#xipmupjzou .gt_indent_5 {
   text-indent: 25px;
 }
 
-#lpxejldsfq .katex-display {
+#xipmupjzou .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#lpxejldsfq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#xipmupjzou div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -4167,23 +4154,23 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
 </figcaption>
 <div aria-describedby="tbl-wald-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="lcovokhxeg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#lcovokhxeg table {
+<div id="umznvrxlpt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#umznvrxlpt table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#lcovokhxeg thead, #lcovokhxeg tbody, #lcovokhxeg tfoot, #lcovokhxeg tr, #lcovokhxeg td, #lcovokhxeg th {
+#umznvrxlpt thead, #umznvrxlpt tbody, #umznvrxlpt tfoot, #umznvrxlpt tr, #umznvrxlpt td, #umznvrxlpt th {
   border-style: none;
 }
 
-#lcovokhxeg p {
+#umznvrxlpt p {
   margin: 0;
   padding: 0;
 }
 
-#lcovokhxeg .gt_table {
+#umznvrxlpt .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -4209,12 +4196,12 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   border-left-color: #D3D3D3;
 }
 
-#lcovokhxeg .gt_caption {
+#umznvrxlpt .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#lcovokhxeg .gt_title {
+#umznvrxlpt .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -4226,7 +4213,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   border-bottom-width: 0;
 }
 
-#lcovokhxeg .gt_subtitle {
+#umznvrxlpt .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -4238,7 +4225,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   border-top-width: 0;
 }
 
-#lcovokhxeg .gt_heading {
+#umznvrxlpt .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -4250,13 +4237,13 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   border-right-color: #D3D3D3;
 }
 
-#lcovokhxeg .gt_bottom_border {
+#umznvrxlpt .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#lcovokhxeg .gt_col_headings {
+#umznvrxlpt .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4271,7 +4258,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   border-right-color: #D3D3D3;
 }
 
-#lcovokhxeg .gt_col_heading {
+#umznvrxlpt .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4291,7 +4278,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   overflow-x: hidden;
 }
 
-#lcovokhxeg .gt_column_spanner_outer {
+#umznvrxlpt .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4303,15 +4290,15 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   padding-right: 4px;
 }
 
-#lcovokhxeg .gt_column_spanner_outer:first-child {
+#umznvrxlpt .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#lcovokhxeg .gt_column_spanner_outer:last-child {
+#umznvrxlpt .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#lcovokhxeg .gt_column_spanner {
+#umznvrxlpt .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -4323,11 +4310,11 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   width: 100%;
 }
 
-#lcovokhxeg .gt_spanner_row {
+#umznvrxlpt .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#lcovokhxeg .gt_group_heading {
+#umznvrxlpt .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4353,7 +4340,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   text-align: left;
 }
 
-#lcovokhxeg .gt_empty_group_heading {
+#umznvrxlpt .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -4368,15 +4355,15 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   vertical-align: middle;
 }
 
-#lcovokhxeg .gt_from_md > :first-child {
+#umznvrxlpt .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#lcovokhxeg .gt_from_md > :last-child {
+#umznvrxlpt .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#lcovokhxeg .gt_row {
+#umznvrxlpt .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4395,7 +4382,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   overflow-x: hidden;
 }
 
-#lcovokhxeg .gt_stub {
+#umznvrxlpt .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4408,7 +4395,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   padding-right: 5px;
 }
 
-#lcovokhxeg .gt_stub_row_group {
+#umznvrxlpt .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4422,15 +4409,15 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   vertical-align: top;
 }
 
-#lcovokhxeg .gt_row_group_first td {
+#umznvrxlpt .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#lcovokhxeg .gt_row_group_first th {
+#umznvrxlpt .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#lcovokhxeg .gt_summary_row {
+#umznvrxlpt .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4440,16 +4427,16 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   padding-right: 5px;
 }
 
-#lcovokhxeg .gt_first_summary_row {
+#umznvrxlpt .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#lcovokhxeg .gt_first_summary_row.thick {
+#umznvrxlpt .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#lcovokhxeg .gt_last_summary_row {
+#umznvrxlpt .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4459,7 +4446,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   border-bottom-color: #D3D3D3;
 }
 
-#lcovokhxeg .gt_grand_summary_row {
+#umznvrxlpt .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4469,7 +4456,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   padding-right: 5px;
 }
 
-#lcovokhxeg .gt_first_grand_summary_row {
+#umznvrxlpt .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4479,7 +4466,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   border-top-color: #D3D3D3;
 }
 
-#lcovokhxeg .gt_last_grand_summary_row_top {
+#umznvrxlpt .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4489,11 +4476,11 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   border-bottom-color: #D3D3D3;
 }
 
-#lcovokhxeg .gt_striped {
+#umznvrxlpt .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#lcovokhxeg .gt_table_body {
+#umznvrxlpt .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4502,7 +4489,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   border-bottom-color: #D3D3D3;
 }
 
-#lcovokhxeg .gt_footnotes {
+#umznvrxlpt .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4516,7 +4503,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   border-right-color: #D3D3D3;
 }
 
-#lcovokhxeg .gt_footnote {
+#umznvrxlpt .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -4525,7 +4512,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   padding-right: 5px;
 }
 
-#lcovokhxeg .gt_sourcenotes {
+#umznvrxlpt .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4539,7 +4526,7 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   border-right-color: #D3D3D3;
 }
 
-#lcovokhxeg .gt_sourcenote {
+#umznvrxlpt .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -4547,72 +4534,72 @@ Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
   padding-right: 5px;
 }
 
-#lcovokhxeg .gt_left {
+#umznvrxlpt .gt_left {
   text-align: left;
 }
 
-#lcovokhxeg .gt_center {
+#umznvrxlpt .gt_center {
   text-align: center;
 }
 
-#lcovokhxeg .gt_right {
+#umznvrxlpt .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#lcovokhxeg .gt_font_normal {
+#umznvrxlpt .gt_font_normal {
   font-weight: normal;
 }
 
-#lcovokhxeg .gt_font_bold {
+#umznvrxlpt .gt_font_bold {
   font-weight: bold;
 }
 
-#lcovokhxeg .gt_font_italic {
+#umznvrxlpt .gt_font_italic {
   font-style: italic;
 }
 
-#lcovokhxeg .gt_super {
+#umznvrxlpt .gt_super {
   font-size: 65%;
 }
 
-#lcovokhxeg .gt_footnote_marks {
+#umznvrxlpt .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#lcovokhxeg .gt_asterisk {
+#umznvrxlpt .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#lcovokhxeg .gt_indent_1 {
+#umznvrxlpt .gt_indent_1 {
   text-indent: 5px;
 }
 
-#lcovokhxeg .gt_indent_2 {
+#umznvrxlpt .gt_indent_2 {
   text-indent: 10px;
 }
 
-#lcovokhxeg .gt_indent_3 {
+#umznvrxlpt .gt_indent_3 {
   text-indent: 15px;
 }
 
-#lcovokhxeg .gt_indent_4 {
+#umznvrxlpt .gt_indent_4 {
   text-indent: 20px;
 }
 
-#lcovokhxeg .gt_indent_5 {
+#umznvrxlpt .gt_indent_5 {
   text-indent: 25px;
 }
 
-#lcovokhxeg .katex-display {
+#umznvrxlpt .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#lcovokhxeg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#umznvrxlpt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -4689,23 +4676,23 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
 </figcaption>
 <div aria-describedby="tbl-pseudo-r2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="hrxvsnxfio" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#hrxvsnxfio table {
+<div id="gedqrocgqe" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gedqrocgqe table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#hrxvsnxfio thead, #hrxvsnxfio tbody, #hrxvsnxfio tfoot, #hrxvsnxfio tr, #hrxvsnxfio td, #hrxvsnxfio th {
+#gedqrocgqe thead, #gedqrocgqe tbody, #gedqrocgqe tfoot, #gedqrocgqe tr, #gedqrocgqe td, #gedqrocgqe th {
   border-style: none;
 }
 
-#hrxvsnxfio p {
+#gedqrocgqe p {
   margin: 0;
   padding: 0;
 }
 
-#hrxvsnxfio .gt_table {
+#gedqrocgqe .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -4731,12 +4718,12 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   border-left-color: #D3D3D3;
 }
 
-#hrxvsnxfio .gt_caption {
+#gedqrocgqe .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#hrxvsnxfio .gt_title {
+#gedqrocgqe .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -4748,7 +4735,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   border-bottom-width: 0;
 }
 
-#hrxvsnxfio .gt_subtitle {
+#gedqrocgqe .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -4760,7 +4747,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   border-top-width: 0;
 }
 
-#hrxvsnxfio .gt_heading {
+#gedqrocgqe .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -4772,13 +4759,13 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   border-right-color: #D3D3D3;
 }
 
-#hrxvsnxfio .gt_bottom_border {
+#gedqrocgqe .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#hrxvsnxfio .gt_col_headings {
+#gedqrocgqe .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4793,7 +4780,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   border-right-color: #D3D3D3;
 }
 
-#hrxvsnxfio .gt_col_heading {
+#gedqrocgqe .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4813,7 +4800,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   overflow-x: hidden;
 }
 
-#hrxvsnxfio .gt_column_spanner_outer {
+#gedqrocgqe .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4825,15 +4812,15 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   padding-right: 4px;
 }
 
-#hrxvsnxfio .gt_column_spanner_outer:first-child {
+#gedqrocgqe .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#hrxvsnxfio .gt_column_spanner_outer:last-child {
+#gedqrocgqe .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#hrxvsnxfio .gt_column_spanner {
+#gedqrocgqe .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -4845,11 +4832,11 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   width: 100%;
 }
 
-#hrxvsnxfio .gt_spanner_row {
+#gedqrocgqe .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#hrxvsnxfio .gt_group_heading {
+#gedqrocgqe .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4875,7 +4862,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   text-align: left;
 }
 
-#hrxvsnxfio .gt_empty_group_heading {
+#gedqrocgqe .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -4890,15 +4877,15 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   vertical-align: middle;
 }
 
-#hrxvsnxfio .gt_from_md > :first-child {
+#gedqrocgqe .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#hrxvsnxfio .gt_from_md > :last-child {
+#gedqrocgqe .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#hrxvsnxfio .gt_row {
+#gedqrocgqe .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4917,7 +4904,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   overflow-x: hidden;
 }
 
-#hrxvsnxfio .gt_stub {
+#gedqrocgqe .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4930,7 +4917,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   padding-right: 5px;
 }
 
-#hrxvsnxfio .gt_stub_row_group {
+#gedqrocgqe .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4944,15 +4931,15 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   vertical-align: top;
 }
 
-#hrxvsnxfio .gt_row_group_first td {
+#gedqrocgqe .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#hrxvsnxfio .gt_row_group_first th {
+#gedqrocgqe .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#hrxvsnxfio .gt_summary_row {
+#gedqrocgqe .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4962,16 +4949,16 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   padding-right: 5px;
 }
 
-#hrxvsnxfio .gt_first_summary_row {
+#gedqrocgqe .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#hrxvsnxfio .gt_first_summary_row.thick {
+#gedqrocgqe .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#hrxvsnxfio .gt_last_summary_row {
+#gedqrocgqe .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4981,7 +4968,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   border-bottom-color: #D3D3D3;
 }
 
-#hrxvsnxfio .gt_grand_summary_row {
+#gedqrocgqe .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4991,7 +4978,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   padding-right: 5px;
 }
 
-#hrxvsnxfio .gt_first_grand_summary_row {
+#gedqrocgqe .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5001,7 +4988,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   border-top-color: #D3D3D3;
 }
 
-#hrxvsnxfio .gt_last_grand_summary_row_top {
+#gedqrocgqe .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5011,11 +4998,11 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   border-bottom-color: #D3D3D3;
 }
 
-#hrxvsnxfio .gt_striped {
+#gedqrocgqe .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#hrxvsnxfio .gt_table_body {
+#gedqrocgqe .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -5024,7 +5011,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   border-bottom-color: #D3D3D3;
 }
 
-#hrxvsnxfio .gt_footnotes {
+#gedqrocgqe .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -5038,7 +5025,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   border-right-color: #D3D3D3;
 }
 
-#hrxvsnxfio .gt_footnote {
+#gedqrocgqe .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -5047,7 +5034,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   padding-right: 5px;
 }
 
-#hrxvsnxfio .gt_sourcenotes {
+#gedqrocgqe .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -5061,7 +5048,7 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   border-right-color: #D3D3D3;
 }
 
-#hrxvsnxfio .gt_sourcenote {
+#gedqrocgqe .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -5069,72 +5056,72 @@ Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
   padding-right: 5px;
 }
 
-#hrxvsnxfio .gt_left {
+#gedqrocgqe .gt_left {
   text-align: left;
 }
 
-#hrxvsnxfio .gt_center {
+#gedqrocgqe .gt_center {
   text-align: center;
 }
 
-#hrxvsnxfio .gt_right {
+#gedqrocgqe .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#hrxvsnxfio .gt_font_normal {
+#gedqrocgqe .gt_font_normal {
   font-weight: normal;
 }
 
-#hrxvsnxfio .gt_font_bold {
+#gedqrocgqe .gt_font_bold {
   font-weight: bold;
 }
 
-#hrxvsnxfio .gt_font_italic {
+#gedqrocgqe .gt_font_italic {
   font-style: italic;
 }
 
-#hrxvsnxfio .gt_super {
+#gedqrocgqe .gt_super {
   font-size: 65%;
 }
 
-#hrxvsnxfio .gt_footnote_marks {
+#gedqrocgqe .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#hrxvsnxfio .gt_asterisk {
+#gedqrocgqe .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#hrxvsnxfio .gt_indent_1 {
+#gedqrocgqe .gt_indent_1 {
   text-indent: 5px;
 }
 
-#hrxvsnxfio .gt_indent_2 {
+#gedqrocgqe .gt_indent_2 {
   text-indent: 10px;
 }
 
-#hrxvsnxfio .gt_indent_3 {
+#gedqrocgqe .gt_indent_3 {
   text-indent: 15px;
 }
 
-#hrxvsnxfio .gt_indent_4 {
+#gedqrocgqe .gt_indent_4 {
   text-indent: 20px;
 }
 
-#hrxvsnxfio .gt_indent_5 {
+#gedqrocgqe .gt_indent_5 {
   text-indent: 25px;
 }
 
-#hrxvsnxfio .katex-display {
+#gedqrocgqe .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#hrxvsnxfio div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#gedqrocgqe div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -5231,23 +5218,23 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
 </figcaption>
 <div aria-describedby="tbl-forma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="oafckufkau" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#oafckufkau table {
+<div id="uhdyubcglk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#uhdyubcglk table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#oafckufkau thead, #oafckufkau tbody, #oafckufkau tfoot, #oafckufkau tr, #oafckufkau td, #oafckufkau th {
+#uhdyubcglk thead, #uhdyubcglk tbody, #uhdyubcglk tfoot, #uhdyubcglk tr, #uhdyubcglk td, #uhdyubcglk th {
   border-style: none;
 }
 
-#oafckufkau p {
+#uhdyubcglk p {
   margin: 0;
   padding: 0;
 }
 
-#oafckufkau .gt_table {
+#uhdyubcglk .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -5273,12 +5260,12 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   border-left-color: #D3D3D3;
 }
 
-#oafckufkau .gt_caption {
+#uhdyubcglk .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#oafckufkau .gt_title {
+#uhdyubcglk .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -5290,7 +5277,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   border-bottom-width: 0;
 }
 
-#oafckufkau .gt_subtitle {
+#uhdyubcglk .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -5302,7 +5289,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   border-top-width: 0;
 }
 
-#oafckufkau .gt_heading {
+#uhdyubcglk .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -5314,13 +5301,13 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   border-right-color: #D3D3D3;
 }
 
-#oafckufkau .gt_bottom_border {
+#uhdyubcglk .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#oafckufkau .gt_col_headings {
+#uhdyubcglk .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -5335,7 +5322,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   border-right-color: #D3D3D3;
 }
 
-#oafckufkau .gt_col_heading {
+#uhdyubcglk .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5355,7 +5342,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   overflow-x: hidden;
 }
 
-#oafckufkau .gt_column_spanner_outer {
+#uhdyubcglk .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5367,15 +5354,15 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   padding-right: 4px;
 }
 
-#oafckufkau .gt_column_spanner_outer:first-child {
+#uhdyubcglk .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#oafckufkau .gt_column_spanner_outer:last-child {
+#uhdyubcglk .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#oafckufkau .gt_column_spanner {
+#uhdyubcglk .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -5387,11 +5374,11 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   width: 100%;
 }
 
-#oafckufkau .gt_spanner_row {
+#uhdyubcglk .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#oafckufkau .gt_group_heading {
+#uhdyubcglk .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5417,7 +5404,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   text-align: left;
 }
 
-#oafckufkau .gt_empty_group_heading {
+#uhdyubcglk .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -5432,15 +5419,15 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   vertical-align: middle;
 }
 
-#oafckufkau .gt_from_md > :first-child {
+#uhdyubcglk .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#oafckufkau .gt_from_md > :last-child {
+#uhdyubcglk .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#oafckufkau .gt_row {
+#uhdyubcglk .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5459,7 +5446,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   overflow-x: hidden;
 }
 
-#oafckufkau .gt_stub {
+#uhdyubcglk .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5472,7 +5459,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   padding-right: 5px;
 }
 
-#oafckufkau .gt_stub_row_group {
+#uhdyubcglk .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5486,15 +5473,15 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   vertical-align: top;
 }
 
-#oafckufkau .gt_row_group_first td {
+#uhdyubcglk .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#oafckufkau .gt_row_group_first th {
+#uhdyubcglk .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#oafckufkau .gt_summary_row {
+#uhdyubcglk .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -5504,16 +5491,16 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   padding-right: 5px;
 }
 
-#oafckufkau .gt_first_summary_row {
+#uhdyubcglk .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#oafckufkau .gt_first_summary_row.thick {
+#uhdyubcglk .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#oafckufkau .gt_last_summary_row {
+#uhdyubcglk .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5523,7 +5510,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   border-bottom-color: #D3D3D3;
 }
 
-#oafckufkau .gt_grand_summary_row {
+#uhdyubcglk .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -5533,7 +5520,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   padding-right: 5px;
 }
 
-#oafckufkau .gt_first_grand_summary_row {
+#uhdyubcglk .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5543,7 +5530,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   border-top-color: #D3D3D3;
 }
 
-#oafckufkau .gt_last_grand_summary_row_top {
+#uhdyubcglk .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5553,11 +5540,11 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   border-bottom-color: #D3D3D3;
 }
 
-#oafckufkau .gt_striped {
+#uhdyubcglk .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#oafckufkau .gt_table_body {
+#uhdyubcglk .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -5566,7 +5553,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   border-bottom-color: #D3D3D3;
 }
 
-#oafckufkau .gt_footnotes {
+#uhdyubcglk .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -5580,7 +5567,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   border-right-color: #D3D3D3;
 }
 
-#oafckufkau .gt_footnote {
+#uhdyubcglk .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -5589,7 +5576,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   padding-right: 5px;
 }
 
-#oafckufkau .gt_sourcenotes {
+#uhdyubcglk .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -5603,7 +5590,7 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   border-right-color: #D3D3D3;
 }
 
-#oafckufkau .gt_sourcenote {
+#uhdyubcglk .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -5611,72 +5598,72 @@ Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores contin
   padding-right: 5px;
 }
 
-#oafckufkau .gt_left {
+#uhdyubcglk .gt_left {
   text-align: left;
 }
 
-#oafckufkau .gt_center {
+#uhdyubcglk .gt_center {
   text-align: center;
 }
 
-#oafckufkau .gt_right {
+#uhdyubcglk .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#oafckufkau .gt_font_normal {
+#uhdyubcglk .gt_font_normal {
   font-weight: normal;
 }
 
-#oafckufkau .gt_font_bold {
+#uhdyubcglk .gt_font_bold {
   font-weight: bold;
 }
 
-#oafckufkau .gt_font_italic {
+#uhdyubcglk .gt_font_italic {
   font-style: italic;
 }
 
-#oafckufkau .gt_super {
+#uhdyubcglk .gt_super {
   font-size: 65%;
 }
 
-#oafckufkau .gt_footnote_marks {
+#uhdyubcglk .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#oafckufkau .gt_asterisk {
+#uhdyubcglk .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#oafckufkau .gt_indent_1 {
+#uhdyubcglk .gt_indent_1 {
   text-indent: 5px;
 }
 
-#oafckufkau .gt_indent_2 {
+#uhdyubcglk .gt_indent_2 {
   text-indent: 10px;
 }
 
-#oafckufkau .gt_indent_3 {
+#uhdyubcglk .gt_indent_3 {
   text-indent: 15px;
 }
 
-#oafckufkau .gt_indent_4 {
+#uhdyubcglk .gt_indent_4 {
   text-indent: 20px;
 }
 
-#oafckufkau .gt_indent_5 {
+#uhdyubcglk .gt_indent_5 {
   text-indent: 25px;
 }
 
-#oafckufkau .katex-display {
+#uhdyubcglk .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#oafckufkau div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#uhdyubcglk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -5737,23 +5724,23 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
 </figcaption>
 <div aria-describedby="tbl-linealidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="mqhkmqmphv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#mqhkmqmphv table {
+<div id="ildxgggpgo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ildxgggpgo table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#mqhkmqmphv thead, #mqhkmqmphv tbody, #mqhkmqmphv tfoot, #mqhkmqmphv tr, #mqhkmqmphv td, #mqhkmqmphv th {
+#ildxgggpgo thead, #ildxgggpgo tbody, #ildxgggpgo tfoot, #ildxgggpgo tr, #ildxgggpgo td, #ildxgggpgo th {
   border-style: none;
 }
 
-#mqhkmqmphv p {
+#ildxgggpgo p {
   margin: 0;
   padding: 0;
 }
 
-#mqhkmqmphv .gt_table {
+#ildxgggpgo .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -5779,12 +5766,12 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   border-left-color: #D3D3D3;
 }
 
-#mqhkmqmphv .gt_caption {
+#ildxgggpgo .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#mqhkmqmphv .gt_title {
+#ildxgggpgo .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -5796,7 +5783,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   border-bottom-width: 0;
 }
 
-#mqhkmqmphv .gt_subtitle {
+#ildxgggpgo .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -5808,7 +5795,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   border-top-width: 0;
 }
 
-#mqhkmqmphv .gt_heading {
+#ildxgggpgo .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -5820,13 +5807,13 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   border-right-color: #D3D3D3;
 }
 
-#mqhkmqmphv .gt_bottom_border {
+#ildxgggpgo .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#mqhkmqmphv .gt_col_headings {
+#ildxgggpgo .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -5841,7 +5828,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   border-right-color: #D3D3D3;
 }
 
-#mqhkmqmphv .gt_col_heading {
+#ildxgggpgo .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5861,7 +5848,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   overflow-x: hidden;
 }
 
-#mqhkmqmphv .gt_column_spanner_outer {
+#ildxgggpgo .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5873,15 +5860,15 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   padding-right: 4px;
 }
 
-#mqhkmqmphv .gt_column_spanner_outer:first-child {
+#ildxgggpgo .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#mqhkmqmphv .gt_column_spanner_outer:last-child {
+#ildxgggpgo .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#mqhkmqmphv .gt_column_spanner {
+#ildxgggpgo .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -5893,11 +5880,11 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   width: 100%;
 }
 
-#mqhkmqmphv .gt_spanner_row {
+#ildxgggpgo .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#mqhkmqmphv .gt_group_heading {
+#ildxgggpgo .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5923,7 +5910,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   text-align: left;
 }
 
-#mqhkmqmphv .gt_empty_group_heading {
+#ildxgggpgo .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -5938,15 +5925,15 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   vertical-align: middle;
 }
 
-#mqhkmqmphv .gt_from_md > :first-child {
+#ildxgggpgo .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#mqhkmqmphv .gt_from_md > :last-child {
+#ildxgggpgo .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#mqhkmqmphv .gt_row {
+#ildxgggpgo .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5965,7 +5952,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   overflow-x: hidden;
 }
 
-#mqhkmqmphv .gt_stub {
+#ildxgggpgo .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5978,7 +5965,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   padding-right: 5px;
 }
 
-#mqhkmqmphv .gt_stub_row_group {
+#ildxgggpgo .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5992,15 +5979,15 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   vertical-align: top;
 }
 
-#mqhkmqmphv .gt_row_group_first td {
+#ildxgggpgo .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#mqhkmqmphv .gt_row_group_first th {
+#ildxgggpgo .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#mqhkmqmphv .gt_summary_row {
+#ildxgggpgo .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -6010,16 +5997,16 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   padding-right: 5px;
 }
 
-#mqhkmqmphv .gt_first_summary_row {
+#ildxgggpgo .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#mqhkmqmphv .gt_first_summary_row.thick {
+#ildxgggpgo .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#mqhkmqmphv .gt_last_summary_row {
+#ildxgggpgo .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6029,7 +6016,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   border-bottom-color: #D3D3D3;
 }
 
-#mqhkmqmphv .gt_grand_summary_row {
+#ildxgggpgo .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -6039,7 +6026,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   padding-right: 5px;
 }
 
-#mqhkmqmphv .gt_first_grand_summary_row {
+#ildxgggpgo .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6049,7 +6036,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   border-top-color: #D3D3D3;
 }
 
-#mqhkmqmphv .gt_last_grand_summary_row_top {
+#ildxgggpgo .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6059,11 +6046,11 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   border-bottom-color: #D3D3D3;
 }
 
-#mqhkmqmphv .gt_striped {
+#ildxgggpgo .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#mqhkmqmphv .gt_table_body {
+#ildxgggpgo .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -6072,7 +6059,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   border-bottom-color: #D3D3D3;
 }
 
-#mqhkmqmphv .gt_footnotes {
+#ildxgggpgo .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -6086,7 +6073,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   border-right-color: #D3D3D3;
 }
 
-#mqhkmqmphv .gt_footnote {
+#ildxgggpgo .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -6095,7 +6082,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   padding-right: 5px;
 }
 
-#mqhkmqmphv .gt_sourcenotes {
+#ildxgggpgo .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -6109,7 +6096,7 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   border-right-color: #D3D3D3;
 }
 
-#mqhkmqmphv .gt_sourcenote {
+#ildxgggpgo .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -6117,72 +6104,72 @@ Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones
   padding-right: 5px;
 }
 
-#mqhkmqmphv .gt_left {
+#ildxgggpgo .gt_left {
   text-align: left;
 }
 
-#mqhkmqmphv .gt_center {
+#ildxgggpgo .gt_center {
   text-align: center;
 }
 
-#mqhkmqmphv .gt_right {
+#ildxgggpgo .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#mqhkmqmphv .gt_font_normal {
+#ildxgggpgo .gt_font_normal {
   font-weight: normal;
 }
 
-#mqhkmqmphv .gt_font_bold {
+#ildxgggpgo .gt_font_bold {
   font-weight: bold;
 }
 
-#mqhkmqmphv .gt_font_italic {
+#ildxgggpgo .gt_font_italic {
   font-style: italic;
 }
 
-#mqhkmqmphv .gt_super {
+#ildxgggpgo .gt_super {
   font-size: 65%;
 }
 
-#mqhkmqmphv .gt_footnote_marks {
+#ildxgggpgo .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#mqhkmqmphv .gt_asterisk {
+#ildxgggpgo .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#mqhkmqmphv .gt_indent_1 {
+#ildxgggpgo .gt_indent_1 {
   text-indent: 5px;
 }
 
-#mqhkmqmphv .gt_indent_2 {
+#ildxgggpgo .gt_indent_2 {
   text-indent: 10px;
 }
 
-#mqhkmqmphv .gt_indent_3 {
+#ildxgggpgo .gt_indent_3 {
   text-indent: 15px;
 }
 
-#mqhkmqmphv .gt_indent_4 {
+#ildxgggpgo .gt_indent_4 {
   text-indent: 20px;
 }
 
-#mqhkmqmphv .gt_indent_5 {
+#ildxgggpgo .gt_indent_5 {
   text-indent: 25px;
 }
 
-#mqhkmqmphv .katex-display {
+#ildxgggpgo .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#mqhkmqmphv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ildxgggpgo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

@@ -71,7 +71,7 @@ En 2019, el instrumento consistió en entrevistas individuales cara a cara con c
 
 
 
-Para incorporar las variables {~~recuperadas desde la ISSP~>que la base consolidada no incluye en el formato requerido y que se tomaron de la base ISSP~~} (montos percibidos del presidente y del obrero en 1999, y estatus social subjetivo en 2009 y 2019), se asignó a cada caso de la ISSP el identificador de su caso en la CEP (`id_bu`). En 1999, donde la ISSP no trae identificador, se construyó una llave con trece respuestas presentes en ambas bases (sexo, edad, estado civil, situación laboral y nueve preguntas sobre desigualdad y movilidad), de modo que dos casos con las mismas trece respuestas se consideran la misma persona. En 2009 se utilizó el identificador de la encuesta y en 2019 los últimos cuatro dígitos del identificador de caso. En cada ola se comprobó que el enlace fuera correcto. En 2009 y 2019 coinciden el sexo y la edad en todos los casos unidos, y en 1999 el monto de la ISSP cae en el tramo registrado por la CEP para la misma persona en los 1.503 casos. La unión recuperó todos los casos de 1999 y 2009 y 1.374 de los 1.380 casos de 2019. Los seis casos restantes quedan sin estatus subjetivo.
+Para incorporar las variables que la base consolidada no incluye en el formato requerido y que se tomaron de la base ISSP (montos percibidos del presidente y del obrero en 1999, y estatus social subjetivo en 2009 y 2019), se asignó a cada caso de la ISSP el identificador de su caso en la CEP (`id_bu`). En 1999, donde la ISSP no trae identificador, se construyó una llave con trece respuestas presentes en ambas bases (sexo, edad, estado civil, situación laboral y nueve preguntas sobre desigualdad y movilidad), de modo que dos casos con las mismas trece respuestas se consideran la misma persona. En 2009 se utilizó el identificador de la encuesta y en 2019 los últimos cuatro dígitos del identificador de caso. En cada ola se comprobó que el enlace fuera correcto. En 2009 y 2019 coinciden el sexo y la edad en todos los casos unidos, y en 1999 el monto de la ISSP cae en el tramo registrado por la CEP para la misma persona en los 1.503 casos. La unión recuperó todos los casos de 1999 y 2009 y 1.374 de los 1.380 casos de 2019. Los seis casos restantes quedan sin estatus subjetivo.
 
 ## Diseño muestral y ponderación {#sec-diseno}
 
@@ -116,10 +116,6 @@ sin_titulo(anexos$nivel)
 ```
 
 ## Descriptivos por ola {#sec-complementario-descriptivos}
-
-::: {.callout-note}
-Pendiente: texto que comente los descriptivos por ola (por ejemplo, la evolución de la razón salarial percibida).
-:::
 
 ```{r}
 #| label: tbl-desc-cont-ola
@@ -173,7 +169,7 @@ Pruebas sobre el modelo 8, salvo indicación. Generadas en `procesamiento/03_ane
 
 
 
-La prueba de Brant rechaza el supuesto en el conjunto del modelo, algo esperable con más de 3.000 casos, pero no lo rechaza para el decil 10, la percepción de meritocracia, su interacción con el ingreso, el centro ni la derecha. Queda cerca del umbral para la educación (p = 0,056) y lo rechaza para la brecha salarial (p = 0,023) y para dos categorías que no son contrastes de las hipótesis, no reporta en el ingreso (p = 0,004) y sin posición política (p = 0,005) (@tbl-brant). Los coeficientes estimados por corte mantienen su signo en casi todas las variables principales (@fig-odds-proporcionales). Las excepciones son dos. El año tiene un efecto negativo mucho mayor en el corte de "muy justo" que en los inferiores, y en 2019 es prácticamente nulo en el primer corte. La educación superior es positiva en los tres primeros cortes y negativa en el de "muy justo", aunque {==ningún coeficiente por corte se distingue con claridad de cero==}{>>Claude: cambiar por "ningún coeficiente por corte es significativo".<<}.
+La prueba de Brant rechaza el supuesto en el conjunto del modelo, algo esperable con más de 3.000 casos, pero no lo rechaza para el decil 10, la percepción de meritocracia, su interacción con el ingreso, el centro ni la derecha. Queda cerca del umbral para la educación (p = 0,056) y lo rechaza para la brecha salarial (p = 0,023) y para dos categorías que no son contrastes de las hipótesis, no reporta en el ingreso (p = 0,004) y sin posición política (p = 0,005) (@tbl-brant). Los coeficientes estimados por corte mantienen su signo en casi todas las variables principales (@fig-odds-proporcionales). Las excepciones son dos. El año tiene un efecto negativo mucho mayor en el corte de "muy justo" que en los inferiores, y en 2019 es prácticamente nulo en el primer corte. La educación superior es positiva en los tres primeros cortes y negativa en el de "muy justo", aunque ningún coeficiente por corte se distingue con claridad de cero.
 
 ```{r}
 #| label: tbl-brant

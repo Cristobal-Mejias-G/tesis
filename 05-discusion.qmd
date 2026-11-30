@@ -70,6 +70,7 @@ Pasar de preferencias declaradas a recomendaciones de política supone un salto 
 
 
 Esa distancia plantea, además, una dificultad. Si la oferta pública no es una alternativa equivalente, el rechazo al mercado no tiene por qué traducirse en apoyo a lo público, y quienes pueden pagar opciones privadas se retiran del sistema público y respaldan reducirlo a una red focalizada [@busemeyer_2020]. Esta combinación podría alimentar la desconfianza hacia las instituciones públicas y abrir espacio a discursos contrarios a la acción estatal, lo que es compatible con @kuhn_2011, quien encuentra en Suiza que quienes consideran injusta la desigualdad salarial simpatizan más con la izquierda, pero también con un partido populista de derecha. 
+
 ## Limitaciones {#sec-limitaciones}
 
 La principal limitación es la medición de la meritocracia. Como la medida A se aplicó en 1999 y la B en 2009 y 2019, no es posible separar un cambio en la relación entre creencias y preferencias de la diferencia entre ítems, por lo que los resultados se interpretan dentro de cada ola.

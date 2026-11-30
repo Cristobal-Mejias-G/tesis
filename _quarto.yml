@@ -1,6 +1,7 @@
 project:
   type: book
   output-dir: docs
+  post-render: _post-render.R
 
 book:
   title: "Justicia de Mercado en Salud: Un estudio de 20 años en Chile"
