@@ -1,25 +1,258 @@
 # Materiales complementarios {#sec-apendice-a}
 
-## Casos perdidos por variable y ola {#sec-complementario-perdidos}
-
 ```{r}
 #| label: setup-complementario
 #| include: false
 
+# Tablas generadas por procesamiento/02_analisis.R y 03_anexos.R (ejecutarlos antes de renderizar)
 library(gt)
-tablas_met <- readRDS(here::here("output", "tablas", "02_tablas.rds"))$metodologia
+library(texreg)
+
+todo       <- readRDS(here::here("output", "tablas", "02_tablas.rds"))
+tablas_met <- todo$metodologia
+tablas     <- todo$resultados
+anexos     <- readRDS(here::here("output", "tablas", "03_anexos.rds"))
 
 # El título va en tbl-cap del chunk: se quita el encabezado de gt para no duplicarlo.
+# Valores p con coma decimal; los menores a 0,001 como "< 0,001"
+fmt_p <- \(p) ifelse(p < 0.001, "< 0,001", formatC(p, format = "f", digits = 3, decimal.mark = ","))
+
 sin_titulo <- function(tabla) {
   tabla <- gt::rm_header(tabla)
   if (!knitr::is_html_output()) tabla <- gt::tab_options(tabla, table.font.size = gt::px(10))
   tabla
 }
+
+# Tabla de modelos ordinales (igual que en 04-resultados.qmd): log-odds, error estándar entre
+# paréntesis, sin las variables de control (fila "Controles" al pie).
+es_control <- \(nombres) grepl("^(sexo_f|edad|estatus_subjetivo)", names(nombres))
+nombres_sin_control <- tablas$nombres_coef[!es_control(tablas$nombres_coef)]
+
+tabla_modelos <- function(modelos, nombres = nombres_sin_control,
+                          nombres_modelos = paste("Modelo", seq_along(modelos))) {
+  controles <- sapply(modelos, \(m) if ("edad" %in% m@coef.names) "Sí" else "No")
+  m <- matrixreg(modelos,
+                 custom.model.names = nombres_modelos,
+                 custom.coef.map = nombres,
+                 custom.gof.rows = list("Controles" = unname(controles)),
+                 digits = 3)
+  datos <- as.data.frame(m[-1, ], stringsAsFactors = FALSE)
+  names(datos) <- c("Variable", m[1, -1])
+  datos$Variable[datos$Variable == ""] <- " "
+  gt(datos) |>
+    cols_label(Variable = "") |>
+    cols_align(align = "center", columns = -Variable) |>
+    tab_source_note("Errores estándar entre paréntesis. *** p < 0,001; ** p < 0,01; * p < 0,05.") |>
+    tab_source_note("Controles: sexo, edad, edad al cuadrado y estatus subjetivo.") |>
+    sin_titulo()
+}
 ```
+
+## Olas de la encuesta CEP {#sec-complementario-olas}
+
+
+
+| | CEP 1999 (N.° 39) | CEP 2009 (N.° 59) | CEP 2019 (N.° 83) |
+|---|---|---|---|
+| Población | 18 años y más, urbana y rural, todo el país, excepto Isla de Pascua | Misma población objetivo | Misma población objetivo |
+| Marco muestral | Censo de 1992 | Censo de 2002 | Censo de 2017 |
+| Diseño | Aleatorio y probabilístico en tres etapas (manzana, hogar, entrevistado) | Estratificado por región y zona urbana o rural, aleatorio y probabilístico en tres etapas | Mismo diseño estratificado, sin reemplazos |
+| Entrevistas | 1.503 | 1.505 | 1.380 |
+| Comunas | 150 | 146 | 128 |
+| Nivel de respuesta | 90% | 88% (sujetos originales) | 71% (sujetos originales) |
+| Error muestral | ±3% (varianza máxima, 95% de confianza) | ±3% | ±3% |
+| Trabajo de campo | 18 de marzo al 4 de abril de 2000 | 14 de mayo al 3 de junio de 2009 | 26 de abril al 3 de junio de 2019 |
+
+: Características de las tres olas de la encuesta CEP {#tbl-olas-cep tbl-colwidths="[16,28,28,28]"}
+
+En 2019, el instrumento consistió en entrevistas individuales cara a cara con cuestionario estructurado.
+
+## Recuperación de variables desde la base ISSP {#sec-recuperacion}
+
+
+
+Para incorporar las variables {~~recuperadas desde la ISSP~>que la base consolidada no incluye en el formato requerido y que se tomaron de la base ISSP~~} (montos percibidos del presidente y del obrero en 1999, y estatus social subjetivo en 2009 y 2019), se asignó a cada caso de la ISSP el identificador de su caso en la CEP (`id_bu`). En 1999, donde la ISSP no trae identificador, se construyó una llave con trece respuestas presentes en ambas bases (sexo, edad, estado civil, situación laboral y nueve preguntas sobre desigualdad y movilidad), de modo que dos casos con las mismas trece respuestas se consideran la misma persona. En 2009 se utilizó el identificador de la encuesta y en 2019 los últimos cuatro dígitos del identificador de caso. En cada ola se comprobó que el enlace fuera correcto. En 2009 y 2019 coinciden el sexo y la edad en todos los casos unidos, y en 1999 el monto de la ISSP cae en el tramo registrado por la CEP para la misma persona en los 1.503 casos. La unión recuperó todos los casos de 1999 y 2009 y 1.374 de los 1.380 casos de 2019. Los seis casos restantes quedan sin estatus subjetivo.
+
+## Diseño muestral y ponderación {#sec-diseno}
+
+
+
+Las encuestas CEP tienen un diseño muestral complejo, estratificado, por conglomerados y en tres etapas. Por ello, el manual de la base consolidada indica que el análisis debe incorporar, además del ponderador, las variables de estrato y conglomerado para estimar correctamente los errores estándar [@centrodeestudiospublicos_2026]. Las variables utilizadas son:
+
+- `pond`, el ponderador, que corrige por las probabilidades de selección en cada etapa y por no respuesta.
+- `estrato`, que agrupa los estratos definidos por región y zona (urbana o rural). En algunos años anteriores a 2010 se consideró una sola unidad primaria de muestreo por estrato, por lo que la base consolidada los agrupa. Los estratos son equivalentes entre encuestas.
+- `secu`, el conglomerado, identificado con números correlativos que no se repiten entre encuestas.
+
+El diseño se declaró con el paquete `survey` [@lumley_2004], a través de `srvyr`, tal como recomienda el manual (`as_survey(weights = pond, strata = estrato, ids = secu, nest = TRUE)`), después de realizar todas las recodificaciones. Dos decisiones adicionales siguen las indicaciones del manual y de la literatura especializada. Primero, los estratos con un único conglomerado aportan varianza cero (`survey.lonely.psu = "certainty"`, equivalente a `singleunit(certainty)` en Stata). Segundo, el análisis de la muestra analítica y de subgrupos se realiza filtrando sobre el diseño y no sobre la base de datos, porque filtrar la base subestima la varianza.
+
+## Depuración de la brecha salarial {#sec-complementario-brecha}
+
+
+
+Para limitar las respuestas fuera de rango, se asignó valor perdido a los montos de presidente menores a 250.001 pesos o mayores a 100.000.000, y a los de obrero menores a 40.001 o mayores a 999.999, con los mismos límites nominales en las tres olas. Quien no responde por el obrero casi siempre tampoco responde por el presidente, pero no al revés.
+
+Antes de aplicar esos límites, se corrigieron los montos que probablemente se declararon en miles de pesos. Los de obrero menores a 1.000 (26 casos: 17 en 2009 y 9 en 2019) y los de presidente menores a 100.000 (4 casos, todos de 2009) se multiplicaron por 1.000. La corrección de los montos de obrero permite calcular la brecha en 20 casos más (13 en 2009 y 7 en 2019). Los montos de presidente entre 100.000 y 200.000 no se corrigieron y siguen como perdidos, porque multiplicados quedarían en el tope del rango válido o por encima de él. Además, se asignó valor perdido a las razones menores o iguales a 1, es decir, a quienes declaran que el presidente gana lo mismo o menos que el obrero (3 casos, todos de 2019).
+
+## Casos perdidos por variable y ola {#sec-complementario-perdidos}
+
+
 
 ```{r}
 #| label: tbl-perdidos
 #| tbl-cap: "Casos perdidos por variable y año de la encuesta (base completa, sin ponderar)"
 
 sin_titulo(tablas_met$perdidos)
+```
+
+## Nivel por ola en la base completa {#sec-complementario-nivel}
+
+
+
+```{r}
+#| label: tbl-nivel-base
+#| tbl-cap: "Justicia de mercado en salud por ola: base completa, muestra analítica y casos excluidos (porcentajes ponderados)"
+
+sin_titulo(anexos$nivel)
+```
+
+## Descriptivos por ola {#sec-complementario-descriptivos}
+
+::: {.callout-note}
+Pendiente: texto que comente los descriptivos por ola (por ejemplo, la evolución de la razón salarial percibida).
+:::
+
+```{r}
+#| label: tbl-desc-cont-ola
+#| tbl-cap: "Variables continuas por año de la encuesta (muestra analítica, ponderado)"
+
+sin_titulo(anexos$desc_cont)
+```
+
+```{r}
+#| label: tbl-desc-cat-ola
+#| tbl-cap: "Variables categóricas por año de la encuesta (muestra analítica, porcentajes ponderados)"
+
+sin_titulo(anexos$desc_cat)
+```
+
+
+
+
+## Modelos por ola {#sec-complementario-h3}
+
+
+
+
+
+```{r}
+#| label: tbl-h3-tiempo
+#| tbl-cap: "Modelos estimados por separado en cada ola, con la interacción decil 10 x meritocracia (log-odds)"
+
+tabla_modelos(todo$modelos_ola_h2b,
+              nombres = tablas$nombres_coef[!es_control(tablas$nombres_coef)],
+              nombres_modelos = paste("Por ola,", names(todo$modelos_ola_h2b)))
+```
+
+## Efectos marginales promedio {#sec-complementario-ame}
+
+Los efectos marginales promedio (AME) de la @fig-ame-m8 expresan el modelo 8 como cambios en la probabilidad de responder "algo o muy justo", que es la suma de las probabilidades de las dos categorías superiores de la escala. Para cada persona de la muestra analítica se calculan dos probabilidades predichas, una con la variable de interés en su valor inicial y otra en su valor final, manteniendo los valores observados de esa persona en todas las demás variables, incluido el año de la encuesta. La diferencia entre ambas se promedia con los pesos del diseño muestral y se expresa en puntos porcentuales.
+
+Los contrastes son los siguientes. En las variables categóricas se compara el decil 10 con los deciles 1 a 9, la educación superior completa con la no completa, y el centro y la derecha con la izquierda. En las continuas, la brecha salarial pasa del percentil 10 al percentil 90 ponderados de la muestra analítica (razones de 8 y 112 veces) y la percepción de meritocracia pasa de 1 a 5. Como el modelo 8 incluye la interacción entre ingreso y meritocracia (H2b), el efecto de la meritocracia se calcula también por separado entre quienes pertenecen al decil 10 y entre quienes pertenecen a los deciles 1 a 9, promediando en cada caso sobre las personas de ese grupo. El efecto de la meritocracia en el conjunto de la muestra promedia sobre todos los grupos de ingreso, por lo que no equivale al coeficiente del modelo 8, que corresponde a los deciles 1 a 9.
+
+Los intervalos de confianza al 95 % se obtienen por simulación. Se extraen 1.000 vectores de coeficientes de una distribución normal con media en los coeficientes estimados y con la matriz de varianzas del diseño muestral, se calcula el AME con cada vector y se toman los percentiles 2,5 y 97,5 de los resultados. Así, los intervalos reflejan la incertidumbre del AME y no la del coeficiente en log-odds. El cálculo se hizo directamente a partir de los coeficientes de `svyolr`, sin paquetes de efectos marginales.
+
+
+## Pruebas del modelo {#sec-complementario-pruebas}
+
+
+Pruebas sobre el modelo 8, salvo indicación. Generadas en `procesamiento/03_anexos.R`.
+
+
+
+### Supuesto de odds proporcionales {#sec-complementario-brant}
+
+
+
+La prueba de Brant rechaza el supuesto en el conjunto del modelo, algo esperable con más de 3.000 casos, pero no lo rechaza para el decil 10, la percepción de meritocracia, su interacción con el ingreso, el centro ni la derecha. Queda cerca del umbral para la educación (p = 0,056) y lo rechaza para la brecha salarial (p = 0,023) y para dos categorías que no son contrastes de las hipótesis, no reporta en el ingreso (p = 0,004) y sin posición política (p = 0,005) (@tbl-brant). Los coeficientes estimados por corte mantienen su signo en casi todas las variables principales (@fig-odds-proporcionales). Las excepciones son dos. El año tiene un efecto negativo mucho mayor en el corte de "muy justo" que en los inferiores, y en 2019 es prácticamente nulo en el primer corte. La educación superior es positiva en los tres primeros cortes y negativa en el de "muy justo", aunque {==ningún coeficiente por corte se distingue con claridad de cero==}{>>Claude: cambiar por "ningún coeficiente por corte es significativo".<<}.
+
+```{r}
+#| label: tbl-brant
+#| tbl-cap: "Prueba de Brant del supuesto de odds proporcionales (modelo 8, sin ponderar)"
+
+anexos$brant |>
+  gt() |>
+  cols_label(termino = "Término", chi2 = "Chi²", gl = "gl", p = "p") |>
+  fmt_number(columns = chi2, decimals = 3, dec_mark = ",", sep_mark = ".") |>
+  fmt(columns = p, fns = fmt_p) |>
+  tab_source_note(paste("MASS::polr sin ponderar ni diseño (brant no acepta svyolr); solo diagnóstico.",
+                        "H0: el coeficiente es igual en los cuatro cortes.")) |>
+  sin_titulo()
+```
+
+```{r}
+#| label: fig-odds-proporcionales
+#| fig-cap: "Coeficientes del modelo 8 estimados como logit binario en cada corte acumulado y en el modelo ordinal (log-odds, IC 95 %)"
+
+knitr::include_graphics("../output/figuras/03_odds_proporcionales.png")
+```
+
+### Pruebas de Wald conjuntas {#sec-complementario-wald}
+
+El año y el bloque de interacciones con el tiempo son significativos (@tbl-wald). Los pseudo-R² son bajos, como es habitual en modelos de actitudes, y se informan solo como descriptivos (@tbl-pseudo-r2).
+
+```{r}
+#| label: tbl-wald
+#| tbl-cap: "Pruebas de Wald conjuntas para términos con varios coeficientes"
+
+anexos$wald |>
+  gt() |>
+  fmt(columns = p, fns = fmt_p) |>
+  tab_source_note("Prueba F con la varianza y los grados de libertad del diseño (equivalente a survey::regTermTest).") |>
+  sin_titulo()
+```
+
+```{r}
+#| label: tbl-pseudo-r2
+#| tbl-cap: "Pseudo-R² de los modelos 1 a 9 (descriptivo)"
+
+anexos$r2 |>
+  gt() |>
+  cols_label(mcfadden = "McFadden", nagelkerke = "Nagelkerke") |>
+  fmt_number(columns = -Modelo, decimals = 3, dec_mark = ",") |>
+  tab_source_note(paste("Calculados con MASS::polr sin ponderar. Con diseño complejo no hay verosimilitud",
+                        "verdadera, por lo que solo se informan como descriptivos.")) |>
+  sin_titulo()
+```
+
+### Forma funcional {#sec-complementario-forma}
+
+El término cuadrático de la brecha salarial no es significativo, por lo que el logaritmo es adecuado. El de la meritocracia sí lo es, lo que puede reflejar que la variable une dos medidas distintas. El nivel de la preferencia no cambia de forma lineal entre olas, lo que justifica tratar el año como factor en H5, mientras que el cambio de las interacciones con el tiempo es compatible con un cambio lineal en todas las variables salvo la meritocracia (p = 0,027), cuyo cambio se concentra entre 1999 y 2009, cuando también cambia la medida (@tbl-forma; @tbl-linealidad).
+
+```{r}
+#| label: tbl-forma
+#| tbl-cap: "Pruebas de forma funcional del año y de los predictores continuos (modelo 8)"
+
+anexos$forma |>
+  gt() |>
+  cols_label(b = "Estimación (log-odds)") |>
+  fmt_number(columns = b, decimals = 3, dec_mark = ",") |>
+  fmt(columns = p, fns = fmt_p) |>
+  tab_source_note(paste("Año: H0 b(2019) = 2 b(2009), cambio lineal entre olas. Continuos: término",
+                        "cuadrático agregado al modelo 8. Prueba F con la varianza del diseño (1 gl).",
+                        "La linealidad de las interacciones con el tiempo está en @tbl-linealidad.")) |>
+  sin_titulo()
+```
+
+La @tbl-linealidad proviene de un modelo complementario, igual al modelo 8 pero con cada variable principal interactuando con el año como categoría (2009 y 2019 frente a 1999). En ese modelo, el cambio es lineal si la diferencia de 2019 respecto de 1999 es el doble de la de 2009, es decir, si el cambio entre 2009 y 2019 es igual al cambio entre 1999 y 2009. Si la prueba no rechaza esa igualdad, el modelo 9, que resume el cambio con un solo coeficiente por década, es una aproximación adecuada.
+
+```{r}
+#| label: tbl-linealidad
+#| tbl-cap: "Prueba de linealidad del cambio entre olas en las interacciones con el año"
+
+tablas$linealidad |>
+  gt() |>
+  cols_label(desvio = "b(X x 2019) - 2 b(X x 2009)", gl = "gl", p = "p") |>
+  fmt_number(columns = p, decimals = 3, dec_mark = ",") |>
+  tab_source_note("Prueba de Wald con la varianza del diseño. Rechazar H0 indica que el cambio no es lineal.") |>
+  sin_titulo()
 ```

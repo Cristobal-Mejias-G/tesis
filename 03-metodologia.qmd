@@ -25,88 +25,76 @@ sin_titulo <- function(tabla) {
 
 ## Datos {#sec-datos}
 
-### Las tres olas {#sec-olas}
+El estudio utiliza las encuestas CEP N.° 39, 59 y 83, de 1999, 2009 y 2019, que incluyen el módulo de desigualdad social del International Social Survey Programme (ISSP), aplicado en Chile por el Centro de Estudios Públicos. Son muestras probabilísticas de la población de 18 años y más de todo el país, con 1.503, 1.505 y 1.380 entrevistas, respectivamente (@tbl-olas-cep). El trabajo de campo de la ola de 1999 se realizó entre marzo y abril de 2000.
 
-El estudio utiliza tres olas de la encuesta CEP, correspondientes a los años 1999, 2009 y 2019, que en conjunto permiten reconstruir la evolución de las variables de interés a lo largo de dos décadas.
+La fuente principal es la Base Consolidada de las encuestas CEP [@centrodeestudiospublicos_2026a], que incluye el ponderador y las variables de diseño muestral. Como la base consolidada no incluye tres variables en el formato requerido para alguna ola, estas se tomaron de la base que el ISSP publica para las mismas encuestas, es decir, de las mismas personas. Son los montos percibidos del sueldo del presidente de una gran empresa y de un obrero no calificado en 1999, que la base consolidada solo publica en tramos, y el estatus social subjetivo en 2009 y 2019, que no incluye. Los casos se enlazaron con el identificador de la CEP o, en 1999, con una llave de respuestas comunes, y el enlace se comprobó en cada ola (@sec-recuperacion).
 
-**CEP 1999 (N.° 39)**. Población de 18 años y más, urbana y rural, residente en todo el país, con exclusión de Isla de Pascua, según el Censo de 1992. Se entrevistó a 1.503 personas en 150 comunas, mediante muestreo aleatorio y probabilístico en tres etapas (manzana, hogar, entrevistado). El nivel de respuesta fue de 90%, con un error muestral estimado en ±3% (varianza máxima, 95% de confianza). El trabajo de campo se realizó entre el 18 de marzo y el 4 de abril de 2000.
-
-**CEP 2009 (N.° 59)**. Misma población objetivo, con cobertura basada en el Censo de 2002. Se entrevistó a 1.505 personas en 146 comunas, mediante muestreo estratificado por región y zona urbana/rural, aleatorio y probabilístico en tres etapas. El nivel de respuesta con sujetos originales fue de 88%, con un error muestral de ±3%. El trabajo de campo se realizó entre el 14 de mayo y el 3 de junio de 2009.
-
-**CEP 2019 (N.° 83)**. Misma población objetivo, con cobertura basada en el Censo de 2017. Se entrevistó a 1.380 personas en 128 comunas, mediante el mismo diseño muestral estratificado, sin uso de reemplazos. El nivel de respuesta con sujetos originales fue de 71%, con un error muestral de ±3%. El instrumento consistió en entrevistas individuales cara a cara con cuestionario estructurado, aplicadas entre el 26 de abril y el 3 de junio de 2019.
-
-### Base de datos y recuperación de variables desde la ISSP {#sec-recuperacion}
-
-Se utilizó la Base Consolidada de las encuestas CEP, publicada por el Centro de Estudios Públicos [@publicos_2026], filtrada a las encuestas N.° 39, 59 y 83. Esta base es la fuente principal de todas las variables del estudio, incluidos el ponderador y las variables de diseño muestral. Sin embargo, tres variables no estaban disponibles en la CEP en el formato requerido y se recuperaron desde las bases del módulo de desigualdad del ISSP, que corresponden a las mismas encuestas y, por lo tanto, a las mismas personas:
-
-- **Ingreso percibido del presidente de una gran empresa y de un obrero no calificado (1999).** La CEP 1999 solo publica estas preguntas en tramos de ingreso, mientras que la ISSP conserva el monto en pesos.
-- **Estatus social subjetivo (2009 y 2019).** La CEP no incluye esta pregunta en esas dos olas.
-
-Para incorporar estas variables se asignó a cada caso de la ISSP el identificador de su caso en la CEP (`id_bu`). En 1999, donde la ISSP no trae identificador, se construyó una llave con trece respuestas presentes en ambas bases (sexo, edad, estado civil, situación laboral y nueve preguntas sobre desigualdad y movilidad), de modo que dos casos con las mismas trece respuestas se consideran la misma persona. En 2009 se utilizó el identificador de la encuesta y en 2019 los últimos cuatro dígitos del identificador de caso. En cada ola se comprobó que el enlace fuera correcto: en 2009 y 2019 coinciden el sexo y la edad en todos los casos unidos, y en 1999 el monto de la ISSP cae en el tramo registrado por la CEP para la misma persona en los 1.503 casos. La unión recuperó todos los casos de 1999 y 2009 y 1.374 de los 1.380 casos de 2019. Los seis casos restantes quedan sin estatus subjetivo. 
-
-### Diseño muestral y ponderación {#sec-diseno}
-
-Las encuestas CEP tienen un diseño muestral complejo: estratificado, por conglomerados y en tres etapas. Por ello, el manual de la base consolidada indica que el análisis debe incorporar, además del ponderador, las variables de estrato y conglomerado para estimar correctamente los errores estándar [@publicos_2026]. Las variables utilizadas son:
-
-- `pond`, el ponderador, que corrige por las probabilidades de selección en cada etapa y por no respuesta.
-- `estrato`, que agrupa los estratos definidos por región y zona (urbana o rural). En algunos años anteriores a 2010 se consideró una sola unidad primaria de muestreo por estrato, por lo que la base consolidada los agrupa. Los estratos son equivalentes entre encuestas.
-- `secu`, el conglomerado, identificado con números correlativos que no se repiten entre encuestas.
-
-El diseño se declaró con el paquete `survey` [@lumley_2004], a través de `srvyr`, tal como recomienda el manual (`as_survey(weights = pond, strata = estrato, ids = secu, nest = TRUE)`), después de realizar todas las recodificaciones. Dos decisiones adicionales siguen las indicaciones del manual y de la literatura especializada. Primero, los estratos con un único conglomerado aportan varianza cero (`survey.lonely.psu = "certainty"`, equivalente a `singleunit(certainty)` en Stata). Segundo, el análisis de la muestra analítica y de subgrupos se realiza filtrando sobre el diseño y no sobre la base de datos, porque filtrar la base subestima la varianza.
+Los análisis incorporan el ponderador, los estratos y los conglomerados indicados en el manual de la base consolidada [@centrodeestudiospublicos_2026], mediante el paquete `survey` [@lumley_2004], y las submuestras se analizan filtrando sobre el diseño para no subestimar la varianza (@sec-diseno).
 
 ## Variables {#sec-variables}
 
-La @tbl-operacionalizacion resume las variables del estudio, su fuente, las olas en que están disponibles y el tratamiento aplicado. Las categorías finales de cada variable y su distribución en la muestra analítica se presentan en la @tbl-descriptiva.
+La @tbl-operacionalizacion resume las variables, su fuente, las olas disponibles y su tratamiento, y la @tbl-descriptiva, su distribución en la muestra analítica.
 
 | Variable | Hipótesis | Fuente | Años | Pregunta original | Tratamiento |
 |---|---|---|---|---|---|
 | Justicia de mercado en salud | Dependiente | CEP | 1999, 2009, 2019 | ¿Es justo o injusto, correcto o incorrecto, que las personas con ingresos más altos puedan pagar por una mejor atención de salud que las personas con ingresos más bajos? | Invertida; ordinal de cinco categorías (1 = muy injusto, 5 = muy justo) |
-| Posición socioeconómica | H1 | CEP | 1999, 2009, 2019 | Tramo de ingreso personal. Si no responde: tramo de ingreso total del hogar y ¿cuántas personas viven permanentemente en este hogar? | Punto medio del tramo personal o, si no responde, punto medio del tramo del hogar dividido por el número de personas; decil ponderado dentro de cada ola; dummies: deciles 1 a 9 (referencia), decil 10 y no reporta |
-| Percepción de meritocracia | H2 | CEP | 1999, 2009, 2019 | 1999: "En Chile las personas son remuneradas, es decir se les paga, por sus esfuerzos". 2009 y 2019: "Para surgir en la vida, ¿cuán importante cree Ud. que es el trabajo duro?" | Ítems categóricos invertidos (5 = mayor apoyo al esfuerzo), unidos en una sola variable y transformada a continua (1 a 5) |
-| Percepción de brecha salarial | H4 | CEP (2009, 2019); ISSP (1999) | 1999, 2009, 2019 | ¿Cuánto cree Ud. que gana el presidente de una gran empresa nacional? ¿Y un obrero no calificado de una fábrica? | Montos declarados en miles (obrero menor a 1.000, presidente menor a 100.000) multiplicados por 1.000; luego, montos fuera de rango como perdidos; logaritmo de la razón presidente / obrero |
-| Posición política | Control | CEP | 1999, 2009, 2019 | ¿Con cuál se identifica más o con cuál posición simpatiza Ud. más? | Cuatro categorías (izquierda, centro, derecha y sin posición); factor con izquierda como referencia |
-| Estatus social subjetivo | Control | CEP (1999); ISSP (2009, 2019) | 1999, 2009, 2019 | ¿Dónde se ubicaría Ud. en esta escala? | Escala de 1 a 10 llevada a un mismo sentido (10 = alto) |
+| Posición socioeconómica: ingreso | H1a | CEP | 1999, 2009, 2019 | Tramo de ingreso total del hogar y ¿cuántas personas viven permanentemente en este hogar? Si no responde: Tramo de ingreso personal | Punto medio del tramo del hogar dividido por el número de personas o, si no responde, punto medio del tramo personal; decil ponderado dentro de cada ola; dummies: deciles 1 a 9 (referencia), decil 10 y no reporta |
+| Percepción de meritocracia | H2a | CEP | 1999, 2009, 2019 | Medida A (1999): "En Chile las personas son remuneradas, es decir se les paga, por sus esfuerzos". Medida B (2009 y 2019): "Para surgir en la vida, ¿cuán importante cree Ud. que es el trabajo duro?" (@tbl-meritocracia) | Ítems categóricos invertidos (5 = mayor apoyo al esfuerzo), unidos en una sola variable, transformada a continua (1 a 5) y centrada en su media |
+| Percepción de desigualdad | H4 | Base consolidada CEP (2009, 2019); base ISSP (1999) | 1999, 2009, 2019 | ¿Cuánto cree Ud. que gana el presidente de una gran empresa nacional? ¿Y un obrero no calificado de una fábrica? | Logaritmo de la razón presidente / obrero, centrado en su media |
+| Posición política | H3 | CEP | 1999, 2009, 2019 | ¿Con cuál se identifica más o con cuál posición simpatiza Ud. más? | Cuatro categorías: izquierda (izquierda y centro izquierda), centro, derecha (derecha y centro derecha) y sin posición (independiente, ninguna, no sabe y no contesta); factor con izquierda como referencia |
+| Estatus social subjetivo | Control | Base consolidada CEP (1999); base ISSP (2009, 2019) | 1999, 2009, 2019 | ¿Dónde se ubicaría Ud. en esta escala? | Escala de 1 a 10 llevada a un mismo sentido (10 = alto) |
 | Sexo | Control | CEP | 1999, 2009, 2019 | Sexo de la persona entrevistada | Hombre (referencia), Mujer |
 | Edad | Control | CEP | 1999, 2009, 2019 | Edad exacta | Continua y al cuadrado (dividida por 100) |
-| Educación | Control | CEP | 1999, 2009, 2019 | Nivel educacional alcanzado | Recodificada en dos categorías: educación superior completa (universitaria, no universitaria, postgrado, magíster y doctorado) y sin educación superior completa |
-| Año de la encuesta | H5 | CEP | 1999, 2009, 2019 | No corresponde | Factor de tres categorías: 1999 (referencia), 2009 y 2019 |
+| Posición socioeconómica: educación | H1b | CEP | 1999, 2009, 2019 | Nivel educacional alcanzado | Recodificada en dos categorías: educación superior completa (universitaria, no universitaria, postgrado, magíster y doctorado) y sin educación superior completa |
+| Año de la encuesta | H5 | CEP | 1999, 2009, 2019 | No corresponde | Factor de tres categorías: 1999 (referencia), 2009 y 2019; en las interacciones del modelo 9, décadas desde 1999 (0, 1 y 2) |
 
 : Operacionalización de las variables {#tbl-operacionalizacion tbl-colwidths="[16,9,11,10,30,24]"}
 
-### Variable dependiente: justicia de mercado en salud {#sec-vd}
-
-Se mide con la pregunta de la @tbl-operacionalizacion, cuyas cinco opciones van de muy justo o definitivamente correcto a muy injusto o definitivamente incorrecto. La variable se invirtió para que valores más altos indiquen mayor aceptación de la justicia de mercado, y se mantuvieron las cinco categorías (1 = muy injusto, 5 = muy justo) para no perder información y poder estimar modelos para variables ordinales (@sec-estrategia).
-
-### Variables independientes {#sec-vi}
-
-**Posición socioeconómica (H1)**. Se mide con el tramo de ingreso personal de la persona entrevistada, que se prioriza por la precisión de la respuesta y porque es el ingreso de quien responde la encuesta. Si no lo informa, se usa el ingreso per cápita del hogar (punto medio del tramo del hogar dividido por el número de integrantes). En 1999, quienes declaran no tener ningún tipo de ingreso, categoría de respuesta que solo existe en esa ola, se tratan como sin ingreso personal y pasan al cálculo del hogar. El ingreso proviene del tramo personal en 943 casos en 1999, 1.146 en 2009 y 856 en 2019, del hogar en 376, 110 y 27, y no se informa en 184, 249 y 497. Como los tramos de 1999 difieren de los de 2009 y 2019, los montos no son comparables entre años, por lo que se transformaron en deciles ponderados dentro de cada ola, de modo que H1 se plantea en términos de posición relativa. El ingreso entra a los modelos como tres categorías: deciles 1 a 9 (referencia), decil 10, que es el grupo que habitualmente se contrasta con el resto, y no reporta, que reúne a quienes no responden ninguna de las dos preguntas. Esta última cumple solo una función de control de la no respuesta, no se interpreta y permite mantener esos casos en la muestra analítica.
 
 
+**Variable dependiente: justicia de mercado en salud**
 
-**Percepción de meritocracia (H2)**. Se revisaron todos los ítems de los bloques `pobreza_29`, `pobreza_30`, `pobreza_42` y `pobreza_68` de la CEP en las tres olas (registro completo en el @sec-anexo-meritocracia). `pobreza_29` (solo en 1999) y `pobreza_68` preguntan cuán importantes son distintos factores para surgir en la vida, y `pobreza_30` (solo en 1999) cuánto se premia en Chile el esfuerzo y las capacidades. Se descartó `pobreza_42` por ser una medida normativa (cómo debería ser) y no una percepción. También se descartó un índice previo de los ítems de familia y de contactos, por una razón conceptual (miden privilegio, no el valor que se asigna al esfuerzo) y otra empírica (baja coherencia interna: r de Pearson entre ítems de 0,36 en 1999, 0,15 en 2009 y 0,18 en 2019; alfa de 0,53, 0,27 y 0,30).
+Se mide con la pregunta de la @tbl-operacionalizacion, invertida para que valores más altos indiquen mayor aceptación (1 = muy injusto, 5 = muy justo). Se mantuvieron sus cinco categorías para no agrupar la categoría intermedia con alguno de los extremos, como al dicotomizar, ni suponer distancias iguales entre categorías, como al tratarla como continua (@sec-estrategia).
 
-El ítem que mejor se ajusta a la meritocracia como creencia en que el esfuerzo se recompensa es el trabajo duro. La medición combina `pobreza_30_a` en 1999 y `pobreza_68_e` en 2009 y 2019 (enunciados en la @tbl-operacionalizacion). Ambos se invirtieron (5 = mayor apoyo al esfuerzo) y se unieron en una sola variable que, aunque proviene de preguntas categóricas, se trató como continua (1 a 5) por razones prácticas, para no multiplicar las categorías en los modelos, en particular en la interacción.
+**Variables independientes**
 
-Esta decisión tiene un costo. Los ítems difieren en enunciado, en escala (acuerdo en 1999 e importancia en 2009 y 2019) y en constructo (lo que se premia en Chile frente a lo que importa para surgir). Se aceptó porque es la pregunta más cercana disponible en 1999, y no usarla implicaba perder la ola completa. La media sube de 2,87 en 1999 a 3,82 en 2009 (base completa, sin ponderar), y no es posible separar cuánto de ese aumento corresponde a un cambio de percepción y cuánto al cambio de ítem, lo que se considera una limitación del estudio.
+**Posición socioeconómica: ingreso (H1a)**. Se mide con el ingreso per cápita del hogar (punto medio del tramo dividido por el número de integrantes) o, si la persona no informa ese tramo, con el tramo de ingreso personal. En 1999, quienes declaran no tener ingreso, opción que solo existe en esa ola, pasan al cálculo del hogar. Como los tramos difieren entre olas, los montos se transformaron en deciles ponderados dentro de cada ola, de modo que H1a se refiere a la posición relativa. El ingreso entra en tres categorías, deciles 1 a 9 (referencia), decil 10 y no reporta, una categoría de control que no se interpreta.
+
+**Posición socioeconómica: educación (H1b)**. Se mide con el nivel educacional alcanzado, en dos categorías, educación superior completa (universitaria, no universitaria y posgrado) y sin educación superior completa (referencia).
 
 
-**Interacción entre posición socioeconómica y percepción de meritocracia (H3)**. Es el producto entre la categoría decil 10 del ingreso y la percepción de meritocracia continua. Se limita al decil 10 porque la interacción con no reporta no tiene sentido teórico, pero esta se mantiene en el modelo como término de ajuste, sin interpretarla, para que la pendiente de la categoría de referencia (deciles 1 a 9) no se mezcle con la de quienes no informan su ingreso. Dado el tipo de modelo, la interacción se interpreta mediante efectos marginales promedio (@sec-estrategia).
 
-**Percepción de brecha salarial (H4)**. Se mide con dos preguntas sobre cuánto cree la persona que gana al mes, después de impuestos, el presidente de una gran empresa nacional y un obrero no calificado de una fábrica (CEP en 2009 y 2019, ISSP en 1999; @sec-recuperacion). La brecha es el logaritmo de la razón entre ambos montos (presidente dividido por obrero). Para limitar las respuestas fuera de rango, se asignó valor perdido a los montos de presidente menores a 250.001 pesos o mayores a 100.000.000, y a los de obrero menores a 40.001 o mayores a 999.999, con los mismos límites nominales en las tres olas. Con esta depuración y la no respuesta, que se concentra en el ingreso del presidente (quien no responde por el obrero casi siempre tampoco responde por el presidente, pero no al revés), la brecha puede calcularse en 891 casos en 1999 (59,3%), 1.305 en 2009 (86,7%) y 1.017 en 2019 (73,7%). El detalle de los casos perdidos se presenta en el @sec-anexo-sueldos.
+**Percepción de meritocracia (H2a)**. La variable de interés es la importancia del trabajo duro para surgir en la vida, disponible en 2009 y 2019 (medida B). Para no perder 1999 se usa la pregunta más cercana disponible, si en Chile las personas son remuneradas por sus esfuerzos (medida A), y la @tbl-meritocracia compara ambas. Las dos se invirtieron (5 = mayor apoyo al esfuerzo) y se unieron en una variable continua de 1 a 5, centrada en su media. Como difieren en enunciado y constructo, los resultados indican a qué medida corresponde cada hallazgo.
 
-Antes de aplicar esos límites, se corrigieron los montos que probablemente se declararon en miles de pesos. Los de obrero menores a 1.000 (26 casos: 17 en 2009 y 9 en 2019) y los de presidente menores a 100.000 (4 casos, todos de 2009) se multiplicaron por 1.000. La corrección de los montos de obrero permite calcular la brecha en 20 casos más (13 en 2009 y 7 en 2019). Los montos de presidente entre 100.000 y 200.000 no se corrigieron y siguen como perdidos, porque multiplicados quedarían en el tope del rango válido o por encima de él.
+| | Medida A | Medida B |
+|---|---|---|
+| Olas | 1999 | 2009 y 2019 |
+| Enunciado | "En Chile las personas son remuneradas, es decir se les paga, por sus esfuerzos" | "Para surgir en la vida, ¿cuán importante cree Ud. que es el trabajo duro?" |
+| Escala original | Acuerdo, de muy de acuerdo a muy en desacuerdo (cinco puntos) | Importancia, de esencial a no es importante (cinco puntos) |
+| Qué capta | Cómo cree la persona que funciona Chile: si el esfuerzo se recompensa | Qué cree la persona que sirve para surgir: el peso del trabajo duro |
+| Tradición de medición | Acuerdo con que en el país se recompensa el esfuerzo [@castillo_2025; @castillo_2026] | Importancia de distintos factores para salir adelante [@mijs_2021; @kuhn_2011] |
+| Variable en la base CEP | `pobreza_30_a` | `pobreza_68_e` |
 
-**Cambio en el tiempo (H5)**. Se mide con el año de la encuesta (1999, 2009 y 2019), que entra a los modelos como factor, con 1999 como categoría de referencia. Esta medida expresa diferencias de nivel entre momentos y no la exposición individual a un cambio institucional (@sec-ant-h5).
+: Medidas de percepción de meritocracia {#tbl-meritocracia tbl-colwidths="[20,40,40]"}
+
+
+**Interacción entre ingreso y percepción de meritocracia (H2b)**. Es el producto entre el decil 10 y la percepción de meritocracia. La interacción con no reporta se incluye solo como término de ajuste, para que la pendiente de los deciles 1 a 9 no se mezcle con la de quienes no informan su ingreso.
+
+**Posición política (H3)**. Se mide con la pregunta "¿Con cuál se identifica más o con cuál posición simpatiza Ud. más?", recodificada en cuatro categorías, izquierda (izquierda y centro izquierda, referencia), centro, derecha (derecha y centro derecha) y sin posición (independiente, ninguna, no sabe y no contesta), ya que no ubicarse en el eje también es una forma de no identificarse con él. La agrupación sigue la de los estudios con el panel ELSOC [@castillo_2025], aunque allí las categorías provienen de una escala de 0 a 10, por lo que la distribución no es directamente comparable. La autoubicación de 1 a 10 solo se aplicó en 2009. H3 se evalúa con el contraste entre derecha e izquierda.
+
+**Percepción de desigualdad (H4)**. Se mide con la brecha salarial percibida, el logaritmo de la razón entre lo que la persona cree que gana al mes, después de impuestos, el presidente de una gran empresa nacional y un obrero no calificado (base consolidada en 2009 y 2019, base ISSP en 1999; @sec-recuperacion). Los montos fuera de rango y las razones menores o iguales a 1 se trataron como perdidos (@sec-complementario-brecha). La brecha puede calcularse en 891 casos en 1999 (59,3%), 1.322 en 2009 (87,8%) y 1.021 en 2019 (74,0%).
+
+**Cambio en el tiempo (H5)**. Se mide con el año de la encuesta, como factor con 1999 de referencia, y en las interacciones del modelo 9 como décadas desde 1999 (0, 1 y 2). Expresa diferencias entre momentos y no la exposición individual a un cambio institucional.
 
 
 
 ### Variables de control {#sec-controles}
 
-Las variables de control son posición política, estatus social subjetivo, sexo, edad y educación (@tbl-operacionalizacion). La posición política agrupa el centro izquierda en izquierda y el centro derecha en derecha, e incluye en sin posición política a independientes y ninguna. El estatus social subjetivo es la autoubicación en la jerarquía social, de 1 (nivel más bajo) a 10 (nivel más alto); en 2009 y 2019 proviene de la ISSP (@sec-recuperacion), y como la CEP codifica la escala en sentido inverso, todas las olas se llevaron a un mismo sentido. La edad entra como continua y al cuadrado (dividida por 100 para que el modelo converja), lo que permite que la asociación con la justicia de mercado varíe a lo largo de la vida, por ejemplo aumentando en la edad laboral y disminuyendo en la vejez. La educación distingue a quienes completaron educación superior (universitaria, no universitaria, postgrado, magíster o doctorado) de quienes no la completaron.
+Las variables de control son estatus social subjetivo, sexo y edad. El estatus subjetivo es la autoubicación en la jerarquía social, de 1 a 10, llevada a un mismo sentido en todas las olas; en 2009 y 2019 se toma de la base ISSP (@sec-recuperacion). La edad entra como continua y al cuadrado (dividida por 100).
 
 ## Muestra analítica {#sec-muestra}
 
-Los modelos se estiman con los casos que tienen información en todas las variables incluidas (casos completos). La muestra analítica reúne `r tablas_met$muestra_n$completos[4]` casos de `r tablas_met$muestra_n$total[4]` (`r tablas_met$muestra_n$completos[1]` en 1999, `r tablas_met$muestra_n$completos[2]` en 2009 y `r tablas_met$muestra_n$completos[3]` en 2019). La pérdida de casos se explica principalmente por la brecha salarial en las tres olas, ya que una parte importante de las personas no informa el ingreso del presidente de empresa (@sec-vi). El ingreso no resta casos, porque quienes no lo informan quedan en la categoría no reporta. El detalle de los casos perdidos por variable y ola se presenta en el material complementario (@tbl-perdidos). La @tbl-descriptiva presenta, para cada variable del modelo, sus categorías finales y un resumen de su distribución.
+Los modelos se estiman con casos completos. La muestra analítica reúne `r tablas_met$muestra_n$completos[4]` casos de `r tablas_met$muestra_n$total[4]` (`r tablas_met$muestra_n$completos[1]` en 1999, `r tablas_met$muestra_n$completos[2]` en 2009 y `r tablas_met$muestra_n$completos[3]` en 2019). La pérdida se explica sobre todo por la brecha salarial, porque una parte importante de las personas no informa el ingreso del presidente de empresa. El ingreso y la posición política no restan casos, gracias a las categorías no reporta y sin posición (@tbl-perdidos).
 
 
 
@@ -125,7 +113,7 @@ if (knitr::is_html_output()) {
 
 ## Estrategia de análisis {#sec-estrategia}
 
-El análisis se desarrolla en dos etapas. En la primera, se realizan análisis descriptivos univariados para caracterizar la distribución de la variable dependiente y de cada una de las variables independientes y de control en las tres olas, seguidos de análisis bivariados que examinan la asociación entre la justicia de mercado en salud y cada uno de los factores explicativos de manera independiente, tanto de forma agregada como diferenciada por ola.
+El análisis tiene dos etapas. En la primera se describe la distribución de las variables y se examina la asociación bivariada de la justicia de mercado en salud con cada factor.
 
 En la segunda etapa, dado que la variable dependiente tiene cinco categorías ordenadas, se estiman modelos de regresión logística ordinal de odds proporcionales (*proportional odds*). Para una variable dependiente $Y$ con categorías $j = 1, \dots, 5$ y un vector de variables explicativas $\mathbf{x}$, el modelo es:
 
@@ -133,21 +121,24 @@ $$
 \operatorname{logit}\left[P(Y_i \le j)\right] = \alpha_j - \mathbf{x}_i'\boldsymbol{\beta}, \qquad j = 1, \dots, 4
 $$
 
-donde $\alpha_j$ son los umbrales entre categorías y $\boldsymbol{\beta}$ los coeficientes, que se asumen iguales para todos los umbrales. Con esta parametrización, un coeficiente positivo indica mayor probabilidad de responder en las categorías más altas (más cercanas a "muy justo"). Mantener las cinco categorías evita perder la información que se descarta al dicotomizar la variable.
+donde $\alpha_j$ son los umbrales entre categorías y $\boldsymbol{\beta}$ los coeficientes, que se asumen iguales para todos los umbrales. Con esta parametrización, un coeficiente positivo indica mayor probabilidad de responder en las categorías más altas (más cercanas a "muy justo").
 
-Los modelos se estimaron con diseño muestral complejo mediante el paquete `survey` [@lumley_2004] (función `svyolr`), sobre el diseño declarado en la @sec-diseno. Los modelos se presentan de manera secuencial:
+Los modelos se estimaron con diseño muestral complejo mediante la función `svyolr` del paquete `survey` [@lumley_2004], sobre el diseño declarado en la @sec-diseno, y se presentan de manera secuencial:
 
-1. **Modelo 1**: posición socioeconómica (H1).
-2. **Modelo 2**: percepción de meritocracia (H2).
-3. **Modelo 3**: posición socioeconómica, percepción de meritocracia y la interacción entre ambas (H3).
-4. **Modelo 4**: percepción de brecha salarial (H4).
-5. **Modelo 5**: año de la encuesta (H5).
-6. **Modelo 6**: todas las variables anteriores en un solo modelo, con la interacción de H3.
-7. **Modelo 7**: todas las variables anteriores, sumada la interacción de años con las 3 variables principales: posición socioeconómica, percepción de meritocracia y percepción de brecha salarial.
+1. **Modelo 1**: ingreso (H1a).
+2. **Modelo 2**: educación (H1b).
+3. **Modelo 3**: percepción de meritocracia (H2a).
+4. **Modelo 4**: ingreso, percepción de meritocracia y la interacción entre ambos (H2b).
+5. **Modelo 5**: posición política (H3).
+6. **Modelo 6**: percepción de desigualdad (H4).
+7. **Modelo 7**: año de la encuesta (H5).
+8. **Modelo 8**: todas las variables anteriores en un solo modelo, con la interacción de H2b.
+9. **Modelo 9**: modelo 8 más la interacción del ingreso, la educación, la percepción de meritocracia, la posición política y la percepción de desigualdad con el tiempo, medido en décadas desde 1999 (0, 1 y 2).
 
-Todos los modelos incluyen las variables de control desde el primer modelo, de modo que cada hipótesis se evalúa descontando las demás características de las personas. Los modelos 1 a 5 se reestiman además sin controles, como comparación. Dado que en modelos logísticos ordinales los coeficientes de interacción no equivalen a efectos en la escala de probabilidades, la interacción se interpreta mediante efectos marginales promedio, calculados para cada categoría de respuesta.
+Los modelos 1 a 7 incluyen solo las variables de cada hipótesis, y los modelos 8 y 9 incorporan los controles. La meritocracia y la brecha se centraron en su media ponderada, de modo que los demás coeficientes corresponden a una persona con valores promedio en ambas. Como en los modelos ordinales los coeficientes no equivalen a efectos en probabilidades, los resultados se expresan también como probabilidades predichas y efectos marginales promedio (@sec-complementario-ame).
 
-En el modelo 7, el coeficiente de cada variable corresponde a 1999, el año de referencia, y cada interacción expresa cuánto cambia esa asociación en 2009 o en 2019 respecto de 1999. Las tablas incluyen la prueba de Wald de los términos con más de un coeficiente (el ingreso y cada interacción), que evalúa si todos son simultáneamente iguales a cero. Además, las tres variables principales se estiman con controles por separado en cada ola, filtrando sobre el diseño muestral, para examinar si sus asociaciones se mantienen en el tiempo.
+En el modelo 9, el coeficiente de cada variable principal corresponde a 1999 y cada interacción expresa cuánto cambia esa asociación por década, bajo un supuesto de cambio lineal que se contrastó con un modelo con el año como categoría (@tbl-linealidad). En el ingreso, la prueba de Wald considera solo el decil 10, y en la posición política, sus tres categorías en conjunto. Como complemento, las variables principales y la interacción de H2b se estiman por separado en cada ola, filtrando sobre el diseño (@tbl-h3-tiempo).
 
-Como análisis de robustez se estiman modelos con el decil de ingreso como variable numérica y con la brecha salarial en categorías (terciles ponderados con cortes comunes a las tres olas, más la categoría sin dato), cuyos resultados se presentan en el anexo.
+Se evaluaron además tres aspectos del modelo (@sec-complementario-pruebas). El supuesto de odds proporcionales se examinó con la prueba de Brant, sin ponderar, y con regresiones logísticas binarias para cada punto de corte, que respetan el diseño. Los términos con varios coeficientes se evaluaron con pruebas de Wald conjuntas, y la forma funcional, con términos cuadráticos. Como con diseño complejo no hay una verosimilitud verdadera, los pseudo-R² se informan solo como descriptivos.
+
 

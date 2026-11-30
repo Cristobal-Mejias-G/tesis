@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Anexo A - Materiales complementarios – Justicia de Mercado en Salud: Un estudio de 30 años en Chile</title>
+<title>Anexo A - Materiales complementarios – Justicia de Mercado en Salud: Un estudio de 20 años en Chile</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -58,7 +58,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -136,7 +156,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Justicia de Mercado en Salud: Un estudio de 30 años en Chile</a> 
+      <a href="../">Justicia de Mercado en Salud: Un estudio de 20 años en Chile</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -221,7 +241,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Contenidos</h2>
    
   <ul>
-  <li><a href="#sec-complementario-perdidos" id="toc-sec-complementario-perdidos" class="nav-link active" data-scroll-target="#sec-complementario-perdidos"><span class="header-section-number">A.1</span> Casos perdidos por variable y ola</a></li>
+  <li><a href="#sec-complementario-olas" id="toc-sec-complementario-olas" class="nav-link active" data-scroll-target="#sec-complementario-olas"><span class="header-section-number">A.1</span> Olas de la encuesta CEP</a></li>
+  <li><a href="#sec-recuperacion" id="toc-sec-recuperacion" class="nav-link" data-scroll-target="#sec-recuperacion"><span class="header-section-number">A.2</span> Recuperación de variables desde la ISSP</a></li>
+  <li><a href="#sec-diseno" id="toc-sec-diseno" class="nav-link" data-scroll-target="#sec-diseno"><span class="header-section-number">A.3</span> Diseño muestral y ponderación</a></li>
+  <li><a href="#sec-complementario-brecha" id="toc-sec-complementario-brecha" class="nav-link" data-scroll-target="#sec-complementario-brecha"><span class="header-section-number">A.4</span> Depuración de la brecha salarial</a></li>
+  <li><a href="#sec-complementario-perdidos" id="toc-sec-complementario-perdidos" class="nav-link" data-scroll-target="#sec-complementario-perdidos"><span class="header-section-number">A.5</span> Casos perdidos por variable y ola</a></li>
+  <li><a href="#sec-complementario-nivel" id="toc-sec-complementario-nivel" class="nav-link" data-scroll-target="#sec-complementario-nivel"><span class="header-section-number">A.6</span> Nivel por ola en la base completa</a></li>
+  <li><a href="#sec-complementario-descriptivos" id="toc-sec-complementario-descriptivos" class="nav-link" data-scroll-target="#sec-complementario-descriptivos"><span class="header-section-number">A.7</span> Descriptivos por ola</a></li>
+  <li><a href="#sec-complementario-h3" id="toc-sec-complementario-h3" class="nav-link" data-scroll-target="#sec-complementario-h3"><span class="header-section-number">A.8</span> Modelos por ola</a></li>
+  <li><a href="#sec-complementario-ame" id="toc-sec-complementario-ame" class="nav-link" data-scroll-target="#sec-complementario-ame"><span class="header-section-number">A.9</span> Efectos marginales promedio</a></li>
+  <li><a href="#sec-complementario-pruebas" id="toc-sec-complementario-pruebas" class="nav-link" data-scroll-target="#sec-complementario-pruebas"><span class="header-section-number">A.10</span> Pruebas del modelo</a>
+  <ul class="collapse">
+  <li><a href="#sec-complementario-brant" id="toc-sec-complementario-brant" class="nav-link" data-scroll-target="#sec-complementario-brant"><span class="header-section-number">A.10.1</span> Supuesto de odds proporcionales</a></li>
+  <li><a href="#sec-complementario-wald" id="toc-sec-complementario-wald" class="nav-link" data-scroll-target="#sec-complementario-wald"><span class="header-section-number">A.10.2</span> Pruebas de Wald conjuntas</a></li>
+  <li><a href="#sec-complementario-forma" id="toc-sec-complementario-forma" class="nav-link" data-scroll-target="#sec-complementario-forma"><span class="header-section-number">A.10.3</span> Forma funcional</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -247,8 +281,106 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="sec-complementario-perdidos" class="level2" data-number="A.1">
-<h2 data-number="A.1" class="anchored" data-anchor-id="sec-complementario-perdidos"><span class="header-section-number">A.1</span> Casos perdidos por variable y ola</h2>
+<section id="sec-complementario-olas" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="sec-complementario-olas"><span class="header-section-number">A.1</span> Olas de la encuesta CEP</h2>
+<div id="tbl-olas-cep" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[16,28,28,28]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-olas-cep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;A.1: Características de las tres olas de la encuesta CEP
+</figcaption>
+<div aria-describedby="tbl-olas-cep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>CEP 1999 (N.° 39)</th>
+<th>CEP 2009 (N.° 59)</th>
+<th>CEP 2019 (N.° 83)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Población</td>
+<td>18 años y más, urbana y rural, todo el país, excepto Isla de Pascua</td>
+<td>Misma población objetivo</td>
+<td>Misma población objetivo</td>
+</tr>
+<tr class="even">
+<td>Marco muestral</td>
+<td>Censo de 1992</td>
+<td>Censo de 2002</td>
+<td>Censo de 2017</td>
+</tr>
+<tr class="odd">
+<td>Diseño</td>
+<td>Aleatorio y probabilístico en tres etapas (manzana, hogar, entrevistado)</td>
+<td>Estratificado por región y zona urbana o rural, aleatorio y probabilístico en tres etapas</td>
+<td>Mismo diseño estratificado, sin reemplazos</td>
+</tr>
+<tr class="even">
+<td>Entrevistas</td>
+<td>1.503</td>
+<td>1.505</td>
+<td>1.380</td>
+</tr>
+<tr class="odd">
+<td>Comunas</td>
+<td>150</td>
+<td>146</td>
+<td>128</td>
+</tr>
+<tr class="even">
+<td>Nivel de respuesta</td>
+<td>90%</td>
+<td>88% (sujetos originales)</td>
+<td>71% (sujetos originales)</td>
+</tr>
+<tr class="odd">
+<td>Error muestral</td>
+<td>±3% (varianza máxima, 95% de confianza)</td>
+<td>±3%</td>
+<td>±3%</td>
+</tr>
+<tr class="even">
+<td>Trabajo de campo</td>
+<td>18 de marzo al 4 de abril de 2000</td>
+<td>14 de mayo al 3 de junio de 2009</td>
+<td>26 de abril al 3 de junio de 2019</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>En 2019, el instrumento consistió en entrevistas individuales cara a cara con cuestionario estructurado.</p>
+</section>
+<section id="sec-recuperacion" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="sec-recuperacion"><span class="header-section-number">A.2</span> Recuperación de variables desde la ISSP</h2>
+<p>Para incorporar las variables recuperadas desde la ISSP (montos percibidos del presidente y del obrero en 1999, y estatus social subjetivo en 2009 y 2019), se asignó a cada caso de la ISSP el identificador de su caso en la CEP (<code>id_bu</code>). En 1999, donde la ISSP no trae identificador, se construyó una llave con trece respuestas presentes en ambas bases (sexo, edad, estado civil, situación laboral y nueve preguntas sobre desigualdad y movilidad), de modo que dos casos con las mismas trece respuestas se consideran la misma persona. En 2009 se utilizó el identificador de la encuesta y en 2019 los últimos cuatro dígitos del identificador de caso. En cada ola se comprobó que el enlace fuera correcto. En 2009 y 2019 coinciden el sexo y la edad en todos los casos unidos, y en 1999 el monto de la ISSP cae en el tramo registrado por la CEP para la misma persona en los 1.503 casos. La unión recuperó todos los casos de 1999 y 2009 y 1.374 de los 1.380 casos de 2019. Los seis casos restantes quedan sin estatus subjetivo.</p>
+</section>
+<section id="sec-diseno" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="sec-diseno"><span class="header-section-number">A.3</span> Diseño muestral y ponderación</h2>
+<p>Las encuestas CEP tienen un diseño muestral complejo, estratificado, por conglomerados y en tres etapas. Por ello, el manual de la base consolidada indica que el análisis debe incorporar, además del ponderador, las variables de estrato y conglomerado para estimar correctamente los errores estándar <span class="citation" data-cites="centrodeestudiospublicos_2026">(<a href="../referencias.html#ref-centrodeestudiospublicos_2026" role="doc-biblioref">Centro de Estudios Públicos, 2026</a>)</span>. Las variables utilizadas son:</p>
+<ul>
+<li><code>pond</code>, el ponderador, que corrige por las probabilidades de selección en cada etapa y por no respuesta.</li>
+<li><code>estrato</code>, que agrupa los estratos definidos por región y zona (urbana o rural). En algunos años anteriores a 2010 se consideró una sola unidad primaria de muestreo por estrato, por lo que la base consolidada los agrupa. Los estratos son equivalentes entre encuestas.</li>
+<li><code>secu</code>, el conglomerado, identificado con números correlativos que no se repiten entre encuestas.</li>
+</ul>
+<p>El diseño se declaró con el paquete <code>survey</code> <span class="citation" data-cites="lumley_2004">(<a href="../referencias.html#ref-lumley_2004" role="doc-biblioref">Lumley, 2004</a>)</span>, a través de <code>srvyr</code>, tal como recomienda el manual (<code>as_survey(weights = pond, strata = estrato, ids = secu, nest = TRUE)</code>), después de realizar todas las recodificaciones. Dos decisiones adicionales siguen las indicaciones del manual y de la literatura especializada. Primero, los estratos con un único conglomerado aportan varianza cero (<code>survey.lonely.psu = "certainty"</code>, equivalente a <code>singleunit(certainty)</code> en Stata). Segundo, el análisis de la muestra analítica y de subgrupos se realiza filtrando sobre el diseño y no sobre la base de datos, porque filtrar la base subestima la varianza.</p>
+</section>
+<section id="sec-complementario-brecha" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="sec-complementario-brecha"><span class="header-section-number">A.4</span> Depuración de la brecha salarial</h2>
+<p>Para limitar las respuestas fuera de rango, se asignó valor perdido a los montos de presidente menores a 250.001 pesos o mayores a 100.000.000, y a los de obrero menores a 40.001 o mayores a 999.999, con los mismos límites nominales en las tres olas. Quien no responde por el obrero casi siempre tampoco responde por el presidente, pero no al revés.</p>
+<p>Antes de aplicar esos límites, se corrigieron los montos que probablemente se declararon en miles de pesos. Los de obrero menores a 1.000 (26 casos: 17 en 2009 y 9 en 2019) y los de presidente menores a 100.000 (4 casos, todos de 2009) se multiplicaron por 1.000. La corrección de los montos de obrero permite calcular la brecha en 20 casos más (13 en 2009 y 7 en 2019). Los montos de presidente entre 100.000 y 200.000 no se corrigieron y siguen como perdidos, porque multiplicados quedarían en el tope del rango válido o por encima de él. Además, se asignó valor perdido a las razones menores o iguales a 1, es decir, a quienes declaran que el presidente gana lo mismo o menos que el obrero (3 casos, todos de 2019).</p>
+</section>
+<section id="sec-complementario-perdidos" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="sec-complementario-perdidos"><span class="header-section-number">A.5</span> Casos perdidos por variable y ola</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código</summary>
@@ -257,27 +389,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="tbl-perdidos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-perdidos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa, sin ponderar)
+Tabla&nbsp;A.2: Casos perdidos por variable y año de la encuesta (base completa, sin ponderar)
 </figcaption>
 <div aria-describedby="tbl-perdidos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="suofohflcy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#suofohflcy table {
+<div id="pdnuubwwlc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pdnuubwwlc table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#suofohflcy thead, #suofohflcy tbody, #suofohflcy tfoot, #suofohflcy tr, #suofohflcy td, #suofohflcy th {
+#pdnuubwwlc thead, #pdnuubwwlc tbody, #pdnuubwwlc tfoot, #pdnuubwwlc tr, #pdnuubwwlc td, #pdnuubwwlc th {
   border-style: none;
 }
 
-#suofohflcy p {
+#pdnuubwwlc p {
   margin: 0;
   padding: 0;
 }
 
-#suofohflcy .gt_table {
+#pdnuubwwlc .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -303,12 +435,12 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   border-left-color: #D3D3D3;
 }
 
-#suofohflcy .gt_caption {
+#pdnuubwwlc .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#suofohflcy .gt_title {
+#pdnuubwwlc .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -320,7 +452,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   border-bottom-width: 0;
 }
 
-#suofohflcy .gt_subtitle {
+#pdnuubwwlc .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -332,7 +464,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   border-top-width: 0;
 }
 
-#suofohflcy .gt_heading {
+#pdnuubwwlc .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -344,13 +476,13 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   border-right-color: #D3D3D3;
 }
 
-#suofohflcy .gt_bottom_border {
+#pdnuubwwlc .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#suofohflcy .gt_col_headings {
+#pdnuubwwlc .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -365,7 +497,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   border-right-color: #D3D3D3;
 }
 
-#suofohflcy .gt_col_heading {
+#pdnuubwwlc .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -385,7 +517,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   overflow-x: hidden;
 }
 
-#suofohflcy .gt_column_spanner_outer {
+#pdnuubwwlc .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -397,15 +529,15 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   padding-right: 4px;
 }
 
-#suofohflcy .gt_column_spanner_outer:first-child {
+#pdnuubwwlc .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#suofohflcy .gt_column_spanner_outer:last-child {
+#pdnuubwwlc .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#suofohflcy .gt_column_spanner {
+#pdnuubwwlc .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -417,11 +549,11 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   width: 100%;
 }
 
-#suofohflcy .gt_spanner_row {
+#pdnuubwwlc .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#suofohflcy .gt_group_heading {
+#pdnuubwwlc .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -447,7 +579,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   text-align: left;
 }
 
-#suofohflcy .gt_empty_group_heading {
+#pdnuubwwlc .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -462,15 +594,15 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   vertical-align: middle;
 }
 
-#suofohflcy .gt_from_md > :first-child {
+#pdnuubwwlc .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#suofohflcy .gt_from_md > :last-child {
+#pdnuubwwlc .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#suofohflcy .gt_row {
+#pdnuubwwlc .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -489,7 +621,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   overflow-x: hidden;
 }
 
-#suofohflcy .gt_stub {
+#pdnuubwwlc .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -502,7 +634,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   padding-right: 5px;
 }
 
-#suofohflcy .gt_stub_row_group {
+#pdnuubwwlc .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -516,15 +648,15 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   vertical-align: top;
 }
 
-#suofohflcy .gt_row_group_first td {
+#pdnuubwwlc .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#suofohflcy .gt_row_group_first th {
+#pdnuubwwlc .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#suofohflcy .gt_summary_row {
+#pdnuubwwlc .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -534,16 +666,16 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   padding-right: 5px;
 }
 
-#suofohflcy .gt_first_summary_row {
+#pdnuubwwlc .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#suofohflcy .gt_first_summary_row.thick {
+#pdnuubwwlc .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#suofohflcy .gt_last_summary_row {
+#pdnuubwwlc .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -553,7 +685,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   border-bottom-color: #D3D3D3;
 }
 
-#suofohflcy .gt_grand_summary_row {
+#pdnuubwwlc .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -563,7 +695,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   padding-right: 5px;
 }
 
-#suofohflcy .gt_first_grand_summary_row {
+#pdnuubwwlc .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -573,7 +705,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   border-top-color: #D3D3D3;
 }
 
-#suofohflcy .gt_last_grand_summary_row_top {
+#pdnuubwwlc .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -583,11 +715,11 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   border-bottom-color: #D3D3D3;
 }
 
-#suofohflcy .gt_striped {
+#pdnuubwwlc .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#suofohflcy .gt_table_body {
+#pdnuubwwlc .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -596,7 +728,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   border-bottom-color: #D3D3D3;
 }
 
-#suofohflcy .gt_footnotes {
+#pdnuubwwlc .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -610,7 +742,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   border-right-color: #D3D3D3;
 }
 
-#suofohflcy .gt_footnote {
+#pdnuubwwlc .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -619,7 +751,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   padding-right: 5px;
 }
 
-#suofohflcy .gt_sourcenotes {
+#pdnuubwwlc .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -633,7 +765,7 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   border-right-color: #D3D3D3;
 }
 
-#suofohflcy .gt_sourcenote {
+#pdnuubwwlc .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -641,72 +773,72 @@ Tabla&nbsp;A.1: Casos perdidos por variable y año de la encuesta (base completa
   padding-right: 5px;
 }
 
-#suofohflcy .gt_left {
+#pdnuubwwlc .gt_left {
   text-align: left;
 }
 
-#suofohflcy .gt_center {
+#pdnuubwwlc .gt_center {
   text-align: center;
 }
 
-#suofohflcy .gt_right {
+#pdnuubwwlc .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#suofohflcy .gt_font_normal {
+#pdnuubwwlc .gt_font_normal {
   font-weight: normal;
 }
 
-#suofohflcy .gt_font_bold {
+#pdnuubwwlc .gt_font_bold {
   font-weight: bold;
 }
 
-#suofohflcy .gt_font_italic {
+#pdnuubwwlc .gt_font_italic {
   font-style: italic;
 }
 
-#suofohflcy .gt_super {
+#pdnuubwwlc .gt_super {
   font-size: 65%;
 }
 
-#suofohflcy .gt_footnote_marks {
+#pdnuubwwlc .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#suofohflcy .gt_asterisk {
+#pdnuubwwlc .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#suofohflcy .gt_indent_1 {
+#pdnuubwwlc .gt_indent_1 {
   text-indent: 5px;
 }
 
-#suofohflcy .gt_indent_2 {
+#pdnuubwwlc .gt_indent_2 {
   text-indent: 10px;
 }
 
-#suofohflcy .gt_indent_3 {
+#pdnuubwwlc .gt_indent_3 {
   text-indent: 15px;
 }
 
-#suofohflcy .gt_indent_4 {
+#pdnuubwwlc .gt_indent_4 {
   text-indent: 20px;
 }
 
-#suofohflcy .gt_indent_5 {
+#pdnuubwwlc .gt_indent_5 {
   text-indent: 25px;
 }
 
-#suofohflcy .katex-display {
+#pdnuubwwlc .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#suofohflcy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#pdnuubwwlc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -763,11 +895,25 @@ Casos perdidos (% de la ola)
 <td class="gt_row gt_right" headers="Total">930 (21,2%)</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Variable">Percepción de meritocracia (H2)</td>
+<td class="gt_row gt_left" headers="Variable">Educación (H1b)</td>
+<td class="gt_row gt_right" headers="1999">16 (1,1%)</td>
+<td class="gt_row gt_right" headers="2009">8 (0,5%)</td>
+<td class="gt_row gt_right" headers="2019">11 (0,8%)</td>
+<td class="gt_row gt_right" headers="Total">35 (0,8%)</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">Percepción de meritocracia (H2a)</td>
 <td class="gt_row gt_right" headers="1999">38 (2,5%)</td>
 <td class="gt_row gt_right" headers="2009">16 (1,1%)</td>
 <td class="gt_row gt_right" headers="2019">12 (0,9%)</td>
 <td class="gt_row gt_right" headers="Total">66 (1,5%)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Posición política (H3)</td>
+<td class="gt_row gt_right" headers="1999">0 (0,0%)</td>
+<td class="gt_row gt_right" headers="2009">0 (0,0%)</td>
+<td class="gt_row gt_right" headers="2019">0 (0,0%)</td>
+<td class="gt_row gt_right" headers="Total">0 (0,0%)</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Variable">Ingreso percibido del presidente de empresa</td>
@@ -784,57 +930,5306 @@ Casos perdidos (% de la ola)
 <td class="gt_row gt_right" headers="Total">511 (11,6%)</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Variable">Brecha salarial percibida (H3)</td>
+<td class="gt_row gt_left" headers="Variable">Brecha salarial percibida (H4)</td>
 <td class="gt_row gt_right" headers="1999">612 (40,7%)</td>
 <td class="gt_row gt_right" headers="2009">183 (12,2%)</td>
-<td class="gt_row gt_right" headers="2019">356 (25,8%)</td>
-<td class="gt_row gt_right" headers="Total">1.151 (26,2%)</td>
+<td class="gt_row gt_right" headers="2019">359 (26,0%)</td>
+<td class="gt_row gt_right" headers="Total">1.154 (26,3%)</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Variable">Posición política</td>
-<td class="gt_row gt_right" headers="1999">90 (6,0%)</td>
-<td class="gt_row gt_right" headers="2009">61 (4,1%)</td>
-<td class="gt_row gt_right" headers="2019">71 (5,1%)</td>
-<td class="gt_row gt_right" headers="Total">222 (5,1%)</td>
-</tr>
-<tr class="even">
 <td class="gt_row gt_left" headers="Variable">Estatus social subjetivo</td>
 <td class="gt_row gt_right" headers="1999">0 (0,0%)</td>
 <td class="gt_row gt_right" headers="2009">15 (1,0%)</td>
 <td class="gt_row gt_right" headers="2019">15 (1,1%)</td>
 <td class="gt_row gt_right" headers="Total">30 (0,7%)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="Variable">Sexo</td>
 <td class="gt_row gt_right" headers="1999">0 (0,0%)</td>
 <td class="gt_row gt_right" headers="2009">0 (0,0%)</td>
 <td class="gt_row gt_right" headers="2019">0 (0,0%)</td>
 <td class="gt_row gt_right" headers="Total">0 (0,0%)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Variable">Edad</td>
 <td class="gt_row gt_right" headers="1999">0 (0,0%)</td>
 <td class="gt_row gt_right" headers="2009">0 (0,0%)</td>
 <td class="gt_row gt_right" headers="2019">0 (0,0%)</td>
 <td class="gt_row gt_right" headers="Total">0 (0,0%)</td>
 </tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Variable">Educación</td>
-<td class="gt_row gt_right" headers="1999">16 (1,1%)</td>
-<td class="gt_row gt_right" headers="2009">8 (0,5%)</td>
-<td class="gt_row gt_right" headers="2019">11 (0,8%)</td>
-<td class="gt_row gt_right" headers="Total">35 (0,8%)</td>
-</tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Variable" style="font-weight: bold">Casos completos (muestra analítica)</td>
-<td class="gt_row gt_right" headers="1999" style="font-weight: bold">837 (55,7%)</td>
-<td class="gt_row gt_right" headers="2009" style="font-weight: bold">1.237 (82,2%)</td>
-<td class="gt_row gt_right" headers="2019" style="font-weight: bold">959 (69,5%)</td>
-<td class="gt_row gt_right" headers="Total" style="font-weight: bold">3.033 (69,1%)</td>
+<td class="gt_row gt_right" headers="1999" style="font-weight: bold">875 (58,2%)</td>
+<td class="gt_row gt_right" headers="2009" style="font-weight: bold">1.281 (85,1%)</td>
+<td class="gt_row gt_right" headers="2019" style="font-weight: bold">998 (72,3%)</td>
+<td class="gt_row gt_right" headers="Total" style="font-weight: bold">3.154 (71,9%)</td>
 </tr>
 </tbody><tfoot>
 <tr class="gt_sourcenotes odd">
-<td colspan="5" class="gt_sourcenote">Base completa sin ponderar (n = 4.388). Se cuenta como perdido el no sabe, el no contesta y los montos depurados. El ingreso personal de 1999 incluye a quienes declaran no tener ingresos (código 15). Los casos sin ingreso en ambas preguntas quedan en la categoría no reporta y no salen de la muestra analítica. La última fila muestra los casos completos (no perdidos) en todas las variables del modelo.</td>
+<td colspan="5" class="gt_sourcenote">Base completa sin ponderar (n = 4.388). Se cuenta como perdido el no sabe, el no contesta y los montos depurados. El ingreso personal de 1999 incluye a quienes declaran no tener ingresos (código 15). Los casos sin ingreso en ambas preguntas quedan en la categoría no reporta y no salen de la muestra analítica. En la posición política, el no sabe y el no contesta quedan en la categoría sin posición. La última fila muestra los casos completos (no perdidos) en todas las variables del modelo.</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="sec-complementario-nivel" class="level2" data-number="A.6">
+<h2 data-number="A.6" class="anchored" data-anchor-id="sec-complementario-nivel"><span class="header-section-number">A.6</span> Nivel por ola en la base completa</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sin_titulo</span>(anexos<span class="sc">$</span>nivel)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-nivel-base" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nivel-base-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;A.3: Justicia de mercado en salud por ola: base completa, muestra analítica y casos excluidos (porcentajes ponderados)
+</figcaption>
+<div aria-describedby="tbl-nivel-base-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="yqvpyigpsb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yqvpyigpsb table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#yqvpyigpsb thead, #yqvpyigpsb tbody, #yqvpyigpsb tfoot, #yqvpyigpsb tr, #yqvpyigpsb td, #yqvpyigpsb th {
+  border-style: none;
+}
+
+#yqvpyigpsb p {
+  margin: 0;
+  padding: 0;
+}
+
+#yqvpyigpsb .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#yqvpyigpsb .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#yqvpyigpsb .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#yqvpyigpsb .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#yqvpyigpsb .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#yqvpyigpsb .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#yqvpyigpsb .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#yqvpyigpsb .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#yqvpyigpsb .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#yqvpyigpsb .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#yqvpyigpsb .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#yqvpyigpsb .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#yqvpyigpsb .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#yqvpyigpsb .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#yqvpyigpsb .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#yqvpyigpsb .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#yqvpyigpsb .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#yqvpyigpsb .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#yqvpyigpsb .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yqvpyigpsb .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#yqvpyigpsb .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#yqvpyigpsb .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#yqvpyigpsb .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yqvpyigpsb .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#yqvpyigpsb .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#yqvpyigpsb .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#yqvpyigpsb .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yqvpyigpsb .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#yqvpyigpsb .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#yqvpyigpsb .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#yqvpyigpsb .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#yqvpyigpsb .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#yqvpyigpsb .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yqvpyigpsb .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#yqvpyigpsb .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yqvpyigpsb .gt_left {
+  text-align: left;
+}
+
+#yqvpyigpsb .gt_center {
+  text-align: center;
+}
+
+#yqvpyigpsb .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#yqvpyigpsb .gt_font_normal {
+  font-weight: normal;
+}
+
+#yqvpyigpsb .gt_font_bold {
+  font-weight: bold;
+}
+
+#yqvpyigpsb .gt_font_italic {
+  font-style: italic;
+}
+
+#yqvpyigpsb .gt_super {
+  font-size: 65%;
+}
+
+#yqvpyigpsb .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#yqvpyigpsb .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#yqvpyigpsb .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#yqvpyigpsb .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#yqvpyigpsb .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#yqvpyigpsb .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#yqvpyigpsb .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#yqvpyigpsb .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#yqvpyigpsb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Muestra" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Muestra</th>
+<th id="n" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">n</th>
+<th id="injusto" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Injusto (%)</th>
+<th id="neutro" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Ni justo ni injusto (%)</th>
+<th id="justo" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Justo (%)</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="gt_group_heading_row odd">
+<th colspan="5" id="1999" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">1999</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_center" headers="1999  Muestra">Base completa</td>
+<td class="gt_row gt_center" headers="1999  n">1.439</td>
+<td class="gt_row gt_center" headers="1999  injusto">52,2</td>
+<td class="gt_row gt_center" headers="1999  neutro">11,2</td>
+<td class="gt_row gt_center" headers="1999  justo">36,6</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_center" headers="1999  Muestra">Muestra analítica</td>
+<td class="gt_row gt_center" headers="1999  n">875</td>
+<td class="gt_row gt_center" headers="1999  injusto">53,3</td>
+<td class="gt_row gt_center" headers="1999  neutro">10,5</td>
+<td class="gt_row gt_center" headers="1999  justo">36,2</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_center" headers="1999  Muestra">Excluidos</td>
+<td class="gt_row gt_center" headers="1999  n">564</td>
+<td class="gt_row gt_center" headers="1999  injusto">50,2</td>
+<td class="gt_row gt_center" headers="1999  neutro">12,5</td>
+<td class="gt_row gt_center" headers="1999  justo">37,3</td>
+</tr>
+<tr class="gt_group_heading_row odd">
+<th colspan="5" id="2009" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">2009</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_center" headers="2009  Muestra">Base completa</td>
+<td class="gt_row gt_center" headers="2009  n">1.464</td>
+<td class="gt_row gt_center" headers="2009  injusto">62,3</td>
+<td class="gt_row gt_center" headers="2009  neutro">15,7</td>
+<td class="gt_row gt_center" headers="2009  justo">22,1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_center" headers="2009  Muestra">Muestra analítica</td>
+<td class="gt_row gt_center" headers="2009  n">1.281</td>
+<td class="gt_row gt_center" headers="2009  injusto">61,7</td>
+<td class="gt_row gt_center" headers="2009  neutro">15,7</td>
+<td class="gt_row gt_center" headers="2009  justo">22,6</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_center" headers="2009  Muestra">Excluidos</td>
+<td class="gt_row gt_center" headers="2009  n">183</td>
+<td class="gt_row gt_center" headers="2009  injusto">66,9</td>
+<td class="gt_row gt_center" headers="2009  neutro">14,9</td>
+<td class="gt_row gt_center" headers="2009  justo">18,1</td>
+</tr>
+<tr class="gt_group_heading_row odd">
+<th colspan="5" id="2019" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">2019</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_center" headers="2019  Muestra">Base completa</td>
+<td class="gt_row gt_center" headers="2019  n">1.341</td>
+<td class="gt_row gt_center" headers="2019  injusto">55,8</td>
+<td class="gt_row gt_center" headers="2019  neutro">22,2</td>
+<td class="gt_row gt_center" headers="2019  justo">22,0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_center" headers="2019  Muestra">Muestra analítica</td>
+<td class="gt_row gt_center" headers="2019  n">998</td>
+<td class="gt_row gt_center" headers="2019  injusto">57,2</td>
+<td class="gt_row gt_center" headers="2019  neutro">19,6</td>
+<td class="gt_row gt_center" headers="2019  justo">23,1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_center" headers="2019  Muestra">Excluidos</td>
+<td class="gt_row gt_center" headers="2019  n">343</td>
+<td class="gt_row gt_center" headers="2019  injusto">50,4</td>
+<td class="gt_row gt_center" headers="2019  neutro">31,8</td>
+<td class="gt_row gt_center" headers="2019  justo">17,8</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="5" class="gt_sourcenote">Porcentajes ponderados (pond), sin intervalos. n sin ponderar. Base completa: casos con respuesta en la variable dependiente. Excluidos: casos de la base completa que no entran a la muestra analítica.</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="sec-complementario-descriptivos" class="level2" data-number="A.7">
+<h2 data-number="A.7" class="anchored" data-anchor-id="sec-complementario-descriptivos"><span class="header-section-number">A.7</span> Descriptivos por ola</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pendiente: texto que comente los descriptivos por ola (por ejemplo, la evolución de la razón salarial percibida).</p>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sin_titulo</span>(anexos<span class="sc">$</span>desc_cont)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-desc-cont-ola" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-desc-cont-ola-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;A.4: Variables continuas por año de la encuesta (muestra analítica, ponderado)
+</figcaption>
+<div aria-describedby="tbl-desc-cont-ola-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="vduuvhfggh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vduuvhfggh table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#vduuvhfggh thead, #vduuvhfggh tbody, #vduuvhfggh tfoot, #vduuvhfggh tr, #vduuvhfggh td, #vduuvhfggh th {
+  border-style: none;
+}
+
+#vduuvhfggh p {
+  margin: 0;
+  padding: 0;
+}
+
+#vduuvhfggh .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#vduuvhfggh .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#vduuvhfggh .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#vduuvhfggh .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#vduuvhfggh .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#vduuvhfggh .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vduuvhfggh .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#vduuvhfggh .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#vduuvhfggh .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#vduuvhfggh .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#vduuvhfggh .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#vduuvhfggh .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#vduuvhfggh .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#vduuvhfggh .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#vduuvhfggh .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#vduuvhfggh .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#vduuvhfggh .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#vduuvhfggh .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#vduuvhfggh .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vduuvhfggh .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#vduuvhfggh .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#vduuvhfggh .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#vduuvhfggh .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vduuvhfggh .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#vduuvhfggh .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#vduuvhfggh .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vduuvhfggh .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vduuvhfggh .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#vduuvhfggh .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vduuvhfggh .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#vduuvhfggh .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vduuvhfggh .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#vduuvhfggh .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vduuvhfggh .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#vduuvhfggh .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vduuvhfggh .gt_left {
+  text-align: left;
+}
+
+#vduuvhfggh .gt_center {
+  text-align: center;
+}
+
+#vduuvhfggh .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#vduuvhfggh .gt_font_normal {
+  font-weight: normal;
+}
+
+#vduuvhfggh .gt_font_bold {
+  font-weight: bold;
+}
+
+#vduuvhfggh .gt_font_italic {
+  font-style: italic;
+}
+
+#vduuvhfggh .gt_super {
+  font-size: 65%;
+}
+
+#vduuvhfggh .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#vduuvhfggh .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#vduuvhfggh .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#vduuvhfggh .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#vduuvhfggh .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#vduuvhfggh .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#vduuvhfggh .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#vduuvhfggh .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#vduuvhfggh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Ola" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Ola</th>
+<th id="n" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">n</th>
+<th id="media" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Media</th>
+<th id="IC" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">IC 95 %</th>
+<th id="mediana" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Mediana</th>
+<th id="de" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">DE</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="gt_group_heading_row odd">
+<th colspan="6" id="Razón salarial percibida (gerente / obrero)" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Razón salarial percibida (gerente / obrero)</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  Ola">1999</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  n">875</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  media">70,3</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  IC">[61,7; 78,9]</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  mediana">33,3</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  de">127,8</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  Ola">2009</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  n">1.281</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  media">60,5</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  IC">[55,0; 66,0]</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  mediana">32,5</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  de">90,2</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  Ola">2019</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  n">998</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  media">37,2</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  IC">[33,3; 41,0]</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  mediana">21,1</td>
+<td class="gt_row gt_center" headers="Razón salarial percibida (gerente / obrero)  de">43,6</td>
+</tr>
+<tr class="gt_group_heading_row odd">
+<th colspan="6" id="Brecha salarial percibida (log)" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Brecha salarial percibida (log)</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  Ola">1999</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  n">875</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  media">3,56</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  IC">[3,47; 3,64]</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  mediana">3,51</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  de">1,11</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  Ola">2009</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  n">1.281</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  media">3,52</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  IC">[3,45; 3,60]</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  mediana">3,48</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  de">1,04</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  Ola">2019</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  n">998</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  media">3,12</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  IC">[3,02; 3,22]</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  mediana">3,05</td>
+<td class="gt_row gt_center" headers="Brecha salarial percibida (log)  de">0,99</td>
+</tr>
+<tr class="gt_group_heading_row odd">
+<th colspan="6" id="Ingreso percibido del presidente de una gran empresa" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Ingreso percibido del presidente de una gran empresa</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  Ola">1999</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  n">875</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  media">6.628.884</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  IC">[5.818.040; 7.439.728]</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  mediana">3.000.000</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  de">11.788.535</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  Ola">2009</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  n">1.281</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  media">10.317.787</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  IC">[9.389.831; 11.245.744]</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  mediana">6.000.000</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  de">14.684.680</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  Ola">2019</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  n">998</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  media">12.219.550</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  IC">[10.974.043; 13.465.058]</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  mediana">8.000.000</td>
+<td class="gt_row gt_center" headers="Ingreso percibido del presidente de una gran empresa  de">13.819.069</td>
+</tr>
+<tr class="gt_group_heading_row odd">
+<th colspan="6" id="Ingreso percibido de un obrero no calificado" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Ingreso percibido de un obrero no calificado</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  Ola">1999</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  n">875</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  media">104.302</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  IC">[100.669; 107.935]</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  mediana">90.000</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  de">51.437</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  Ola">2009</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  n">1.281</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  media">184.214</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  IC">[180.423; 188.006]</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  mediana">160.000</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  de">62.099</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  Ola">2019</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  n">998</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  media">359.539</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  IC">[348.482; 370.596]</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  mediana">320.000</td>
+<td class="gt_row gt_center" headers="Ingreso percibido de un obrero no calificado  de">109.730</td>
+</tr>
+<tr class="gt_group_heading_row odd">
+<th colspan="6" id="Percepción de meritocracia (1 a 5)" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Percepción de meritocracia (1 a 5)</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  Ola">1999</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  n">875</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  media">2,69</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  IC">[2,60; 2,78]</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  mediana">2,00</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  de">1,15</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  Ola">2009</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  n">1.281</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  media">3,81</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  IC">[3,74; 3,88]</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  mediana">4,00</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  de">0,99</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  Ola">2019</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  n">998</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  media">3,87</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  IC">[3,79; 3,96]</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  mediana">4,00</td>
+<td class="gt_row gt_center" headers="Percepción de meritocracia (1 a 5)  de">0,95</td>
+</tr>
+<tr class="gt_group_heading_row odd">
+<th colspan="6" id="Estatus social subjetivo" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Estatus social subjetivo</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_center" headers="Estatus social subjetivo  Ola">1999</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  n">875</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  media">4,32</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  IC">[4,16; 4,47]</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  mediana">4,00</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  de">1,78</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_center" headers="Estatus social subjetivo  Ola">2009</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  n">1.281</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  media">4,18</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  IC">[4,05; 4,31]</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  mediana">4,00</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  de">1,61</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_center" headers="Estatus social subjetivo  Ola">2019</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  n">998</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  media">4,71</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  IC">[4,58; 4,85]</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  mediana">5,00</td>
+<td class="gt_row gt_center" headers="Estatus social subjetivo  de">1,53</td>
+</tr>
+<tr class="gt_group_heading_row odd">
+<th colspan="6" id="Edad" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Edad</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_center" headers="Edad  Ola">1999</td>
+<td class="gt_row gt_center" headers="Edad  n">875</td>
+<td class="gt_row gt_center" headers="Edad  media">38,8</td>
+<td class="gt_row gt_center" headers="Edad  IC">[37,8; 39,9]</td>
+<td class="gt_row gt_center" headers="Edad  mediana">36,0</td>
+<td class="gt_row gt_center" headers="Edad  de">15,6</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_center" headers="Edad  Ola">2009</td>
+<td class="gt_row gt_center" headers="Edad  n">1.281</td>
+<td class="gt_row gt_center" headers="Edad  media">42,1</td>
+<td class="gt_row gt_center" headers="Edad  IC">[41,1; 43,1]</td>
+<td class="gt_row gt_center" headers="Edad  mediana">40,0</td>
+<td class="gt_row gt_center" headers="Edad  de">16,8</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_center" headers="Edad  Ola">2019</td>
+<td class="gt_row gt_center" headers="Edad  n">998</td>
+<td class="gt_row gt_center" headers="Edad  media">42,9</td>
+<td class="gt_row gt_center" headers="Edad  IC">[41,4; 44,4]</td>
+<td class="gt_row gt_center" headers="Edad  mediana">41,0</td>
+<td class="gt_row gt_center" headers="Edad  de">16,7</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="6" class="gt_sourcenote">Media, mediana y DE ponderadas (pond); IC 95 % con el diseño muestral. n sin ponderar. Ingresos percibidos en pesos nominales de cada año.</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sin_titulo</span>(anexos<span class="sc">$</span>desc_cat)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-desc-cat-ola" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-desc-cat-ola-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;A.5: Variables categóricas por año de la encuesta (muestra analítica, porcentajes ponderados)
+</figcaption>
+<div aria-describedby="tbl-desc-cat-ola-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="lwlkivvemq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lwlkivvemq table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#lwlkivvemq thead, #lwlkivvemq tbody, #lwlkivvemq tfoot, #lwlkivvemq tr, #lwlkivvemq td, #lwlkivvemq th {
+  border-style: none;
+}
+
+#lwlkivvemq p {
+  margin: 0;
+  padding: 0;
+}
+
+#lwlkivvemq .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#lwlkivvemq .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#lwlkivvemq .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#lwlkivvemq .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#lwlkivvemq .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lwlkivvemq .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lwlkivvemq .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lwlkivvemq .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#lwlkivvemq .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#lwlkivvemq .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#lwlkivvemq .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#lwlkivvemq .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#lwlkivvemq .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#lwlkivvemq .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#lwlkivvemq .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#lwlkivvemq .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#lwlkivvemq .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#lwlkivvemq .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#lwlkivvemq .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lwlkivvemq .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#lwlkivvemq .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#lwlkivvemq .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#lwlkivvemq .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lwlkivvemq .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#lwlkivvemq .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#lwlkivvemq .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lwlkivvemq .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lwlkivvemq .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#lwlkivvemq .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lwlkivvemq .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#lwlkivvemq .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lwlkivvemq .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lwlkivvemq .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lwlkivvemq .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lwlkivvemq .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lwlkivvemq .gt_left {
+  text-align: left;
+}
+
+#lwlkivvemq .gt_center {
+  text-align: center;
+}
+
+#lwlkivvemq .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#lwlkivvemq .gt_font_normal {
+  font-weight: normal;
+}
+
+#lwlkivvemq .gt_font_bold {
+  font-weight: bold;
+}
+
+#lwlkivvemq .gt_font_italic {
+  font-style: italic;
+}
+
+#lwlkivvemq .gt_super {
+  font-size: 65%;
+}
+
+#lwlkivvemq .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#lwlkivvemq .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#lwlkivvemq .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#lwlkivvemq .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#lwlkivvemq .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#lwlkivvemq .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#lwlkivvemq .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#lwlkivvemq .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#lwlkivvemq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="gt_col_headings gt_spanner_row header">
+<th rowspan="2" id="Categoria" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"></th>
+<th colspan="3" id="Porcentaje ponderado" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+Porcentaje ponderado
+</div></th>
+</tr>
+<tr class="gt_col_headings even">
+<th id="a1999" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">1999</th>
+<th id="a2009" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">2009</th>
+<th id="a2019" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">2019</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="gt_group_heading_row odd">
+<th colspan="4" id="Justicia de mercado en salud" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Justicia de mercado en salud</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_left" headers="Justicia de mercado en salud  Categoria">Muy injusto</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  1999">34,4</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  2009">35,9</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  2019">29,2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Justicia de mercado en salud  Categoria">Algo injusto</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  1999">18,9</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  2009">25,7</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  2019">28,1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Justicia de mercado en salud  Categoria">Ni justo ni injusto</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  1999">10,5</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  2009">15,7</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  2019">19,6</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Justicia de mercado en salud  Categoria">Algo justo</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  1999">14,0</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  2009">15,8</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  2019">16,5</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Justicia de mercado en salud  Categoria">Muy justo</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  1999">22,3</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  2009">6,8</td>
+<td class="gt_row gt_center" headers="Justicia de mercado en salud  2019">6,6</td>
+</tr>
+<tr class="gt_group_heading_row odd">
+<th colspan="4" id="Ingreso" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Ingreso</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_left" headers="Ingreso  Categoria">Deciles 1 a 9</td>
+<td class="gt_row gt_center" headers="Ingreso  1999">79,7</td>
+<td class="gt_row gt_center" headers="Ingreso  2009">75,7</td>
+<td class="gt_row gt_center" headers="Ingreso  2019">58,0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Ingreso  Categoria">Decil 10</td>
+<td class="gt_row gt_center" headers="Ingreso  1999">11,2</td>
+<td class="gt_row gt_center" headers="Ingreso  2009">8,9</td>
+<td class="gt_row gt_center" headers="Ingreso  2019">8,7</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Ingreso  Categoria">No reporta</td>
+<td class="gt_row gt_center" headers="Ingreso  1999">9,1</td>
+<td class="gt_row gt_center" headers="Ingreso  2009">15,4</td>
+<td class="gt_row gt_center" headers="Ingreso  2019">33,2</td>
+</tr>
+<tr class="gt_group_heading_row odd">
+<th colspan="4" id="Educación superior completa" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Educación superior completa</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_left" headers="Educación superior completa  Categoria">No</td>
+<td class="gt_row gt_center" headers="Educación superior completa  1999">83,2</td>
+<td class="gt_row gt_center" headers="Educación superior completa  2009">79,5</td>
+<td class="gt_row gt_center" headers="Educación superior completa  2019">74,6</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Educación superior completa  Categoria">Sí</td>
+<td class="gt_row gt_center" headers="Educación superior completa  1999">16,8</td>
+<td class="gt_row gt_center" headers="Educación superior completa  2009">20,5</td>
+<td class="gt_row gt_center" headers="Educación superior completa  2019">25,4</td>
+</tr>
+<tr class="gt_group_heading_row even">
+<th colspan="4" id="Posición política" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Posición política</th>
+</tr>
+<tr class="gt_row_group_first odd">
+<td class="gt_row gt_left" headers="Posición política  Categoria">Izquierda</td>
+<td class="gt_row gt_center" headers="Posición política  1999">30,3</td>
+<td class="gt_row gt_center" headers="Posición política  2009">23,8</td>
+<td class="gt_row gt_center" headers="Posición política  2019">17,2</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Posición política  Categoria">Centro</td>
+<td class="gt_row gt_center" headers="Posición política  1999">11,1</td>
+<td class="gt_row gt_center" headers="Posición política  2009">12,9</td>
+<td class="gt_row gt_center" headers="Posición política  2019">7,8</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Posición política  Categoria">Derecha</td>
+<td class="gt_row gt_center" headers="Posición política  1999">19,1</td>
+<td class="gt_row gt_center" headers="Posición política  2009">21,8</td>
+<td class="gt_row gt_center" headers="Posición política  2019">15,8</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Posición política  Categoria">Sin posición</td>
+<td class="gt_row gt_center" headers="Posición política  1999">39,5</td>
+<td class="gt_row gt_center" headers="Posición política  2009">41,5</td>
+<td class="gt_row gt_center" headers="Posición política  2019">59,2</td>
+</tr>
+<tr class="gt_group_heading_row odd">
+<th colspan="4" id="Sexo" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Sexo</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_left" headers="Sexo  Categoria">Hombre</td>
+<td class="gt_row gt_center" headers="Sexo  1999">51,6</td>
+<td class="gt_row gt_center" headers="Sexo  2009">50,2</td>
+<td class="gt_row gt_center" headers="Sexo  2019">51,1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Sexo  Categoria">Mujer</td>
+<td class="gt_row gt_center" headers="Sexo  1999">48,4</td>
+<td class="gt_row gt_center" headers="Sexo  2009">49,8</td>
+<td class="gt_row gt_center" headers="Sexo  2019">48,9</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="4" class="gt_sourcenote">Porcentajes ponderados (pond) por columna.</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="sec-complementario-h3" class="level2" data-number="A.8">
+<h2 data-number="A.8" class="anchored" data-anchor-id="sec-complementario-h3"><span class="header-section-number">A.8</span> Modelos por ola</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tabla_modelos</span>(todo<span class="sc">$</span>modelos_ola_h2b,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>              <span class="at">nombres =</span> tablas<span class="sc">$</span>nombres_coef[<span class="sc">!</span><span class="fu">es_control</span>(tablas<span class="sc">$</span>nombres_coef)],</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>              <span class="at">nombres_modelos =</span> <span class="fu">paste</span>(<span class="st">"Por ola,"</span>, <span class="fu">names</span>(todo<span class="sc">$</span>modelos_ola_h2b)))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-h3-tiempo" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-h3-tiempo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;A.6: Modelos estimados por separado en cada ola, con la interacción decil 10 x meritocracia (log-odds)
+</figcaption>
+<div aria-describedby="tbl-h3-tiempo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="dmcejrrvqt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#dmcejrrvqt table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#dmcejrrvqt thead, #dmcejrrvqt tbody, #dmcejrrvqt tfoot, #dmcejrrvqt tr, #dmcejrrvqt td, #dmcejrrvqt th {
+  border-style: none;
+}
+
+#dmcejrrvqt p {
+  margin: 0;
+  padding: 0;
+}
+
+#dmcejrrvqt .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#dmcejrrvqt .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#dmcejrrvqt .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#dmcejrrvqt .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#dmcejrrvqt .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#dmcejrrvqt .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dmcejrrvqt .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#dmcejrrvqt .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#dmcejrrvqt .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#dmcejrrvqt .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#dmcejrrvqt .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#dmcejrrvqt .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#dmcejrrvqt .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#dmcejrrvqt .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#dmcejrrvqt .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#dmcejrrvqt .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#dmcejrrvqt .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#dmcejrrvqt .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#dmcejrrvqt .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dmcejrrvqt .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#dmcejrrvqt .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#dmcejrrvqt .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#dmcejrrvqt .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dmcejrrvqt .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#dmcejrrvqt .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#dmcejrrvqt .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dmcejrrvqt .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dmcejrrvqt .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#dmcejrrvqt .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dmcejrrvqt .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#dmcejrrvqt .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dmcejrrvqt .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#dmcejrrvqt .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dmcejrrvqt .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#dmcejrrvqt .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dmcejrrvqt .gt_left {
+  text-align: left;
+}
+
+#dmcejrrvqt .gt_center {
+  text-align: center;
+}
+
+#dmcejrrvqt .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#dmcejrrvqt .gt_font_normal {
+  font-weight: normal;
+}
+
+#dmcejrrvqt .gt_font_bold {
+  font-weight: bold;
+}
+
+#dmcejrrvqt .gt_font_italic {
+  font-style: italic;
+}
+
+#dmcejrrvqt .gt_super {
+  font-size: 65%;
+}
+
+#dmcejrrvqt .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#dmcejrrvqt .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#dmcejrrvqt .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#dmcejrrvqt .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#dmcejrrvqt .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#dmcejrrvqt .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#dmcejrrvqt .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#dmcejrrvqt .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#dmcejrrvqt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Variable" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"></th>
+<th id="Por-ola,-1999" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Por ola, 1999</th>
+<th id="Por-ola,-2009" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Por ola, 2009</th>
+<th id="Por-ola,-2019" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Por ola, 2019</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Ingreso: decil 10 (H1a; ref. deciles 1 a 9)</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">0.467</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">0.520 **</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">0.092</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.255)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.184)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.277)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Ingreso: no reporta (H1a; ref. deciles 1 a 9)</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">-0.170</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">0.343</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">-0.032</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.230)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.205)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.193)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Educación superior completa (H1b)</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">-0.269</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">0.175</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">0.335</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.197)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.162)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.182)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Percepción de meritocracia (H2a)</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">0.277 ***</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">0.013</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">-0.157</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.068)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.066)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.117)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Centro (H3; ref. izquierda)</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">0.449</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">0.455 **</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">-0.413</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.238)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.155)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.359)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Derecha (H3; ref. izquierda)</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">0.291</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">0.021</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">0.155</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.195)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.159)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.283)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Sin posición (H3; ref. izquierda)</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">0.257</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">-0.130</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">-0.229</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.156)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.153)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.248)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Brecha salarial, log (H4)</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">-0.003</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">-0.080</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">-0.359 ***</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.061)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.056)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.080)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Decil 10 x meritocracia (H2b)</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">0.362 **</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">-0.081</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">0.070</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.139)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.167)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.228)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">No reporta x meritocracia (H2b)</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">0.286</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">-0.294</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">0.093</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.220)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.218)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.200)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Umbral 1|2</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">-0.952</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">-0.130</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">-0.989</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.553)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.454)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.699)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Umbral 2|3</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">-0.124</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">0.964 *</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">0.243</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.552)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.455)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.704)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Umbral 3|4</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">0.334</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">1.739 ***</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">1.189</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.554)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.460)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.703)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Umbral 4|5</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">1.050</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">3.141 ***</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">2.659 ***</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable"></td>
+<td class="gt_row gt_center" headers="Por ola, 1999">(0.553)</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">(0.470)</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">(0.651)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Controles</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">Sí</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">Sí</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">Sí</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">N</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">875</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">1281</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">998</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Wald Decil 10 x meritocracia (p)</td>
+<td class="gt_row gt_center" headers="Por ola, 1999">0.010</td>
+<td class="gt_row gt_center" headers="Por ola, 2009">0.628</td>
+<td class="gt_row gt_center" headers="Por ola, 2019">0.758</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="4" class="gt_sourcenote">Errores estándar entre paréntesis. *** p &lt; 0,001; ** p &lt; 0,01; * p &lt; 0,05.</td>
+</tr>
+<tr class="gt_sourcenotes even">
+<td colspan="4" class="gt_sourcenote">Controles: sexo, edad, edad al cuadrado y estatus subjetivo.</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="sec-complementario-ame" class="level2" data-number="A.9">
+<h2 data-number="A.9" class="anchored" data-anchor-id="sec-complementario-ame"><span class="header-section-number">A.9</span> Efectos marginales promedio</h2>
+<p>Los efectos marginales promedio (AME) de la <a href="../04-resultados.html#fig-ame-m8" class="quarto-xref">Figura&nbsp;<span>4.3</span></a> expresan el modelo 8 como cambios en la probabilidad de responder “algo o muy justo”, que es la suma de las probabilidades de las dos categorías superiores de la escala. Para cada persona de la muestra analítica se calculan dos probabilidades predichas, una con la variable de interés en su valor inicial y otra en su valor final, manteniendo los valores observados de esa persona en todas las demás variables, incluido el año de la encuesta. La diferencia entre ambas se promedia con los pesos del diseño muestral y se expresa en puntos porcentuales.</p>
+<p>Los contrastes son los siguientes. En las variables categóricas se compara el decil 10 con los deciles 1 a 9, la educación superior completa con la no completa, y el centro y la derecha con la izquierda. En las continuas, la brecha salarial pasa del percentil 10 al percentil 90 ponderados de la muestra analítica (razones de 8 y 112 veces) y la percepción de meritocracia pasa de 1 a 5. Como el modelo 8 incluye la interacción entre ingreso y meritocracia (H2b), el efecto de la meritocracia se calcula también por separado entre quienes pertenecen al decil 10 y entre quienes pertenecen a los deciles 1 a 9, promediando en cada caso sobre las personas de ese grupo. El efecto de la meritocracia en el conjunto de la muestra promedia sobre todos los grupos de ingreso, por lo que no equivale al coeficiente del modelo 8, que corresponde a los deciles 1 a 9.</p>
+<p>Los intervalos de confianza al 95 % se obtienen por simulación. Se extraen 1.000 vectores de coeficientes de una distribución normal con media en los coeficientes estimados y con la matriz de varianzas del diseño muestral, se calcula el AME con cada vector y se toman los percentiles 2,5 y 97,5 de los resultados. Así, los intervalos reflejan la incertidumbre del AME y no la del coeficiente en log-odds. El cálculo se hizo directamente a partir de los coeficientes de <code>svyolr</code>, sin paquetes de efectos marginales.</p>
+</section>
+<section id="sec-complementario-pruebas" class="level2" data-number="A.10">
+<h2 data-number="A.10" class="anchored" data-anchor-id="sec-complementario-pruebas"><span class="header-section-number">A.10</span> Pruebas del modelo</h2>
+<p>Pruebas sobre el modelo 8, salvo indicación. Generadas en <code>procesamiento/03_anexos.R</code>.</p>
+<section id="sec-complementario-brant" class="level3" data-number="A.10.1">
+<h3 data-number="A.10.1" class="anchored" data-anchor-id="sec-complementario-brant"><span class="header-section-number">A.10.1</span> Supuesto de odds proporcionales</h3>
+<p>La prueba de Brant rechaza el supuesto en el conjunto del modelo, algo esperable con más de 3.000 casos, pero no lo rechaza para el decil 10, la percepción de meritocracia, su interacción con el ingreso, el centro ni la derecha. Queda cerca del umbral para la educación (p = 0,056) y lo rechaza para la brecha salarial (p = 0,023) y para dos categorías que no son contrastes de las hipótesis, no reporta en el ingreso (p = 0,004) y sin posición política (p = 0,005) (<a href="#tbl-brant" class="quarto-xref">Tabla&nbsp;<span>A.7</span></a>). Los coeficientes estimados por corte mantienen su signo en casi todas las variables principales (<a href="#fig-odds-proporcionales" class="quarto-xref">Figura&nbsp;<span>A.1</span></a>). Las excepciones son dos. El año tiene un efecto negativo mucho mayor en el corte de “muy justo” que en los inferiores, y en 2019 es prácticamente nulo en el primer corte. La educación superior es positiva en los tres primeros cortes y negativa en el de “muy justo”, aunque ningún coeficiente por corte se distingue con claridad de cero.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>anexos<span class="sc">$</span>brant <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">termino =</span> <span class="st">"Término"</span>, <span class="at">chi2 =</span> <span class="st">"Chi²"</span>, <span class="at">gl =</span> <span class="st">"gl"</span>, <span class="at">p =</span> <span class="st">"p"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> chi2, <span class="at">decimals =</span> <span class="dv">3</span>, <span class="at">dec_mark =</span> <span class="st">","</span>, <span class="at">sep_mark =</span> <span class="st">"."</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt</span>(<span class="at">columns =</span> p, <span class="at">fns =</span> fmt_p) <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="fu">paste</span>(<span class="st">"MASS::polr sin ponderar ni diseño (brant no acepta svyolr); solo diagnóstico."</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"H0: el coeficiente es igual en los cuatro cortes."</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sin_titulo</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-brant" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-brant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;A.7: Prueba de Brant del supuesto de odds proporcionales (modelo 8, sin ponderar)
+</figcaption>
+<div aria-describedby="tbl-brant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="lpxejldsfq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lpxejldsfq table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#lpxejldsfq thead, #lpxejldsfq tbody, #lpxejldsfq tfoot, #lpxejldsfq tr, #lpxejldsfq td, #lpxejldsfq th {
+  border-style: none;
+}
+
+#lpxejldsfq p {
+  margin: 0;
+  padding: 0;
+}
+
+#lpxejldsfq .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#lpxejldsfq .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#lpxejldsfq .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#lpxejldsfq .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#lpxejldsfq .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lpxejldsfq .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lpxejldsfq .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lpxejldsfq .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#lpxejldsfq .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#lpxejldsfq .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#lpxejldsfq .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#lpxejldsfq .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#lpxejldsfq .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#lpxejldsfq .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#lpxejldsfq .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#lpxejldsfq .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#lpxejldsfq .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#lpxejldsfq .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#lpxejldsfq .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lpxejldsfq .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#lpxejldsfq .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#lpxejldsfq .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#lpxejldsfq .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lpxejldsfq .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#lpxejldsfq .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#lpxejldsfq .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lpxejldsfq .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lpxejldsfq .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#lpxejldsfq .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lpxejldsfq .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#lpxejldsfq .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lpxejldsfq .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lpxejldsfq .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lpxejldsfq .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lpxejldsfq .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lpxejldsfq .gt_left {
+  text-align: left;
+}
+
+#lpxejldsfq .gt_center {
+  text-align: center;
+}
+
+#lpxejldsfq .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#lpxejldsfq .gt_font_normal {
+  font-weight: normal;
+}
+
+#lpxejldsfq .gt_font_bold {
+  font-weight: bold;
+}
+
+#lpxejldsfq .gt_font_italic {
+  font-style: italic;
+}
+
+#lpxejldsfq .gt_super {
+  font-size: 65%;
+}
+
+#lpxejldsfq .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#lpxejldsfq .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#lpxejldsfq .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#lpxejldsfq .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#lpxejldsfq .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#lpxejldsfq .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#lpxejldsfq .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#lpxejldsfq .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#lpxejldsfq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="termino" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Término</th>
+<th id="chi2" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Chi²</th>
+<th id="gl" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">gl</th>
+<th id="p" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">p</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="termino">Omnibus</td>
+<td class="gt_row gt_right" headers="chi2">247,903</td>
+<td class="gt_row gt_right" headers="gl">48</td>
+<td class="gt_row gt_right" headers="p">&lt; 0,001</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="termino">decil_catDecil 10</td>
+<td class="gt_row gt_right" headers="chi2">2,766</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,429</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="termino">decil_catNo reporta</td>
+<td class="gt_row gt_right" headers="chi2">13,395</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,004</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="termino">educacion</td>
+<td class="gt_row gt_right" headers="chi2">7,567</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,056</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="termino">percepcion_meritocracia_c</td>
+<td class="gt_row gt_right" headers="chi2">3,567</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,312</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="termino">posicion_politica_fCentro</td>
+<td class="gt_row gt_right" headers="chi2">3,422</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,331</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="termino">posicion_politica_fDerecha</td>
+<td class="gt_row gt_right" headers="chi2">2,539</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,468</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="termino">posicion_politica_fSin posición</td>
+<td class="gt_row gt_right" headers="chi2">13,039</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,005</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="termino">brecha_salarial_c</td>
+<td class="gt_row gt_right" headers="chi2">9,574</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,023</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="termino">ola_cat2009</td>
+<td class="gt_row gt_right" headers="chi2">62,552</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">&lt; 0,001</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="termino">ola_cat2019</td>
+<td class="gt_row gt_right" headers="chi2">78,812</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">&lt; 0,001</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="termino">sexo_fMujer</td>
+<td class="gt_row gt_right" headers="chi2">2,538</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,469</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="termino">edad</td>
+<td class="gt_row gt_right" headers="chi2">6,934</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,074</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="termino">edad2</td>
+<td class="gt_row gt_right" headers="chi2">5,320</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,150</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="termino">estatus_subjetivo</td>
+<td class="gt_row gt_right" headers="chi2">5,602</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,133</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="termino">decil_catDecil 10:percepcion_meritocracia_c</td>
+<td class="gt_row gt_right" headers="chi2">2,897</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,408</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="termino">decil_catNo reporta:percepcion_meritocracia_c</td>
+<td class="gt_row gt_right" headers="chi2">1,542</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,673</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="4" class="gt_sourcenote">MASS::polr sin ponderar ni diseño (brant no acepta svyolr); solo diagnóstico. H0: el coeficiente es igual en los cuatro cortes.</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="st">"../output/figuras/03_odds_proporcionales.png"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-odds-proporcionales" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-odds-proporcionales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;A.1: Coeficientes del modelo 8 estimados como logit binario en cada corte acumulado y en el modelo ordinal (log-odds, IC 95 %)
+</figcaption>
+<div aria-describedby="fig-odds-proporcionales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../output/figuras/03_odds_proporcionales.png" class="img-fluid figure-img" width="1062">
+</div>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-complementario-wald" class="level3" data-number="A.10.2">
+<h3 data-number="A.10.2" class="anchored" data-anchor-id="sec-complementario-wald"><span class="header-section-number">A.10.2</span> Pruebas de Wald conjuntas</h3>
+<p>El año y el bloque de interacciones con el tiempo son significativos (<a href="#tbl-wald" class="quarto-xref">Tabla&nbsp;<span>A.8</span></a>). Los pseudo-R² son bajos, como es habitual en modelos de actitudes, y se informan solo como descriptivos (<a href="#tbl-pseudo-r2" class="quarto-xref">Tabla&nbsp;<span>A.9</span></a>).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>anexos<span class="sc">$</span>wald <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt</span>(<span class="at">columns =</span> p, <span class="at">fns =</span> fmt_p) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="st">"Prueba F con la varianza y los grados de libertad del diseño (equivalente a survey::regTermTest)."</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sin_titulo</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-wald" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-wald-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;A.8: Pruebas de Wald conjuntas para términos con varios coeficientes
+</figcaption>
+<div aria-describedby="tbl-wald-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="lcovokhxeg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lcovokhxeg table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#lcovokhxeg thead, #lcovokhxeg tbody, #lcovokhxeg tfoot, #lcovokhxeg tr, #lcovokhxeg td, #lcovokhxeg th {
+  border-style: none;
+}
+
+#lcovokhxeg p {
+  margin: 0;
+  padding: 0;
+}
+
+#lcovokhxeg .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#lcovokhxeg .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#lcovokhxeg .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#lcovokhxeg .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#lcovokhxeg .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lcovokhxeg .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lcovokhxeg .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lcovokhxeg .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#lcovokhxeg .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#lcovokhxeg .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#lcovokhxeg .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#lcovokhxeg .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#lcovokhxeg .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#lcovokhxeg .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#lcovokhxeg .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#lcovokhxeg .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#lcovokhxeg .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#lcovokhxeg .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#lcovokhxeg .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lcovokhxeg .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#lcovokhxeg .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#lcovokhxeg .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#lcovokhxeg .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lcovokhxeg .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#lcovokhxeg .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#lcovokhxeg .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lcovokhxeg .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lcovokhxeg .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#lcovokhxeg .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lcovokhxeg .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#lcovokhxeg .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lcovokhxeg .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lcovokhxeg .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lcovokhxeg .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lcovokhxeg .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lcovokhxeg .gt_left {
+  text-align: left;
+}
+
+#lcovokhxeg .gt_center {
+  text-align: center;
+}
+
+#lcovokhxeg .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#lcovokhxeg .gt_font_normal {
+  font-weight: normal;
+}
+
+#lcovokhxeg .gt_font_bold {
+  font-weight: bold;
+}
+
+#lcovokhxeg .gt_font_italic {
+  font-style: italic;
+}
+
+#lcovokhxeg .gt_super {
+  font-size: 65%;
+}
+
+#lcovokhxeg .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#lcovokhxeg .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#lcovokhxeg .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#lcovokhxeg .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#lcovokhxeg .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#lcovokhxeg .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#lcovokhxeg .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#lcovokhxeg .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#lcovokhxeg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Modelo" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Modelo</th>
+<th id="Prueba" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Prueba</th>
+<th id="gl" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">gl</th>
+<th id="p" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">p</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Modelo">Modelo 8</td>
+<td class="gt_row gt_left" headers="Prueba">Ingreso (decil 10 y no reporta)</td>
+<td class="gt_row gt_right" headers="gl">2</td>
+<td class="gt_row gt_right" headers="p">0,139</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Modelo">Modelo 8</td>
+<td class="gt_row gt_left" headers="Prueba">Año (2009 y 2019)</td>
+<td class="gt_row gt_right" headers="gl">2</td>
+<td class="gt_row gt_right" headers="p">&lt; 0,001</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Modelo">Modelo 8</td>
+<td class="gt_row gt_left" headers="Prueba">Posición política</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,049</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Modelo">Modelo 8</td>
+<td class="gt_row gt_left" headers="Prueba">Ingreso x meritocracia (bloque)</td>
+<td class="gt_row gt_right" headers="gl">2</td>
+<td class="gt_row gt_right" headers="p">0,169</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Modelo">Modelo 9</td>
+<td class="gt_row gt_left" headers="Prueba">Interacciones con el transcurso del tiempo (bloque)</td>
+<td class="gt_row gt_right" headers="gl">8</td>
+<td class="gt_row gt_right" headers="p">&lt; 0,001</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="4" class="gt_sourcenote">Prueba F con la varianza y los grados de libertad del diseño (equivalente a survey::regTermTest).</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>anexos<span class="sc">$</span>r2 <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">mcfadden =</span> <span class="st">"McFadden"</span>, <span class="at">nagelkerke =</span> <span class="st">"Nagelkerke"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="sc">-</span>Modelo, <span class="at">decimals =</span> <span class="dv">3</span>, <span class="at">dec_mark =</span> <span class="st">","</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="fu">paste</span>(<span class="st">"Calculados con MASS::polr sin ponderar. Con diseño complejo no hay verosimilitud"</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"verdadera, por lo que solo se informan como descriptivos."</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sin_titulo</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-pseudo-r2" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pseudo-r2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;A.9: Pseudo-R² de los modelos 1 a 9 (descriptivo)
+</figcaption>
+<div aria-describedby="tbl-pseudo-r2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="hrxvsnxfio" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hrxvsnxfio table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#hrxvsnxfio thead, #hrxvsnxfio tbody, #hrxvsnxfio tfoot, #hrxvsnxfio tr, #hrxvsnxfio td, #hrxvsnxfio th {
+  border-style: none;
+}
+
+#hrxvsnxfio p {
+  margin: 0;
+  padding: 0;
+}
+
+#hrxvsnxfio .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#hrxvsnxfio .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#hrxvsnxfio .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#hrxvsnxfio .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#hrxvsnxfio .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#hrxvsnxfio .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hrxvsnxfio .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#hrxvsnxfio .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#hrxvsnxfio .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#hrxvsnxfio .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#hrxvsnxfio .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#hrxvsnxfio .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#hrxvsnxfio .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#hrxvsnxfio .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#hrxvsnxfio .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#hrxvsnxfio .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#hrxvsnxfio .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#hrxvsnxfio .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#hrxvsnxfio .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hrxvsnxfio .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#hrxvsnxfio .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#hrxvsnxfio .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#hrxvsnxfio .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hrxvsnxfio .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#hrxvsnxfio .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#hrxvsnxfio .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hrxvsnxfio .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hrxvsnxfio .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#hrxvsnxfio .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hrxvsnxfio .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#hrxvsnxfio .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hrxvsnxfio .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#hrxvsnxfio .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hrxvsnxfio .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#hrxvsnxfio .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hrxvsnxfio .gt_left {
+  text-align: left;
+}
+
+#hrxvsnxfio .gt_center {
+  text-align: center;
+}
+
+#hrxvsnxfio .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#hrxvsnxfio .gt_font_normal {
+  font-weight: normal;
+}
+
+#hrxvsnxfio .gt_font_bold {
+  font-weight: bold;
+}
+
+#hrxvsnxfio .gt_font_italic {
+  font-style: italic;
+}
+
+#hrxvsnxfio .gt_super {
+  font-size: 65%;
+}
+
+#hrxvsnxfio .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#hrxvsnxfio .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#hrxvsnxfio .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#hrxvsnxfio .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#hrxvsnxfio .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#hrxvsnxfio .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#hrxvsnxfio .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#hrxvsnxfio .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#hrxvsnxfio div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Modelo" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Modelo</th>
+<th id="mcfadden" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">McFadden</th>
+<th id="nagelkerke" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Nagelkerke</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Modelo">Modelo 1</td>
+<td class="gt_row gt_right" headers="mcfadden">0,002</td>
+<td class="gt_row gt_right" headers="nagelkerke">0,006</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Modelo">Modelo 2</td>
+<td class="gt_row gt_right" headers="mcfadden">0,001</td>
+<td class="gt_row gt_right" headers="nagelkerke">0,002</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Modelo">Modelo 3</td>
+<td class="gt_row gt_right" headers="mcfadden">0,000</td>
+<td class="gt_row gt_right" headers="nagelkerke">0,000</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Modelo">Modelo 4</td>
+<td class="gt_row gt_right" headers="mcfadden">0,002</td>
+<td class="gt_row gt_right" headers="nagelkerke">0,007</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Modelo">Modelo 5</td>
+<td class="gt_row gt_right" headers="mcfadden">0,001</td>
+<td class="gt_row gt_right" headers="nagelkerke">0,003</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Modelo">Modelo 6</td>
+<td class="gt_row gt_right" headers="mcfadden">0,001</td>
+<td class="gt_row gt_right" headers="nagelkerke">0,003</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Modelo">Modelo 7</td>
+<td class="gt_row gt_right" headers="mcfadden">0,003</td>
+<td class="gt_row gt_right" headers="nagelkerke">0,009</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Modelo">Modelo 8</td>
+<td class="gt_row gt_right" headers="mcfadden">0,010</td>
+<td class="gt_row gt_right" headers="nagelkerke">0,033</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Modelo">Modelo 9</td>
+<td class="gt_row gt_right" headers="mcfadden">0,017</td>
+<td class="gt_row gt_right" headers="nagelkerke">0,054</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="3" class="gt_sourcenote">Calculados con MASS::polr sin ponderar. Con diseño complejo no hay verosimilitud verdadera, por lo que solo se informan como descriptivos.</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="sec-complementario-forma" class="level3" data-number="A.10.3">
+<h3 data-number="A.10.3" class="anchored" data-anchor-id="sec-complementario-forma"><span class="header-section-number">A.10.3</span> Forma funcional</h3>
+<p>El término cuadrático de la brecha salarial no es significativo, por lo que el logaritmo es adecuado. El de la meritocracia sí lo es, lo que puede reflejar que la variable une dos medidas distintas. El nivel de la preferencia no cambia de forma lineal entre olas, lo que justifica tratar el año como factor en H5, mientras que el cambio de las interacciones con el tiempo es compatible con un cambio lineal en todas las variables salvo la meritocracia (p = 0,027), cuyo cambio se concentra entre 1999 y 2009, cuando también cambia la medida (<a href="#tbl-forma" class="quarto-xref">Tabla&nbsp;<span>A.10</span></a>; <a href="#tbl-linealidad" class="quarto-xref">Tabla&nbsp;<span>A.11</span></a>).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>anexos<span class="sc">$</span>forma <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">b =</span> <span class="st">"Estimación (log-odds)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> b, <span class="at">decimals =</span> <span class="dv">3</span>, <span class="at">dec_mark =</span> <span class="st">","</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt</span>(<span class="at">columns =</span> p, <span class="at">fns =</span> fmt_p) <span class="sc">|&gt;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="fu">paste</span>(<span class="st">"Año: H0 b(2019) = 2 b(2009), cambio lineal entre olas. Continuos: término"</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"cuadrático agregado al modelo 8. Prueba F con la varianza del diseño (1 gl)."</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"La linealidad de las interacciones con el tiempo está en @tbl-linealidad."</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sin_titulo</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-forma" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-forma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;A.10: Pruebas de forma funcional del año y de los predictores continuos (modelo 8)
+</figcaption>
+<div aria-describedby="tbl-forma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="oafckufkau" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#oafckufkau table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#oafckufkau thead, #oafckufkau tbody, #oafckufkau tfoot, #oafckufkau tr, #oafckufkau td, #oafckufkau th {
+  border-style: none;
+}
+
+#oafckufkau p {
+  margin: 0;
+  padding: 0;
+}
+
+#oafckufkau .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#oafckufkau .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#oafckufkau .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#oafckufkau .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#oafckufkau .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#oafckufkau .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#oafckufkau .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#oafckufkau .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#oafckufkau .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#oafckufkau .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#oafckufkau .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#oafckufkau .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#oafckufkau .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#oafckufkau .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#oafckufkau .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#oafckufkau .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#oafckufkau .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#oafckufkau .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#oafckufkau .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#oafckufkau .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#oafckufkau .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#oafckufkau .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#oafckufkau .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#oafckufkau .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#oafckufkau .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#oafckufkau .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#oafckufkau .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#oafckufkau .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#oafckufkau .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#oafckufkau .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#oafckufkau .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#oafckufkau .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#oafckufkau .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#oafckufkau .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#oafckufkau .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#oafckufkau .gt_left {
+  text-align: left;
+}
+
+#oafckufkau .gt_center {
+  text-align: center;
+}
+
+#oafckufkau .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#oafckufkau .gt_font_normal {
+  font-weight: normal;
+}
+
+#oafckufkau .gt_font_bold {
+  font-weight: bold;
+}
+
+#oafckufkau .gt_font_italic {
+  font-style: italic;
+}
+
+#oafckufkau .gt_super {
+  font-size: 65%;
+}
+
+#oafckufkau .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#oafckufkau .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#oafckufkau .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#oafckufkau .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#oafckufkau .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#oafckufkau .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#oafckufkau .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#oafckufkau .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#oafckufkau div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Prueba" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Prueba</th>
+<th id="b" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Estimación (log-odds)</th>
+<th id="p" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">p</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Prueba">Año: b(2019) - 2 b(2009)</td>
+<td class="gt_row gt_right" headers="b">0,713</td>
+<td class="gt_row gt_right" headers="p">&lt; 0,001</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Prueba">Brecha salarial (log) al cuadrado</td>
+<td class="gt_row gt_right" headers="b">0,021</td>
+<td class="gt_row gt_right" headers="p">0,377</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Prueba">Meritocracia al cuadrado</td>
+<td class="gt_row gt_right" headers="b">−0,101</td>
+<td class="gt_row gt_right" headers="p">0,001</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="3" class="gt_sourcenote">Año: H0 b(2019) = 2 b(2009), cambio lineal entre olas. Continuos: término cuadrático agregado al modelo 8. Prueba F con la varianza del diseño (1 gl). La linealidad de las interacciones con el tiempo está en @tbl-linealidad.</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>La <a href="#tbl-linealidad" class="quarto-xref">Tabla&nbsp;<span>A.11</span></a> proviene de un modelo complementario, igual al modelo 8 pero con cada variable principal interactuando con el año como categoría (2009 y 2019 frente a 1999). En ese modelo, el cambio es lineal si la diferencia de 2019 respecto de 1999 es el doble de la de 2009, es decir, si el cambio entre 2009 y 2019 es igual al cambio entre 1999 y 2009. Si la prueba no rechaza esa igualdad, el modelo 9, que resume el cambio con un solo coeficiente por década, es una aproximación adecuada.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>tablas<span class="sc">$</span>linealidad <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">desvio =</span> <span class="st">"b(X x 2019) - 2 b(X x 2009)"</span>, <span class="at">gl =</span> <span class="st">"gl"</span>, <span class="at">p =</span> <span class="st">"p"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> p, <span class="at">decimals =</span> <span class="dv">3</span>, <span class="at">dec_mark =</span> <span class="st">","</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="st">"Prueba de Wald con la varianza del diseño. Rechazar H0 indica que el cambio no es lineal."</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sin_titulo</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-linealidad" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-linealidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;A.11: Prueba de linealidad del cambio entre olas en las interacciones con el año
+</figcaption>
+<div aria-describedby="tbl-linealidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="mqhkmqmphv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#mqhkmqmphv table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#mqhkmqmphv thead, #mqhkmqmphv tbody, #mqhkmqmphv tfoot, #mqhkmqmphv tr, #mqhkmqmphv td, #mqhkmqmphv th {
+  border-style: none;
+}
+
+#mqhkmqmphv p {
+  margin: 0;
+  padding: 0;
+}
+
+#mqhkmqmphv .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#mqhkmqmphv .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#mqhkmqmphv .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#mqhkmqmphv .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#mqhkmqmphv .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#mqhkmqmphv .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#mqhkmqmphv .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#mqhkmqmphv .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#mqhkmqmphv .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#mqhkmqmphv .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#mqhkmqmphv .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#mqhkmqmphv .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#mqhkmqmphv .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#mqhkmqmphv .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#mqhkmqmphv .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#mqhkmqmphv .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#mqhkmqmphv .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#mqhkmqmphv .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#mqhkmqmphv .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#mqhkmqmphv .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#mqhkmqmphv .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#mqhkmqmphv .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#mqhkmqmphv .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#mqhkmqmphv .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#mqhkmqmphv .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#mqhkmqmphv .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#mqhkmqmphv .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#mqhkmqmphv .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#mqhkmqmphv .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#mqhkmqmphv .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#mqhkmqmphv .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#mqhkmqmphv .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#mqhkmqmphv .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#mqhkmqmphv .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#mqhkmqmphv .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#mqhkmqmphv .gt_left {
+  text-align: left;
+}
+
+#mqhkmqmphv .gt_center {
+  text-align: center;
+}
+
+#mqhkmqmphv .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#mqhkmqmphv .gt_font_normal {
+  font-weight: normal;
+}
+
+#mqhkmqmphv .gt_font_bold {
+  font-weight: bold;
+}
+
+#mqhkmqmphv .gt_font_italic {
+  font-style: italic;
+}
+
+#mqhkmqmphv .gt_super {
+  font-size: 65%;
+}
+
+#mqhkmqmphv .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#mqhkmqmphv .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#mqhkmqmphv .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#mqhkmqmphv .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#mqhkmqmphv .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#mqhkmqmphv .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#mqhkmqmphv .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#mqhkmqmphv .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#mqhkmqmphv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Predictor" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Predictor</th>
+<th id="desvio" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">b(X x 2019) - 2 b(X x 2009)</th>
+<th id="gl" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">gl</th>
+<th id="p" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">p</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Predictor">Ingreso: decil 10</td>
+<td class="gt_row gt_left" headers="desvio">-0,616</td>
+<td class="gt_row gt_right" headers="gl">1</td>
+<td class="gt_row gt_right" headers="p">0,221</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Predictor">Educación superior</td>
+<td class="gt_row gt_left" headers="desvio">-0,447</td>
+<td class="gt_row gt_right" headers="gl">1</td>
+<td class="gt_row gt_right" headers="p">0,264</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Predictor">Percepción de meritocracia</td>
+<td class="gt_row gt_left" headers="desvio">0,348</td>
+<td class="gt_row gt_right" headers="gl">1</td>
+<td class="gt_row gt_right" headers="p">0,027</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Predictor">Posición política</td>
+<td class="gt_row gt_left" headers="desvio">-0,621; 0,468; 0,412</td>
+<td class="gt_row gt_right" headers="gl">3</td>
+<td class="gt_row gt_right" headers="p">0,125</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Predictor">Brecha salarial</td>
+<td class="gt_row gt_left" headers="desvio">-0,146</td>
+<td class="gt_row gt_right" headers="gl">1</td>
+<td class="gt_row gt_right" headers="p">0,324</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="4" class="gt_sourcenote">Prueba de Wald con la varianza del diseño. Rechazar H0 indica que el cambio no es lineal.</td>
 </tr>
 </tfoot>
 
@@ -848,6 +6243,15 @@ Casos perdidos (% de la ola)
 </div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-centrodeestudiospublicos_2026" class="csl-entry" role="listitem">
+Centro de Estudios Públicos. (2026). <em>Manual Del <span>Usuario Encuesta CEP</span>: <span>Base</span> de Datos Consolidada</em> [Manual del usuario]. Centro de Estudios Públicos. <a href="https://static.cepchile.cl/uploads/cepchile/2026/06/26-190351_rlwt_Manual-del-Usuario-Base-Consolidada-Junio-2026.pdf">https://static.cepchile.cl/uploads/cepchile/2026/06/26-190351_rlwt_Manual-del-Usuario-Base-Consolidada-Junio-2026.pdf</a>
+</div>
+<div id="ref-lumley_2004" class="csl-entry" role="listitem">
+Lumley, T. (2004). Analysis of <span>Complex Survey Samples</span>. <em>Journal of Statistical Software</em>, <em>9</em>(8). <a href="https://doi.org/10.18637/jss.v009.i08">https://doi.org/10.18637/jss.v009.i08</a>
+</div>
+</div>
+</section>
 </section>
 
 </main> <!-- /main -->

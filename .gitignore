@@ -6,6 +6,7 @@ input/data/proc/*
 *.rds
 *.RData
 *.rda
+input/notas/*
 
 # PDF (derechos de autor) y manuales
 *.pdf
@@ -13,6 +14,7 @@ input/data/proc/*
 # Salidas regenerables
 output/figuras/*
 output/tablas/*
+output/resultados_para_claude.md
 /_freeze/
 /.quarto/
 **/*.quarto_ipynb

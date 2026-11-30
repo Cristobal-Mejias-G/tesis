@@ -3,13 +3,12 @@ project:
   output-dir: docs
 
 book:
-  title: "Justicia de Mercado en Salud: Un estudio de 30 años en Chile"
+  title: "Justicia de Mercado en Salud: Un estudio de 20 años en Chile"
   subtitle: "Seminario de Título"
   author:
     - name: Cristóbal Mejías
       affiliation: Departamento de Sociología, Universidad de Chile
-  date: today
-  date-format: D [de] MMMM [de] YYYY
+  date: 2026-11-30
   chapters:
     - index.qmd
     - 01-introduccion.qmd
