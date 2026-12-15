@@ -1,0 +1,33 @@
+# Datos originales: no se versionan (licencias de CEP e ISSP; ver README.md).
+# Las bases procesadas de input/data/proc/ sí se versionan.
+input/data/original/*
+!input/data/original/.gitkeep
+
+# PDF (derechos de autor) y manuales
+*.pdf
+
+# PDF de la tesis: solo la versión final, desde _pdf/_salida/
+_pdf/*
+!_pdf/_salida/
+_pdf/_salida/*
+!_pdf/_salida/Mejias_Justicia-de-mercado-en-salud.pdf
+
+# Respaldos y notas de trabajo (solo local)
+_respaldo/
+input/notas/
+
+# Caché de Quarto
+/_freeze/
+/.quarto/
+**/.quarto/
+**/*.quarto_ipynb
+
+# R, entorno y editor
+.Rproj.user/
+.Rhistory
+.RData
+Rplots.pdf
+.venv/
+.luarc.json
+.DS_Store
+Thumbs.db

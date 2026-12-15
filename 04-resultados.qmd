@@ -1,0 +1,197 @@
+# Resultados {#sec-resultados}
+
+```{r}
+#| label: setup-resultados
+#| include: false
+
+# Tablas generadas por procesamiento/02_analisis.R (ejecutarlo antes de renderizar)
+library(gt)
+library(texreg)
+
+todo   <- readRDS(here::here("output", "tablas", "02_tablas.rds"))
+tablas <- todo$resultados
+
+# El título va en tbl-cap de cada chunk: se quita el encabezado de gt para no duplicarlo.
+# En el PDF la letra se achica para que las columnas no se corten.
+sin_titulo <- function(tabla) {
+  tabla <- gt::rm_header(tabla)
+  if (!knitr::is_html_output()) tabla <- gt::tab_options(tabla, table.font.size = gt::px(10))
+  tabla
+}
+
+# Tabla de modelos ordinales: coeficientes en log-odds, error estándar entre paréntesis.
+# Se arma con gt (no con htmlreg) para que también se vea como tabla en el PDF.
+# Las variables de control no se muestran: al pie va una fila "Controles" (Sí/No). Para
+# mostrarlas, usar nombres = tablas$nombres_coef.
+es_control <- grepl("^(sexo_f|edad|estatus_subjetivo)", names(tablas$nombres_coef))
+nombres_sin_control <- tablas$nombres_coef[!es_control]
+
+tabla_modelos <- function(modelos = tablas$modelos, nombres = nombres_sin_control,
+                          nombres_modelos = paste("Modelo", seq_along(modelos))) {
+  # "Sí" si el modelo incluye los controles (se reconoce por la edad)
+  controles <- sapply(modelos, \(m) if ("edad" %in% m@coef.names) "Sí" else "No")
+  m <- matrixreg(modelos,
+                 custom.model.names = nombres_modelos,
+                 custom.coef.map = nombres,
+                 custom.gof.rows = list("Controles" = unname(controles)),
+                 digits = 3)
+  datos <- as.data.frame(m[-1, ], stringsAsFactors = FALSE)
+  names(datos) <- c("Variable", m[1, -1])
+  datos$Variable[datos$Variable == ""] <- " "
+  # Ancho de cada modelo: 12 %, o menos si no caben (cols_width no ve variables locales en la
+  # fórmula, por eso se construye con el valor ya calculado)
+  ancho_modelo <- rlang::new_formula(quote(everything()), call("pct", min(12, 72 / length(modelos))))
+  gt(datos) |>
+    cols_label(Variable = "") |>
+    cols_align(align = "center", columns = -Variable) |>
+    cols_width(Variable ~ pct(28), .list = list(ancho_modelo)) |>
+    tab_source_note("Errores estándar entre paréntesis. *** p < 0,001; ** p < 0,01; * p < 0,05.") |>
+    tab_source_note("Controles: sexo, edad, edad al cuadrado y estatus subjetivo.") |>
+    sin_titulo()
+}
+```
+
+Este capítulo describe primero la preferencia por justicia de mercado en salud en cada ola y luego evalúa las hipótesis en su orden, con los modelos 1 a 8. Una sección aparte examina, con el modelo 9 y los modelos por ola, si esas asociaciones cambian entre 1999 y 2019.
+
+## Descriptivos {#sec-descriptivo}
+
+```{r}
+#| label: fig-justicia-likert
+#| fig-cap: "Distribución de la preferencia por justicia de mercado en salud según año de la encuesta y en las tres olas juntas (porcentajes ponderados)"
+
+knitr::include_graphics("output/figuras/02_justicia_likert.png")
+```
+
+La @fig-justicia-likert muestra la distribución de la preferencia. En el conjunto de la muestra, un 57,9% considera injusto (muy o algo) que las personas con mayores ingresos puedan pagar por una mejor atención de salud, un 15,5% no se inclina por ninguna posición y un 26,5% lo considera justo. El rechazo es mayoritario en las tres olas y pasa de 53,3% en 1999 a 61,6% en 2009 y a 57,3% en 2019, mientras que la aceptación cae de 36,3% a 22,6% y se mantiene en 23,1% en 2019. La categoría intermedia crece en cada ola (10,5%, 15,7% y 19,6%).
+
+
+```{r}
+#| label: tbl-correlaciones
+#| tbl-cap: "Matriz de correlaciones de las variables del modelo"
+
+sin_titulo(tablas$correlaciones)
+```
+
+Las correlaciones de la preferencia con las demás variables son bajas (@tbl-correlaciones). La más alta es la del decil 10 (0,14, p < 0,001). La educación superior se correlaciona positivamente (0,06, p < 0,05), en la dirección contraria a H1b, y la brecha salarial, negativamente (-0,05, p < 0,01), mientras que la meritocracia no muestra asociación (0,01). En la posición política, el centro se asocia con una mayor preferencia (0,08, p < 0,05) y no tener posición, con una menor (-0,05, p < 0,05), y la derecha y la izquierda no se distinguen del resto. Las variables de posición socioeconómica están relacionadas entre sí. El decil 10 se correlaciona con la educación superior (0,61) y con el estatus subjetivo (0,44).
+
+## Modelos estimados {#sec-modelos}
+
+Se estimaron nueve modelos de regresión logística ordinal con diseño muestral complejo, sobre los mismos 3.154 casos (875 en 1999, 1.281 en 2009 y 998 en 2019). Los modelos 1 a 7 incorporan, sin controles, el factor de cada hipótesis, y el modelo 8 reúne todas las variables con los controles (@tbl-modelos). El modelo 9, que permite que las asociaciones cambien con el tiempo, se presenta en la @sec-tiempo. Los resultados se reportan también como razones de odds (OR).^[El OR es el exponencial de cada coeficiente. Un OR mayor que 1 indica odds más altos de responder en una categoría más cercana a "muy justo", y uno menor que 1, odds más bajos.]
+
+```{r}
+#| label: tbl-modelos
+#| tbl-cap: "Regresión logística ordinal con diseño muestral complejo, modelos 1 a 8 (1999, 2009 y 2019; log-odds)"
+
+tabla_modelos(tablas$modelos[c(paste0("m", 1:7, "_b"), "m8")])
+```
+
+
+## Posición socioeconómica (H1a y H1b) {#sec-h1}
+
+**Ingreso (H1a).** H1a espera una mayor preferencia entre las personas de mayores ingresos, medidas con el decil 10 frente a los deciles 1 a 9. La dirección es la esperada, pero la evidencia es débil. En el modelo 1, el decil 10 tiene odds 42% mayores de responder en una categoría más cercana a "muy justo" (0,352, p < 0,01; OR de 1,42). En el modelo 8, el coeficiente baja a 0,241 (OR de 1,27) y deja de ser significativo (p = 0,068).
+
+**Educación (H1b).** H1b espera una menor preferencia entre las personas con mayor nivel educativo, medido como educación superior completa. Los resultados no la respaldan. En el modelo 2, el coeficiente es positivo y significativo (0,178, p < 0,05; OR de 1,19), en la dirección contraria a la planteada, y en el modelo 8 se reduce a 0,136 (OR de 1,15) y deja de ser significativo (p = 0,172).
+
+Ambas variables están correlacionadas (0,61) y se relacionan con el estatus subjetivo, por lo que su asociación bivariada se superpone en parte, y al entrar juntas en el modelo 8 ninguna se distingue de cero.
+
+## Percepción de meritocracia (H2a y H2b) {#sec-h2-h3}
+
+H2a espera que una mayor percepción de meritocracia se asocie con mayor preferencia. En el agregado no hay asociación. El coeficiente es 0,029 en el modelo 3 (OR de 1,03) y 0,086 en el modelo 8 (OR de 1,09), donde corresponde a los deciles 1 a 9, y ninguno es significativo.
+
+Como la meritocracia se mide con la medida A en 1999 y con la medida B en 2009 y 2019 (@tbl-meritocracia), el coeficiente agregado mezcla dos ítems. Dentro de cada ola, en cambio, se compara a personas que respondieron la misma pregunta, y la asociación es positiva con la medida A, en 1999, y no se detecta con la medida B (@sec-tiempo).
+
+
+
+H2b espera que la asociación de la meritocracia con la preferencia sea mayor entre las personas de mayores ingresos (decil 10). El término decil 10 x meritocracia es positivo y significativo en el modelo 4 (0,202, p < 0,05; OR de 1,22), y en el modelo 8 tiene una magnitud similar (0,182; OR de 1,20), pero deja de ser significativo (p = 0,068). Al probar la pendiente por separado, esta es significativa en el decil 10 (OR de 1,31; p < 0,01) y no en los deciles 1 a 9 (OR de 1,09), que es el patrón planteado en H2b.^[El OR de una interacción es una razón de OR. En el modelo 8, el OR de cada punto de meritocracia en el decil 10 (1,31) es 1,20 veces el de los deciles 1 a 9 (1,09). Que la interacción sea significativa indica que ambas pendientes difieren, pero no si cada una se distingue de cero.] En probabilidades (@fig-interaccion-ingreso-merit), pasar de 1 a 5 en la escala eleva la probabilidad de responder "algo o muy justo" de 16,6% a 36,4% en el decil 10 y de 19,8% a 25,7% en los deciles 1 a 9. Los modelos por ola, sin embargo, solo detectan esta interacción en 1999 (@sec-tiempo).
+
+
+
+```{r}
+#| label: fig-interaccion-ingreso-merit
+#| fig-cap: "Probabilidad de responder algo o muy justo según percepción de meritocracia y posición de ingreso (modelo 8)"
+
+knitr::include_graphics("output/figuras/02_interaccion_ingreso_merit.png")
+```
+
+## Posición política (H3) {#sec-h3-politica}
+
+H3 espera una mayor preferencia entre quienes se identifican con la derecha que entre quienes se identifican con la izquierda. La dirección es la esperada, pero la diferencia no es significativa, ni en el modelo 5 (0,180, p = 0,13; OR de 1,20) ni en el modelo 8 (0,182, p = 0,13; OR de 1,20). La categoría que se distingue de la izquierda es el centro, con odds 34% mayores en el modelo 8 (0,295, p < 0,05; OR de 1,34). La prueba de Wald conjunta de la posición política es significativa en el modelo 8 (p = 0,049) y no en el modelo 5 (p = 0,067).
+
+Dos aspectos acotan este resultado. La categoría sin posición pasa de 39,5% en 1999 a 41,5% en 2009 y a 59,2% en 2019 (porcentajes ponderados), de modo que en 2019 la comparación entre derecha e izquierda descansa en una parte menor de la muestra. Además, en el logit binario que separa "algo o muy justo" del resto, la derecha sí se distingue de la izquierda (@fig-odds-proporcionales), por lo que la diferencia aparece en la aceptación y no en la escala completa.
+
+## Percepción de desigualdad (H4) {#sec-h4}
+
+H4 espera que a mayor percepción de desigualdad, menor sea la preferencia. Es el factor con el respaldo más claro en el agregado. El coeficiente de la brecha es negativo y significativo en el modelo 6 (-0,121, p < 0,001; OR de 0,89) y en el modelo 8 (-0,157, p < 0,001; OR de 0,85). Según el modelo 8, cada unidad adicional de brecha, que equivale a una razón cerca de 2,7 veces mayor,^[La brecha usa el logaritmo natural, por lo que sumar una unidad equivale a multiplicar la razón por e (aproximadamente 2,718), por ejemplo, de 10 a 27 veces.] reduce en 15% los odds de responder en una categoría más alta.
+
+## Cambio en el tiempo (H5) {#sec-h5}
+
+H5 espera una preferencia mayor en 2009 y en 2019 que en 1999. Los modelos muestran la dirección contraria. En el modelo 8, los odds de responder en una categoría más cercana a "muy justo" son 45% menores en 2009 (-0,589, p < 0,001; OR de 0,55) y 37% menores en 2019 (-0,466, p < 0,01; OR de 0,63) que en 1999, y el modelo 7 muestra la misma dirección. Según los coeficientes por corte (@fig-odds-proporcionales), la diferencia es mucho mayor al separar "muy justo" del resto, de modo que la caída se concentra en la aceptación más intensa.
+
+El coeficiente de 2019 es menos negativo que el de 2009, pero la diferencia entre ambos no es significativa (0,123, p = 0,269). Entre 2009 y 2019, además, el rechazo baja 4,3 puntos porcentuales, la categoría intermedia sube 3,9 y la aceptación solo 0,5 (@fig-justicia-likert). La preferencia cae entre 1999 y 2009 y se mantiene en 2019, por lo que H5 no se sostiene en la dirección planteada.
+
+## Efectos marginales promedio {#sec-EMP}
+```{r}
+#| label: fig-ame-m8
+#| fig-cap: "Efectos marginales promedio sobre los valores observados: cambio en la probabilidad de responder algo o muy justo (modelo 8, puntos porcentuales, IC 95 %)"
+
+knitr::include_graphics("output/figuras/02_ame_m8.png")
+```
+
+La @fig-ame-m8 expresa el modelo 8 en probabilidades, como el cambio promedio en la probabilidad de responder "algo o muy justo" al modificar cada variable (@sec-complementario-ame). Pasar del percentil 10 al 90 de la brecha salarial (de 8 a 112 veces) reduce esa probabilidad en 8,0 puntos porcentuales (IC 95 %: -12,0 a -3,9). Pasar de 1 a 5 en la escala de meritocracia la eleva en 7,7 puntos, un efecto que se concentra en el decil 10 (21,9 puntos; IC 95 %: 7,6 a 33,7) y que en los deciles 1 a 9 no se distingue de cero (6,4 puntos; IC 95 %: -0,4 a 12,7). El centro, frente a la izquierda, suma 5,9 puntos (IC 95 %: 0,8 a 11,3). Los intervalos del decil 10 (5,0), la educación superior (2,7) y la derecha (3,5) incluyen el cero.
+
+
+## ¿Cambian las asociaciones en el tiempo? {#sec-tiempo}
+
+Los modelos 1 a 8 estiman un solo coeficiente para las tres olas juntas, es decir, resumen en una asociación común lo que ocurre en 1999, 2009 y 2019. El modelo 9 evalúa si esas asociaciones difieren entre olas, mediante interacciones con el tiempo (@tbl-modelo-9). El cambio por década es significativo para la meritocracia (p < 0,001), la brecha salarial (p < 0,01) y la educación (p < 0,05), y no para el decil 10 (p = 0,419) ni para la posición política en conjunto (p = 0,169). Del modelo 9 se reporta el cambio por década, y el valor de cada asociación por año se lee en los modelos por ola (@tbl-h3-tiempo).^[Una interacción significativa con el tiempo indica que la asociación cambia entre olas, pero no que sea distinta de cero en alguna de ellas. Los valores por año que se obtienen al sumar el efecto principal y la interacción del modelo 9 provienen de un modelo que impone un cambio lineal y comparte controles y umbrales entre olas, por lo que no coinciden con los modelos por ola y no se reportan.] En la meritocracia, el cambio no es lineal, se concentra entre 1999 y 2009 y coincide con el cambio de medida (@tbl-linealidad).
+
+```{r}
+#| label: tbl-modelo-9
+#| tbl-cap: "Modelo 9 con interacciones por década desde 1999 (log-odds)"
+
+tabla_modelos(tablas$modelos["m9"], nombres_modelos = "Modelo 9")
+```
+
+**Ingreso.** El cambio por década del decil 10 es negativo, pero no significativo (-0,150, p = 0,42; razón de OR de 0,86). En los modelos por ola, el coeficiente es positivo en los tres años (0,467, 0,520 y 0,092), pero solo es significativo en 2009 (p < 0,01; OR de 1,68).
+
+**Educación.** La asociación de la educación superior aumenta en 0,281 por década (p < 0,05; razón de OR de 1,32). En los modelos por ola pasa de -0,269 en 1999 a 0,175 en 2009 y 0,335 en 2019, aunque en ninguna ola se distingue de cero.
+
+**Meritocracia.** En los deciles 1 a 9, la asociación disminuye en 0,285 por década (p < 0,001; razón de OR de 0,75). En los modelos por ola, la pendiente es de 0,277 en 1999 (p < 0,001; OR de 1,32), 0,013 en 2009 y -0,157 en 2019, y solo la de 1999 es significativa. Como esa disminución coincide con el cambio de medida, no puede interpretarse solo como un cambio en el tiempo.
+
+La interacción de H2b, que en el modelo 9 es 0,225 (p < 0,05; OR de 1,25), en los modelos por ola solo se detecta en 1999, con la medida A (0,362, p < 0,01; OR de 1,44), y no en 2009 (-0,081, p = 0,63) ni en 2019 (0,070, p = 0,76).
+
+**Posición política.** En conjunto, la asociación no cambia de forma significativa (Wald p = 0,169), aunque la diferencia entre el centro y la izquierda disminuye en 0,457 por década (p < 0,05). En los modelos por ola, el centro solo se distingue de la izquierda en 2009 (0,455, p < 0,01), y la derecha en ningún año.
+
+**Percepción de desigualdad.** La asociación de la brecha se vuelve más negativa en 0,151 por década (p < 0,01). En los modelos por ola no es significativa en 1999 (-0,003) ni en 2009 (-0,080), y es negativa y significativa en 2019 (-0,359, p < 0,001; OR de 0,70). En probabilidades (@fig-pred-olas), entre el percentil 10 y el 90 de la brecha (de 8 a 112 veces), las curvas de 1999 son planas, mientras que la probabilidad de responder "algo o muy justo" baja de 22,6% a 16,9% en 2009 y de 27,4% a 15,0% en 2019.
+
+```{r}
+#| label: fig-pred-olas
+#| fig-cap: "Probabilidades predichas de cada categoría según la brecha salarial percibida, por año de la encuesta (modelo 9, que supone un cambio lineal de la asociación por década)"
+
+knitr::include_graphics("output/figuras/02_pred_brecha_olas_m9.png")
+```
+
+
+
+## Síntesis {#sec-sintesis}
+
+Los resultados describen dos hechos. El primero es que la preferencia cae entre 1999 y 2009 y no recupera su nivel en 2019, lo contrario de lo esperado en H5. El segundo es que lo que se asocia con la preferencia difiere según el año. La meritocracia se asocia con mayor aceptación en 1999 (medida A) y no en 2009 ni en 2019 (medida B); la percepción de desigualdad, nula en 1999, se vuelve cada vez más relevante; la educación cambia de signo sin ser significativa en ninguna ola; y el ingreso mantiene una asociación positiva moderada, significativa solo en 2009. Los modelos agregados, al usar un solo coeficiente, diluyen esos cambios.
+
+Este patrón es descriptivo, porque muestra en qué momento se asocia cada factor con la preferencia, pero no por qué esta bajó. En la posición política, la diferencia esperada entre derecha e izquierda no es significativa, y solo el centro se distingue de la izquierda en el agregado.
+
+La @tbl-sintesis-resultados resume, para cada hipótesis, la evidencia de los modelos agregados (1 a 8) y, por separado, el cambio de cada asociación en el tiempo (modelo 9 y modelos por ola).
+
+
+
+
+| Hipótesis | Resultado | Evidencia sobre la hipótesis (modelos 1 a 8) | Cambio en el tiempo (modelo 9 y modelos por ola) |
+|---|---|---|---|
+| H1a. Ingreso | Apoyo parcial | Decil 10 positivo: significativo en el modelo 1 (0,352, p < 0,01) y no en el modelo 8 (0,241, p = 0,068) | Sin cambio por década (-0,150, p = 0,42); por ola, significativo solo en 2009 |
+| H1b. Educación | Sin apoyo; dirección contraria a la planteada | Positiva en el modelo 2 (0,178, p < 0,05) y no significativa en el modelo 8 (0,136, p = 0,172) | Más positiva por década (0,281, p < 0,05); no significativa en ninguna ola |
+| H2a. Percepción de meritocracia | Sin apoyo en el agregado | Sin asociación en el modelo 3 (0,029) ni en el modelo 8 (0,086) | Disminuye por década (-0,285, p < 0,001); por ola, positiva solo en 1999, con la medida A (0,277, p < 0,001) |
+| H2b. Ingreso x meritocracia | Apoyo parcial | Interacción significativa en el modelo 4 (0,202, p < 0,05) y no en el modelo 8 (0,182, p = 0,068); pendiente significativa solo en el decil 10 | Por ola, solo en 1999, con la medida A (0,362, p = 0,010) |
+| H3. Posición política | Sin apoyo | Derecha no significativa en el modelo 8 (0,182, p = 0,13); el centro sí se distingue de la izquierda (0,295, p < 0,05) | Sin cambio conjunto (p = 0,169); la diferencia del centro disminuye por década (-0,457, p < 0,05) |
+| H4. Percepción de desigualdad | Apoyo | Negativa en el modelo 6 (-0,121) y en el modelo 8 (-0,157), ambos p < 0,001 | Más negativa por década (-0,151, p < 0,01); por ola, significativa solo en 2019 (-0,359, p < 0,001) |
+| H5. Cambio en el tiempo | Dirección contraria a la planteada | Menor preferencia en 2009 (-0,589, p < 0,001) y 2019 (-0,466, p < 0,01) que en 1999 en el modelo 8; 2019 no se distingue de 2009 | No corresponde |
+
+: Síntesis de resultados por hipótesis y de su cambio en el tiempo {#tbl-sintesis-resultados}
+

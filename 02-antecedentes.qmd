@@ -1,0 +1,140 @@
+# Antecedentes Conceptuales {#sec-antecedentes}
+
+Este capítulo presenta los antecedentes conceptuales y empíricos del análisis. Comienza por la variable dependiente, la justicia de mercado en salud, y sigue con los factores de los que se derivan las siete hipótesis, la posición socioeconómica (H1a y H1b), la percepción de meritocracia (H2a y H2b), la posición política (H3), la percepción de desigualdad (H4) y el cambio en el tiempo (H5).
+
+## Justicia de Mercado {#sec-ant-justicia-mercado}
+
+La justicia de mercado es un concepto formulado por @lane_1986 para explicar por qué, en las democracias capitalistas, la ciudadanía tiende a considerar más legítima la distribución del mercado que la del Estado. Lane la define por contraste con la justicia política. La primera se sustenta en el merecimiento ganado (earned deserts), según el cual cada persona recibe en función de lo que aporta, y la segunda, en la igualdad y la necesidad. El mercado induce a juzgar procesos, de modo que un resultado desigual se acepta si las reglas de intercambio se perciben como abiertas, mientras que la política induce a juzgar la forma global de la distribución [@lane_1986, p. 390]. Además, los resultados del mercado se atribuyen a leyes impersonales o a la responsabilidad individual, y las decisiones del gobierno, a la discreción política, por lo que cuando el Estado redistribuye según necesidad se lo percibe como un agente que quita a quienes contribuyeron [@lane_1986, pp. 391-392].
+
+La literatura posterior llevó este concepto a los servicios sociales. Usando datos de 17 países de la OCDE, @lindh_2015 encuentra que el apoyo a distribuir la salud y la educación por mercado es débil en la mayoría de ellos, y que el apoyo al rol del Estado y el apoyo al mercado casi no se asocian, por lo que son dimensiones normativas distintas. En educación, @lee_2024 muestra para Australia que quienes adhieren a orientaciones neoliberales consideran justas las diferencias de calidad asociadas a la capacidad de pago. Esta dimensión se distingue, a su vez, de la actitud hacia la competencia económica en general, que no depende de las regulaciones de cada país [@koos_2019].
+
+En salud, el indicador más usado en la literatura comparada es el ítem del ISSP que pregunta si es justo o injusto que las personas con ingresos más altos puedan costear una mejor atención médica que las de ingresos más bajos [@vondemknesebeck_2016; @immergut_2020]. El ítem no evalúa el estado de las desigualdades sanitarias, sino que expresa un juicio normativo. Como una mejor atención es un bien posicional, capta la adhesión a un derecho igualitario a la atención y no a un mínimo de caridad [@immergut_2020, p. 4], aunque no se sabe cómo interpretan los encuestados la palabra "mejor" [@immergut_2020, p. 8]. Con este indicador, la mayoría considera la compra de mejor atención algo o muy injusta en 22 de 28 países [@immergut_2020].
+
+Los estudios tratan este ítem de forma distinta. @vondemknesebeck_2016 lo dicotomiza y estima regresiones logísticas multinivel, @immergut_2020 lo tratan como continuo en regresiones lineales multinivel, con resultados similares en modelos logit binarios, y @lindh_2015 lo combina con un ítem equivalente de educación en un índice de 0 a 100. En la presente investigación se opta por usar sus 5 niveles de respuesta originales, con el fin de poder obtener la mayor cantidad de información posible.
+
+## Factor asociado: Posición socioeconómica (H1a y H1b) {#sec-ant-h1}
+
+El primer factor es la posición socioeconómica, en la que esta tesis distingue dos recursos que pueden empujar el juicio en direcciones opuestas, los económicos, medidos por el ingreso (H1a), y los culturales, medidos por la educación (H1b) [@bucca_2016].
+
+**Ingreso (H1a)**
+
+Uno de los primeros enfoques que vincula el interés propio con los principios distributivos es el modelo del votante mediano [@romer_1975; @meltzer_1981], según el cual quienes están bajo el ingreso medio ganan con la redistribución y quienes están sobre él pierden con ella [@rueda_2018]. Un mayor ingreso y un mayor estatus se asocian con menor apoyo a la redistribución en países europeos y de la OCDE [@rueda_2018; @rehm_2009; @kim_2018], aunque la asociación es más débil frente a programas específicos que frente a la redistribución en principio [@steele_2022]. La redistribución es una dimensión distinta de la justicia de mercado [@lindh_2015], pero esta evidencia sirve como punto de partida del mecanismo.
+
+En salud, @azar_2018 distingue tres lógicas. Desde el interés propio, quienes tienen mayores ingresos se opondrían a financiar un sistema con impuestos progresivos; desde la lógica del seguro, estarían más dispuestos a financiarlo, porque tienen más que proteger; y desde la heurística de merecimiento, el ingreso no tendría efecto, porque la enfermedad es un riesgo aleatorio. Esta tesis se apoya en el interés propio, pero el interés en juego no es fiscal, sino de acceso, porque quienes pueden pagar una atención privada tienen menos que perder cuando una mejor atención depende de la capacidad de pago. Con el ítem del ISSP, las personas de ingresos medios y bajos consideran más injusto el acceso diferenciado [@vondemknesebeck_2016], y el efecto del financiamiento público sobre esa percepción es mayor entre ellas [@immergut_2020].
+
+Otros hallazgos matizan esta expectativa. En el estudio de @azar_2018, el ingreso se asocia positivamente con la disposición a pagar impuestos, en línea con la lógica del seguro, y entre las personas de mayores ingresos el altruismo y el humanitarismo pueden pesar en la disposición a financiar la salud [@rueda_2018; @maldonado_2019]. Además, el ingreso explica solo una parte de las diferencias de clase en las actitudes hacia la desigualdad [@langsaether_2020], y en Chile el apoyo a la justicia de mercado en pensiones no difiere entre clases sociales [@castillo_2026].
+
+En cuanto a la medición, los estudios con el ítem del ISSP usan terciles de ingreso del hogar [@vondemknesebeck_2016; @immergut_2020], y los de actitudes hacia la política sanitaria, deciles estandarizados dentro de cada país [@azar_2018; @maldonado_2019]. Para Chile, @castillo_2025 usan el quintil de ingreso per cápita del hogar. En los estudios sobre redistribución se ha usado también la distancia respecto de la media [@rueda_2018], la riqueza [@steele_2022], la clase ocupacional [@langsaether_2020; @castillo_2026] y los quintiles de ingreso [@neimanns_2021]. 
+
+Por lo tanto, se espera que las personas de mayores ingresos prefieran más la justicia de mercado en salud que las de menores ingresos (H1a).
+
+**Educación (H1b)**
+
+La educación es una dimensión de la posición social con mecanismos propios, distinta del ingreso y de la clase, y puede empujar en la dirección contraria. Según la tesis de la ilustración, la educación aumenta la sensibilidad hacia las restricciones estructurales que condicionan los resultados de las personas [@bucca_2016]. Quien reconoce que las posiciones sociales dependen en parte del origen tiene menos razones para leer el acceso diferenciado a la salud como una retribución merecida [@lane_1986].
+
+Existe, sin embargo, un mecanismo opuesto. Estudios reseñados por @castillo_2024 muestran que, en sociedades desiguales, las personas con más educación aceptan más la desigualdad de ingresos, porque la interpretan como reflejo de diferencias de productividad. En salud, la ilustración es más plausible por la naturaleza del bien. La justificación por productividad se refiere a diferencias de ingreso, mientras que el acceso a la salud no retribuye una contribución, sino que es una condición para participar en la vida social [@lindh_2015; @immergut_2020]. Quien tiene más educación puede aceptar diferencias de ingreso y, a la vez, rechazar que se conviertan en diferencias de atención.
+
+La evidencia que respalda esta dirección proviene sobre todo de Chile. En estudiantes de octavo básico, tener más libros en el hogar y asistir a colegios con mejor rendimiento en el SIMCE se asocian con menor justicia de mercado en salud, lo que los autores interpretan como un efecto ilustrador, aunque la educación de los padres no se asocia con ella [@castillo_2024]. En 29 países, además, la educación terciaria se asocia con mayor apoyo a la provisión pública de salud [@azar_2018].
+
+La evidencia con el ítem del ISSP es menos favorable. Las personas con educación baja consideran más injusto el acceso diferenciado [@vondemknesebeck_2016], y en 28 países la educación alta no se asocia con esa percepción al considerar el ingreso y otros factores [@immergut_2020]. Fuera de la salud, la educación no se asocia con las preferencias redistributivas al controlar por clase [@langsaether_2020] ni con el juicio sobre la desigualdad educativa [@lee_2024], y se asocia con menor apoyo al gasto en pensiones y desempleo [@busemeyer_2020]. En Chile, las revisiones asocian la mayor educación con un mayor apoyo a la justicia de mercado [@castillo_2025]. H1b se apoya, entonces, en el mecanismo de la ilustración y en la evidencia escolar, más que en una asociación establecida entre adultos.
+
+En cuanto a la medición, los estudios comparados usan tres niveles de la clasificación ISCED [@vondemknesebeck_2016; @immergut_2020; @azar_2018; @langsaether_2020], los estudios con el panel ELSOC [@castillo_2025; @castillo_2026] y @lee_2024 distinguen la educación universitaria de la no universitaria, y otros usan los años de escolaridad [@busemeyer_2020].
+
+Por lo tanto, se espera que las personas con mayor nivel educativo prefieran menos la justicia de mercado en salud que las de menor nivel educativo (H1b).
+
+## Factor asociado: Percepción de meritocracia (H2a y H2b) {#sec-ant-h2-h3}
+
+**Percepción de meritocracia (H2a)**
+
+El segundo factor es la percepción de meritocracia. La noción, introducida por Young [@young_1958], designa el principio según el cual las recompensas deben distribuirse según el mérito individual, es decir, según el esfuerzo y el talento. Interesa su función social como ideología legitimadora, que atribuye las posiciones sociales al mérito de las personas y hace que las desigualdades parezcan merecidas [@mccoy_2007; @madeira_2019; @batruch_2023].
+
+Esta lectura se conecta con la justicia de mercado. Para Lane [@lane_1986], el mercado se percibe como justo cuando sus resultados se entienden como retribuciones merecidas. Si se cree que el trabajo duro permite surgir, costear una mejor atención con los propios ingresos aparece como el resultado legítimo del esfuerzo; si se cree que el éxito depende de factores ajenos al mérito, el mismo acceso se interpreta como una ventaja injustificada.
+
+Esta lectura está extendida, aunque de forma desigual. En siete países latinoamericanos, las explicaciones individualistas de la riqueza y la pobreza predominan sobre las estructurales pese a la alta desigualdad, aunque Chile está entre los países más orientados a explicaciones estructurales [@bucca_2016].
+
+En Chile, con un índice que reúne la salud, las pensiones y la educación, @castillo_2025 encuentran que creer que el esfuerzo es recompensado se asocia con mayor apoyo a la justicia de mercado, tanto entre personas como dentro de una misma persona en el tiempo, y @castillo_2026 encuentran el mismo patrón en pensiones. Creer que se premia el talento, en cambio, no tiene un efecto general o reduce el apoyo.
+
+Esta percepción no es unidimensional. Las personas combinan la idea de que el esfuerzo es recompensado con el reconocimiento de factores no meritocráticos, como los contactos o el origen familiar [@kwon_2024; @reynolds_2014; @zhu_2025; @bertero_2024; @castillo_2021], porque mérito y privilegio pueden percibirse de manera independiente [@mijs_2026].
+
+Dos distinciones importan para esta tesis. La primera separa las percepciones, que describen cómo se cree que operan los criterios de recompensa, de las preferencias, que expresan cómo deberían operar [@castillo_2019; @castillo_2021], y lo que legitima el orden existente es creer que la sociedad ya premia el mérito [@castillo_2025]. La segunda separa el esfuerzo, que se percibe como maleable y bajo control individual, del talento, que se percibe como innato y cuyas diferencias se juzgan menos legítimas [@castillo_2025; @castillo_2026].
+
+En la medición, una parte de los estudios usa la importancia atribuida a factores como el trabajo duro, el origen familiar o los contactos para salir adelante [@mijs_2021; @garcia-sanchez_2020; @kuhn_2011], y otra, el acuerdo con que en el país las personas son recompensadas por su esfuerzo y por su inteligencia [@castillo_2025; @castillo_2026]. Esta tesis se ocupa de la percepción del peso del esfuerzo, a la que llama, por simplicidad, percepción de meritocracia.
+
+Por lo tanto, se espera que a mayor percepción de meritocracia, mayor sea la preferencia por la justicia de mercado en salud (H2a).
+
+
+**Interacción con posición socioeconómica (H2b)**
+
+La suposición habitual es que la meritocracia opera como ideología legitimadora por igual en toda la estructura social [@mccoy_2007; @mijs_2021], y que creer que el esfuerzo determina el ingreso se asocia con preferir menos redistribución [@alesina_2005]. @paneda-fernandez_2026 cuestionan esa homogeneidad. Con el ISSP de 2009 en 36 democracias, encuentran que creer que el esfuerzo permite salir adelante reduce la demanda de redistribución entre las personas de mayores ingresos, pero no entre las de menores ingresos.
+
+En las posiciones bajas, la necesidad material hace que la protección inmediata pese más que los principios [@rueda_2018], y aceptar que el sistema es meritocrático implica admitir que se merece la propia posición, un costo emocional que la creencia no alivia [@paneda-fernandez_2026]. En las posiciones altas, en cambio, la creencia en el mérito y el interés propio apuntan en la misma dirección, porque si el éxito refleja esfuerzo, costear una mejor atención es un resultado legítimo [@lane_1986]. Por eso la percepción de meritocracia tendría su mayor efecto en las posiciones altas.
+
+Para Chile, la evidencia no es concluyente. @castillo_2026 no encuentran que la clase social module el efecto de la percepción de esfuerzo en pensiones, aunque miden clase y no ingreso, y estudian cambios dentro de las personas. Además, el grupo de menores ingresos con que se compara incluye posiciones medias, para las que el argumento de la necesidad material pierde fuerza. Por eso no se espera que la meritocracia carezca de efecto entre quienes tienen menores ingresos, sino que su efecto sea mayor donde pagar por una mejor atención es una opción real. Que las posiciones bajas no traduzcan la meritocracia en preferencias no significa que no la sostengan [@garcia-sierra_2023].
+
+Por lo tanto, se espera que el ingreso module la asociación entre la percepción de meritocracia y la preferencia por la justicia de mercado en salud, de modo que esa asociación positiva sea mayor entre las personas de mayores ingresos que entre las de menores ingresos (H2b).
+
+## Factor asociado: Posición política (H3) {#sec-ant-h3-politica}
+
+El tercer factor es la posición política, entendida como la identificación con la izquierda o con la derecha. Las ideologías explican el orden social y entregan estándares sobre cómo debería funcionar [@garcia-sanchez_2018], y la autoubicación en el eje izquierda-derecha se asocia fuertemente con las preferencias redistributivas [@langsaether_2020]. En los términos de @lane_1986, la derecha se acerca al principio de que cada uno reciba según su aporte, propio de la justicia de mercado, y la izquierda a los de igualdad y necesidad, propios de la justicia política.
+
+Esta orientación no equivale a la percepción de meritocracia, que es una creencia sobre cómo opera la sociedad. La posición política vincula la posición social con una postura pública sobre el bienestar, porque los actores políticos conectan una retórica sobre las políticas con identidades e intereses, y las diferencias en las actitudes son mayores donde estos temas están politizados [@lindh_2015]. Para Chile, @castillo_2011 propone que, tras las reformas de mercado, el individualismo opera como una ideología compartida por grupos de distinto estatus, mientras que el igualitarismo está más presente en los grupos de menor estatus. La identificación con la izquierda o la derecha sería uno de los lugares donde se expresa esa diferencia.
+
+La evidencia va en esa dirección. Las orientaciones neoliberales predicen que se considere justa la desigualdad educativa basada en la capacidad de pago [@lee_2024]. En salud, frente al alza de los costos, los partidarios de la izquierda prefieren subir impuestos y los de la derecha recortar la prevención [@jacques_2026]. En Chile, las personas de derecha muestran más apoyo a la meritocracia y más escepticismo frente a la redistribución [@castillo_2025].
+
+Los estudios con el panel ELSOC miden la identificación política en cuatro categorías, izquierda, centro, derecha y ninguna, como control [@castillo_2025; @castillo_2026], y otros usan la autoubicación de 1 a 10 [@langsaether_2020] o el partido con que la persona se identifica [@jacques_2026].
+
+Por lo tanto, se espera que las personas que se identifican con la derecha prefieran más la justicia de mercado en salud que las que se identifican con la izquierda (H3).
+
+
+
+## Factor asociado: Percepción de desigualdad (H4) {#sec-ant-h4}
+
+El cuarto factor es la percepción de desigualdad económica, estudiada a través de la brecha salarial percibida. La desigualdad subjetiva reúne tres cosas distintas. Las percepciones estiman lo que existe, las creencias se refieren a lo que debería existir y los juicios evalúan la situación actual [@janmaat_2013]. Percibir una brecha amplia no implica considerarla injusta, si se piensa que responde a diferencias de educación o de esfuerzo [@kuhn_2011], y en sociedades más desiguales la segregación lleva a subestimar la brecha real [@mijs_2021]. En esta tesis, la brecha percibida corresponde solo a una estimación de lo que ocurre.
+
+Si la percepción no es un juicio, falta explicar cómo llega a influir en uno. Los juicios de justicia nacen de comparar lo que se observa con lo que se considera justo. Jasso lo formaliza con el logaritmo de la razón entre la recompensa recibida y la que se estima justa [@jasso_2016], y Kuhn entiende la injusticia de mercado como la distancia entre la desigualdad percibida y la que se considera ética [@kuhn_2011]. Si lo justo no se desplaza en la misma proporción, una brecha mayor amplía esa distancia.
+
+En salud, mientras más distancia de ingresos crea la persona que existe entre los extremos, más diferencia de atención puede comprar esa distancia y más difícil resulta verla como una retribución merecida [@lane_1986]. La brecha percibida pone así en primer plano el mismo criterio que evalúa la justicia de mercado en salud.
+
+La evidencia, construida sobre todo con la redistribución, muestra que el vínculo no es automático. En 41 países, la asociación entre brecha percibida y demanda de redistribución no siempre aparece [@garcia-sanchez_2020]. Según la hipótesis de ajuste de @trump_2018, informar a las personas de que la desigualdad es mayor de lo que creían las lleva a elevar la brecha que consideran legítima, sin aumentar su rechazo a la desigualdad, de modo que la distancia entre lo percibido y lo justo no crece. En Suiza, en cambio, evaluar el mercado como injusto predice mayor apoyo al Estado de bienestar [@kuhn_2011]. En Chile, en el panel ELSOC, el aumento de la brecha percibida de una misma persona se asocia con menor apoyo a la justicia de mercado, pero la diferencia entre personas no es significativa [@castillo_2025]. Como esta tesis compara a personas distintas y @castillo_2025 usan un índice de varios servicios, H4 se apoya más en el mecanismo de comparación que en una asociación ya observada.
+
+La percepción de desigualdad se ha medido con medidas absolutas, como la brecha salarial percibida entre ocupaciones de alto y bajo estatus, relativas, como las estimaciones de la distribución por quintiles, y genéricas, como el acuerdo con que las diferencias de ingreso son demasiado grandes, que capturan más preocupación moral que una estimación [@castillo_2022]. La brecha salarial se ha medido como el logaritmo de la razón entre el ingreso estimado para el presidente de una gran empresa y para un obrero no calificado [@castillo_2011; @schroder_2017], una medida con mayor poder predictivo [@castillo_2022] que expresa la brecha en términos proporcionales [@jasso_2016].
+
+Por lo tanto, se espera que a mayor percepción de desigualdad, menor sea la preferencia por la justicia de mercado en salud (H4).
+
+## Factor asociado: Cambio en el tiempo (H5) {#sec-ant-h5}
+
+El quinto factor es el cambio en el tiempo, entendido como el entorno institucional en que se forman los juicios sobre lo justo. Según el policy feedback, las políticas, una vez creadas, se convierten en causas que reordenan la política posterior [@pierson_1993], ya sea por la vía de recursos e incentivos o por una vía interpretativa, en que entregan al público señales para entender su entorno. Para esta tesis interesa la segunda y su efecto sobre el público general [@beland_2019], que Svallfors llama retroalimentación normativa, en que las políticas informan no solo de cuáles son los intereses, sino también de cuál es el estado deseable de las cosas [@svallfors_2010, p. 120].
+
+En salud, quienes están habituados a la provisión por mercado aceptan más que el mercado distribuya los servicios, y quienes están habituados a la provisión pública los conciben como derechos [@lindh_2015]. Con el mismo ítem de esta tesis, @immergut_2020 encuentran que donde las barreras de costo son mayores la desigualdad de acceso se acepta como un estándar existencial, y donde el financiamiento público es mayor la compra de atención privilegiada se deslegitima. En Chile, ambas señales coexistieron. Desde la reforma GES, el gasto público creció [@matus-lopez_2026, p. 13] y las garantías se ampliaron [@oliveira_2020, pp. 4-6], pero la segmentación entre FONASA e ISAPRES se mantuvo [@boccardo_2020]. Además, cuando existen alternativas privadas viables, los grupos de mayores ingresos se retiran del sistema público y respaldan reducirlo a una red focalizada [@busemeyer_2020]. Cuál de estas señales predominó es una de las condiciones de las que depende la dirección del cambio.
+
+Este proceso es lento y acumulativo. Tras la reunificación alemana, las actitudes del Este convergieron durante 16 años hacia las del Oeste, sobre todo por reemplazo generacional [@svallfors_2010], y las actitudes responden a las consecuencias acumuladas de las políticas previas [@pierson_1993; @beland_2019; @fernandez_2013].
+
+En Chile, la estructura dual creada en 1981 no fue revertida por el Plan AUGE/GES [@boccardo_2020; @mella_2023], y los estudios más cercanos muestran que la aceptación de la justicia de mercado viene aumentando. En el panel ELSOC, el acuerdo con que es justo que las personas de mayores ingresos tengan mejor atención de salud pasó de 7,4 % en 2019 a 13,1 % en 2023 [@castillo_2025],^[Estas cifras no son comparables con las de esta tesis, porque ELSOC es un panel de población urbana que pregunta por el grado de acuerdo, mientras que la encuesta CEP pregunta si es justo o injusto. En 2019, ELSOC registra 7,4 % de acuerdo y la encuesta CEP, 23,1 % de respuestas "algo justo" o "muy justo" en la muestra analítica.] y en pensiones, de 16,9 % a 28,4 %, un aumento que los autores interpretan como retroalimentación del sistema de capitalización individual [@castillo_2026]. Estos datos permiten preguntar si ese aumento es el tramo reciente de una tendencia más larga.
+
+
+
+Por lo tanto, se espera que la preferencia por la justicia de mercado en salud aumente a lo largo del período, de modo que sea mayor en 2009 y en 2019 que en 1999 (H5).
+
+## Síntesis de las hipótesis {#sec-ant-sintesis}
+
+Los antecedentes permiten formular siete hipótesis, resumidas en la @tbl-hipotesis. Las seis primeras se refieren a factores individuales y la última, al entorno institucional. Estos factores no son excluyentes y pueden operar de manera simultánea. De forma exploratoria, se examina además si la asociación de cada factor individual con la preferencia cambió entre 1999 y 2019. Su medición y estimación se detallan en el capítulo siguiente (@sec-metodologia).
+
+<br>
+
+![Modelo de hipótesis](output/figuras/hipotesis.drawio.svg){#fig-hipotesis}
+
+<br>
+
+
+| Hipótesis | Factor | Mecanismo | Expectativa |
+|---|---|---|---|
+| H1a | Posición socioeconómica: ingreso | Interés propio: quienes tienen más ingresos pueden pagar atención privada y tienen menos que perder | La preferencia es mayor entre quienes tienen mayores ingresos |
+| H1b | Posición socioeconómica: educación | Ilustración: la educación aumenta la sensibilidad a las restricciones estructurales y dificulta leer el acceso diferenciado a la salud como merecido | La preferencia es menor entre quienes tienen mayor nivel educativo |
+| H2a | Percepción de meritocracia | Si el esfuerzo se percibe como recompensado, el acceso diferenciado se lee como un resultado merecido | A mayor percepción, mayor preferencia |
+| H2b | Interacción entre ingreso y percepción de meritocracia | En posiciones bajas, la necesidad material y el costo emocional del fracaso hacen que creer en el mérito no se traduzca en aceptar el mercado; en posiciones altas ambos factores se refuerzan | El efecto positivo de la percepción de meritocracia es mayor entre quienes tienen mayores ingresos |
+| H3 | Posición política | La derecha se acerca al principio de que cada uno reciba según su aporte y la izquierda a los de igualdad y necesidad; los actores políticos conectan la posición social con una postura sobre el bienestar | La preferencia es mayor entre quienes se identifican con la derecha que entre quienes se identifican con la izquierda |
+| H4 | Percepción de desigualdad | Una brecha percibida mayor amplía la distancia respecto de lo que se considera justo | A mayor brecha percibida, menor preferencia |
+| H5 | Cambio en el tiempo | Las instituciones modifican lo que se considera un criterio justo de distribución (policy feedback), y la habituación a un sistema donde el acceso depende de la capacidad de pago aumenta su aceptación | La preferencia aumenta: es mayor en 2009 y 2019 que en 1999 |
+
+: Resumen de hipótesis {#tbl-hipotesis}
+

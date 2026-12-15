@@ -1,0 +1,180 @@
+/* ===== Presentación: fondo blanco, paleta ciruela / naranjo / arena =====
+   Fondo blanco para que las figuras (también en blanco) se integren sin bordes.
+   Uso de la paleta:
+     ciruela  = títulos y texto destacado (buen contraste sobre blanco)
+     naranjo  = acentos y cifras grandes (el tono de texto es más oscuro, para que se lea)
+     arena    = cajas de mensaje clave y encabezados de tabla */
+:root {
+  --c-ciruela: #4E2C60;
+  --c-ciruela-claro: #A08898;
+  --c-naranjo: #FF7000;          /* el mismo de las figuras: líneas, viñetas, bordes */
+  --c-naranjo-texto: #C85400;    /* naranjo oscurecido para texto sobre blanco */
+  --c-arena: #ECD2AB;
+  --c-arena-claro: #F8EEDF;
+  --c-gris: #5A5A5A;
+
+  --r-background-color: #FFFFFF;
+  --r-main-color: #222222;
+  --r-heading-color: var(--c-ciruela);
+  --r-link-color: var(--c-ciruela);
+  --r-link-color-hover: var(--c-naranjo-texto);
+  --r-selection-background-color: var(--c-arena);
+}
+
+/* ---------- Tamaños: letra grande en 1280 x 720 ---------- */
+.reveal { font-size: 42px; }
+.reveal .slides section { line-height: 1.3; }
+
+/* Láminas de contenido: columna flexible que ocupa toda la altura, y el contenido
+   se reparte en el espacio que deja el título (en vez de quedar arriba). */
+.reveal .slides section.slide.level2 {
+  display: flex !important;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 50px;          /* espacio del pie de página */
+  box-sizing: border-box;
+}
+.reveal .slides section.slide.level2 > ul,
+.reveal .slides section.slide.level2 > ol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  margin-top: 0; margin-bottom: 0;
+}
+.reveal .slides section.slide.level2 > .columns,
+.reveal .slides section.slide.level2 > .caja,
+.reveal .slides section.slide.level2 > .hipotesis { flex: 0 0 auto; margin-bottom: 0.5em; }
+.reveal .slides section.slide.level2 > .tabla-grande { flex: 1; display: flex; align-items: center; }
+.reveal .slides section.slide.level2 > aside.notes { display: none; }
+
+.reveal h2 {
+  font-size: 1.3em;
+  margin-bottom: 0.55em;
+  padding-bottom: 0.15em;
+  border-bottom: 4px solid var(--c-naranjo);
+}
+
+/* Viñetas: más aire entre ideas para que llenen la lámina */
+.reveal ul, .reveal ol { margin-left: 1em; }
+.reveal ul li, .reveal ol li { margin-bottom: 0.75em; }
+.reveal ul li::marker { color: var(--c-naranjo); }
+.reveal ul ul { font-size: 0.85em; margin-top: 0.3em; }
+
+/* Énfasis */
+.reveal strong { color: var(--c-ciruela); }
+.reveal em { color: var(--c-naranjo-texto); font-style: normal; font-weight: 600; }
+.reveal .ciruela { color: var(--c-ciruela); font-weight: 700; }
+.reveal .naranjo { color: var(--c-naranjo-texto); font-weight: 700; }
+.reveal .gris { color: var(--c-gris); }
+
+/* Citas: un poco más chicas y en gris, para que no compitan con la idea */
+.reveal .citation, .reveal .cita { font-size: 0.72em; color: var(--c-gris); }
+
+/* ---------- Láminas de sección (encabezado de nivel 1) ---------- */
+.reveal .slides section.title-slide h1,
+.reveal section h1 {
+  color: var(--c-ciruela);
+  font-size: 2.2em;
+}
+.reveal section.seccion h1 {
+  border-left: 14px solid var(--c-naranjo);
+  padding-left: 0.5em;
+  text-align: left;
+}
+.reveal section.seccion p { text-align: left; padding-left: 1.2em; color: var(--c-gris); font-size: 1.05em; }
+
+/* Lámina de título */
+.reveal .quarto-title-block .title { color: var(--c-ciruela); font-size: 1.9em; }
+.reveal .quarto-title-block .subtitle { color: var(--c-naranjo-texto); font-size: 1.1em; }
+.reveal .quarto-title-block .quarto-title-author-name,
+.reveal .quarto-title-block .quarto-title-affiliation,
+.reveal .quarto-title-block .date { font-size: 0.8em; }
+
+/* ---------- Cajas y cifras ---------- */
+/* Mensaje clave: caja arena con borde ciruela */
+.reveal .caja {
+  background: var(--c-arena-claro);
+  border-left: 10px solid var(--c-ciruela);
+  padding: 0.5em 0.8em;
+  margin: 0.5em 0;
+}
+.reveal .caja p { margin: 0.2em 0; }
+
+/* Hipótesis: caja con borde naranjo */
+.reveal .hipotesis {
+  background: var(--c-arena-claro);
+  border-left: 10px solid var(--c-naranjo);
+  padding: 0.45em 0.8em;
+  margin-top: 0.6em;
+}
+.reveal .hipotesis p { margin: 0.1em 0; }
+
+/* Cifras grandes en columnas */
+.reveal .cifra, .reveal .etiqueta { display: block; }
+.reveal .cifra {
+  font-size: 2.6em;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--c-naranjo-texto);
+  margin: 0.15em 0 0.1em 0;
+}
+.reveal .cifra.ciruela { color: var(--c-ciruela); }
+.reveal .etiqueta { font-size: 0.8em; color: var(--c-gris); line-height: 1.2; }
+.reveal .columns .column { text-align: center; }
+.reveal .columns.izq .column { text-align: left; }
+
+/* Mensaje bajo una figura */
+.reveal .lectura {
+  font-size: 0.85em;
+  color: var(--c-ciruela);
+  text-align: center;
+  margin-top: 0.2em;
+}
+
+/* ---------- Figuras ---------- */
+/* La figura ocupa todo el alto disponible bajo el título y se ajusta sin deformarse */
+.reveal section img { margin: 0 auto; display: block; }
+.reveal .slides section.slide.level2 .quarto-figure { flex: 1; min-height: 0; margin: 0; }
+.reveal .slides section.slide.level2 .quarto-figure img {
+  width: 100%;
+  height: 560px;
+  max-width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+}
+
+/* ---------- Tablas ---------- */
+.reveal table { font-size: 0.75em; border-collapse: collapse; }
+.reveal table th { background: var(--c-arena); color: var(--c-ciruela); }
+.reveal table th, .reveal table td { padding: 0.3em 0.6em; border-bottom: 1px solid #DDDDDD; vertical-align: top; }
+.reveal .tabla-grande table { font-size: 0.8em; width: 100%; }
+.reveal .tabla-grande > table, .reveal .tabla-grande table { margin: 0; }
+.reveal .tabla-grande td:first-child { white-space: nowrap; }
+.reveal .tabla-chica table { font-size: 0.74em; }
+
+/* Lámina de cierre: sin título, contenido centrado en la altura */
+.reveal h2:empty { display: none; }
+.reveal .slides section.slide.level2.center { justify-content: center; }
+
+/* Lámina de transición: una sola pregunta grande y centrada */
+.reveal .pregunta {
+  display: block;
+  font-size: 1.8em;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--c-ciruela);
+  text-align: center;
+}
+
+/* Tablas de gt */
+.reveal .gt_table { margin: 0 auto !important; }
+.reveal .gt_col_heading { background-color: var(--c-arena) !important; color: var(--c-ciruela) !important; font-weight: 700 !important; }
+
+/* Pie de página, número de lámina y barra de progreso */
+.reveal .footer { color: var(--c-gris); font-size: 0.45em; }
+.reveal .slide-number { color: var(--c-ciruela); background: transparent; font-size: 0.5em; }
+.reveal .progress { color: var(--c-naranjo); height: 5px; }
+
+/* Referencias: aquí sí se achica, es lámina de respaldo */
+.reveal #refs, .reveal .referencias { font-size: 0.5em; }
